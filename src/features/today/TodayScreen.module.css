@@ -13,7 +13,7 @@
   margin-top: 22px;
 }
 
-/* Wide screens: the day's card stays in view on the left; the nutrients, the water and the meals scroll on the right. */
+/* Wide screens: the day's card, the nutrients and the water stay in view on the left; the meals take the wide column on the right. */
 @media (min-width: 1100px) {
   .layout {
     display: grid;
@@ -24,21 +24,23 @@
 
   .aside {
     grid-column: 1;
-    grid-row: 1 / span 2;
     position: sticky;
     top: 40px;
   }
 
-  .tiles,
   .meals {
     grid-column: 2;
-  }
-
-  .tiles {
+    grid-row: 1;
     margin-top: 0;
   }
+}
 
-  .meals {
-    margin-top: 16px;
+/* A short window cannot show all of the left column at once: it scrolls by itself instead of being cut off. */
+@media (min-width: 1100px) and (max-height: 820px) {
+  .aside {
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
   }
 }

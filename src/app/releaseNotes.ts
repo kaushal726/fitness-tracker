@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.1",
+    date: "29 Nov 2026",
+    title: "A better desktop view, and more chicken dishes",
+    changes: [
+      {
+        kind: "better",
+        title: "Today on a big screen",
+        text: "On a laptop or desktop, calories, macros and water now sit together on the left and your meals fill the right, so the whole day is in view without scrolling.",
+      },
+      {
+        kind: "new",
+        title: "Dry and bhuna-style chicken",
+        text: "Nearly 200 more chicken dishes: dry curries, bhuna, sukha and fry styles from every region, in boneless, bone-in and desi versions, plus plates with roti, rice or naan.",
+      },
+    ],
+  },
+  {
     version: "1.2.0",
     date: "27 Nov 2026",
     title: "Back up your data, and a water goal that fits you",

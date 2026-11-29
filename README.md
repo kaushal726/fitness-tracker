@@ -50,13 +50,13 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 <!-- stats:start -->
 
-**Total foods: 18580** (712 composite, 17868 simple)
+**Total foods: 18777** (747 composite, 18030 simple)
 
 **By category**
 
 | Category | Foods |
 |---|---|
-| Main Course | 3315 |
+| Main Course | 3512 |
 | Snacks | 2117 |
 | Drinks | 1951 |
 | Fast Food | 1923 |
@@ -79,42 +79,42 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Cuisine | Foods |
 |---|---|
-| pan_indian | 5528 |
+| pan_indian | 5549 |
 | global | 4010 |
+| north_indian | 937 |
 | indo_chinese | 926 |
 | american | 900 |
-| north_indian | 858 |
-| punjabi | 697 |
-| tamil | 504 |
-| bengali | 362 |
-| kerala | 355 |
-| maharashtrian | 304 |
+| punjabi | 730 |
+| tamil | 507 |
+| bengali | 363 |
+| kerala | 362 |
+| maharashtrian | 309 |
 | continental | 256 |
 | nepali_tibetan | 246 |
 | gujarati | 234 |
+| south_indian | 232 |
 | karnataka | 220 |
-| south_indian | 217 |
+| andhra_telangana | 202 |
 | italian | 201 |
-| andhra_telangana | 199 |
+| mughlai | 196 |
 | mexican | 191 |
-| mughlai | 188 |
 | japanese_korean | 174 |
-| bihari_jharkhand | 153 |
+| bihari_jharkhand | 154 |
 | jharkhandi | 153 |
-| rajasthani | 147 |
-| goan | 137 |
+| rajasthani | 151 |
+| goan | 140 |
 | middle_eastern | 123 |
 | hyderabadi | 113 |
 | chinese | 96 |
 | french | 85 |
-| northeastern | 79 |
-| odia | 75 |
-| kashmiri | 70 |
+| northeastern | 80 |
+| odia | 76 |
+| kashmiri | 71 |
 | british | 66 |
 | thai | 63 |
-| awadhi | 55 |
-| mangalorean | 54 |
-| chettinad | 50 |
+| awadhi | 56 |
+| mangalorean | 56 |
+| chettinad | 51 |
 | assamese | 44 |
 | southeast_asian | 41 |
 | latin_american | 38 |
@@ -133,8 +133,10 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | anglo_indian | 15 |
 | eastern_european | 11 |
 | haryanvi | 11 |
-| sri_lankan | 6 |
+| sri_lankan | 8 |
 | burmese | 5 |
+| pakistani | 4 |
+| bangladeshi | 1 |
 
 **By food type**
 
@@ -142,31 +144,31 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 |---|---|
 | vegetarian | 8429 |
 | vegan | 5261 |
-| non_vegetarian | 3690 |
+| non_vegetarian | 3887 |
 | eggetarian | 1200 |
 
 **By confidence**
 
 | Confidence | Foods |
 |---|---|
-| medium | 8811 |
-| low | 8298 |
+| medium | 8868 |
+| low | 8438 |
 | high | 1471 |
 
 **By variability**
 
 | Variability | Foods |
 |---|---|
-| medium | 13643 |
-| low | 2492 |
-| high | 2445 |
+| medium | 13665 |
+| high | 2585 |
+| low | 2527 |
 
 **By data source**
 
 | Data source | Foods |
 |---|---|
-| estimated | 9928 |
-| recipe_based | 6730 |
+| estimated | 9963 |
+| recipe_based | 6892 |
 | standard_reference | 1922 |
 
 **Serving units:** `g` (mass), `kg` (mass), `ml` (volume), `litre` (volume), `tsp` (volume), `tbsp` (volume), `cup` (volume), `glass` (volume), `katori` (volume), `bowl` (volume), `bottle` (volume), `can` (volume), `peg` (volume), `piece` (count), `slice` (count), `plate` (count), `serving` (count), `handful` (count), `scoop` (count), `pinch` (count), `packet` (count), `roti` (count, = piece), `paratha` (count, = piece), `dosa` (count, = piece), `idli` (count, = piece), `vada` (count, = piece), `samosa` (count, = piece), `egg` (count, = piece), `banana` (count, = piece), `apple` (count, = piece), `orange` (count, = piece), `mango` (count, = piece), `breast` (count, = piece)

@@ -73,11 +73,11 @@ export function TodayScreen({ profile, date, today, onSelectDate, onAdd }: Props
       <div className={styles.layout}>
         <div className={styles.aside}>
           <CalorieHero totals={totals} targets={plan.targets} status={status} onSeeIdeas={seeIdeas} onShare={dayEntries.length > 0 ? () => setSharing(true) : undefined} />
-        </div>
-        <div className={styles.tiles}>
-          {askWeight && <WeighInCard profile={profile} index={1} onLog={() => setWeighing(true)} />}
-          <MacroGrid totals={totals} targets={plan.targets} index={1} alerts={alerts} />
-          <WaterCard water={water} index={2} onOpen={() => setWaterOpen(true)} />
+          <div className={styles.tiles}>
+            {askWeight && <WeighInCard profile={profile} index={1} onLog={() => setWeighing(true)} />}
+            <MacroGrid totals={totals} targets={plan.targets} index={1} alerts={alerts} />
+            <WaterCard water={water} index={2} onOpen={() => setWaterOpen(true)} />
+          </div>
         </div>
         <div className={styles.meals}>
           <MealList key={date} byMeal={byMeal} currentMeal={currentMeal} onOpenEntry={(e) => setEditingId(e.id)} onAdd={onAdd} />
