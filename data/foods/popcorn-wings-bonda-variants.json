@@ -1,0 +1,427 @@
+{
+ "defaults": {
+  "nutritionConfidence": "low",
+  "dataSourceType": "recipe_based",
+  "variability": "high"
+ },
+ "foods": [
+  {
+   "id": "popcorn_chicken_home_style",
+   "name": "Popcorn Chicken (Home Style)",
+   "aliases": [
+    "homemade popcorn chicken",
+    "ghar ka popcorn chicken",
+    "chicken popcorn at home",
+    "home made chicken popcorn"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "global",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 katori (100 g)",
+     "unit": "katori",
+     "grams": 100
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 254,
+    "protein": 18,
+    "carbohydrates": 14,
+    "fat": 14,
+    "fiber": 0.8,
+    "sugar": 0.5,
+    "sodium": 520
+   }
+  },
+  {
+   "id": "popcorn_chicken_desi_masala",
+   "name": "Masala Popcorn Chicken (Desi Style)",
+   "aliases": [
+    "masala popcorn chicken",
+    "desi chicken popcorn",
+    "chicken popcorn masala",
+    "chicken popcorn street style",
+    "masala chicken popcorn"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "indo_chinese",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "tags": [
+    "spicy"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 katori (100 g)",
+     "unit": "katori",
+     "grams": 100
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 260,
+    "protein": 17,
+    "carbohydrates": 15,
+    "fat": 15,
+    "fiber": 0.9,
+    "sugar": 0.8,
+    "sodium": 650
+   }
+  },
+  {
+   "id": "popcorn_chicken_oven_baked",
+   "name": "Popcorn Chicken (Oven Baked, Less Oil)",
+   "aliases": [
+    "baked popcorn chicken",
+    "oven popcorn chicken",
+    "popcorn chicken less oil",
+    "popcorn chicken no oil",
+    "air fryer popcorn chicken homemade"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "global",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 katori (100 g)",
+     "unit": "katori",
+     "grams": 100
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 190,
+    "protein": 19,
+    "carbohydrates": 12,
+    "fat": 7,
+    "fiber": 0.8,
+    "sugar": 0.5,
+    "sodium": 500
+   }
+  },
+  {
+   "id": "chicken_wings_fried_desi_masala",
+   "name": "Desi Masala Fried Chicken Wings",
+   "aliases": [
+    "masala fried chicken wings",
+    "desi chicken wings fry",
+    "chicken wings masala fry",
+    "fried chicken wings desi style",
+    "masala chicken wings fry"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "tags": [
+    "spicy"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 wing",
+     "unit": "piece",
+     "grams": 40
+    },
+    {
+     "label": "3 wings (120 g)",
+     "unit": "katori",
+     "grams": 120
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 240,
+    "protein": 20,
+    "carbohydrates": 6,
+    "fat": 15,
+    "fiber": 0.5,
+    "sugar": 1,
+    "sodium": 620
+   }
+  },
+  {
+   "id": "chicken_wings_fried_home_style",
+   "name": "Chicken Wings (Fried, Home Style)",
+   "aliases": [
+    "homemade fried chicken wings",
+    "ghar ka fried chicken wings",
+    "home style chicken wings fry",
+    "fried chicken wings at home"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "global",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 wing",
+     "unit": "piece",
+     "grams": 40
+    },
+    {
+     "label": "3 wings (120 g)",
+     "unit": "katori",
+     "grams": 120
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 230,
+    "protein": 20,
+    "carbohydrates": 4,
+    "fat": 14,
+    "fiber": 0.4,
+    "sugar": 0.8,
+    "sodium": 480
+   }
+  },
+  {
+   "id": "chicken_wings_pan_fried_less_oil",
+   "name": "Chicken Wings (Pan Fried, Less Oil)",
+   "aliases": [
+    "pan fried chicken wings",
+    "chicken wings less oil",
+    "chicken wings no oil fry",
+    "chicken wings shallow fry",
+    "low oil chicken wings"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "global",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 wing",
+     "unit": "piece",
+     "grams": 40
+    },
+    {
+     "label": "3 wings (120 g)",
+     "unit": "katori",
+     "grams": 120
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 170,
+    "protein": 22,
+    "carbohydrates": 3,
+    "fat": 8,
+    "fiber": 0.4,
+    "sugar": 0.8,
+    "sodium": 470
+   },
+   "nutritionConfidence": "medium"
+  },
+  {
+   "id": "schezwan_fried_chicken_wings",
+   "name": "Schezwan Fried Chicken Wings",
+   "aliases": [
+    "schezwan chicken wings fried",
+    "szechuan fried chicken wings",
+    "chinese fried chicken wings",
+    "schezwan wings",
+    "chilli garlic fried chicken wings"
+   ],
+   "category": "fast_food",
+   "subCategory": "fried_chicken",
+   "cuisine": "indo_chinese",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "tags": [
+    "spicy"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 wing",
+     "unit": "piece",
+     "grams": 40
+    },
+    {
+     "label": "3 wings (120 g)",
+     "unit": "katori",
+     "grams": 120
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 235,
+    "protein": 18,
+    "carbohydrates": 8,
+    "fat": 14,
+    "fiber": 0.8,
+    "sugar": 2,
+    "sodium": 880
+   }
+  },
+  {
+   "id": "aloo_bonda_home_style",
+   "name": "Aloo Bonda (Home Style)",
+   "aliases": [
+    "homemade aloo bonda",
+    "ghar ka aloo bonda",
+    "aloo bonda at home",
+    "home style potato bonda",
+    "batata bonda home"
+   ],
+   "category": "snacks",
+   "subCategory": "fried",
+   "cuisine": "south_indian",
+   "foodType": "vegan",
+   "mealTypes": [
+    "snack",
+    "breakfast"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 bonda (60 g)",
+     "unit": "piece",
+     "grams": 60
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 260,
+    "protein": 5,
+    "carbohydrates": 30,
+    "fat": 14,
+    "fiber": 3,
+    "sugar": 2,
+    "sodium": 380
+   }
+  },
+  {
+   "id": "aloo_bonda_baked_less_oil",
+   "name": "Aloo Bonda (Baked, Less Oil)",
+   "aliases": [
+    "baked aloo bonda",
+    "oven aloo bonda",
+    "aloo bonda less oil",
+    "aloo bonda no oil",
+    "low oil potato bonda"
+   ],
+   "category": "snacks",
+   "subCategory": "fried",
+   "cuisine": "south_indian",
+   "foodType": "vegan",
+   "mealTypes": [
+    "snack",
+    "breakfast"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 bonda (60 g)",
+     "unit": "piece",
+     "grams": 60
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 170,
+    "protein": 5,
+    "carbohydrates": 30,
+    "fat": 4,
+    "fiber": 3,
+    "sugar": 2,
+    "sodium": 350
+   },
+   "nutritionConfidence": "medium"
+  },
+  {
+   "id": "paneer_stuffed_aloo_bonda",
+   "name": "Paneer Stuffed Aloo Bonda",
+   "aliases": [
+    "paneer aloo bonda",
+    "stuffed aloo bonda paneer",
+    "paneer bonda",
+    "stuffed potato bonda paneer"
+   ],
+   "category": "snacks",
+   "subCategory": "fried",
+   "cuisine": "south_indian",
+   "foodType": "vegetarian",
+   "mealTypes": [
+    "snack",
+    "breakfast"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 bonda (70 g)",
+     "unit": "piece",
+     "grams": 70
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 245,
+    "protein": 8,
+    "carbohydrates": 26,
+    "fat": 12,
+    "fiber": 2.5,
+    "sugar": 2,
+    "sodium": 400
+   },
+   "tags": [
+    "contains_dairy"
+   ]
+  },
+  {
+   "id": "aloo_bonda_with_chutney",
+   "name": "Aloo Bonda With Chutney (2 Pieces)",
+   "aliases": [
+    "aloo bonda with green chutney",
+    "aloo bonda chutney plate",
+    "bonda with chutney",
+    "aloo bonda and chutney"
+   ],
+   "category": "snacks",
+   "subCategory": "fried",
+   "cuisine": "south_indian",
+   "type": "composite",
+   "foodType": "vegan",
+   "mealTypes": [
+    "snack",
+    "breakfast"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 plate (2 bonda, chutney)",
+     "unit": "plate"
+    }
+   ],
+   "ingredients": [
+    {
+     "foodId": "aloo_bonda",
+     "quantity": 120,
+     "unit": "g"
+    },
+    {
+     "foodId": "green_chutney",
+     "quantity": 30,
+     "unit": "g"
+    }
+   ]
+  }
+ ]
+}

@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.2",
+    date: "30 Nov 2026",
+    title: "More wheat rolls, and more ways to have wings, popcorn chicken and bonda",
+    changes: [
+      {
+        kind: "new",
+        title: "Chicken and other wheat rolls",
+        text: "Rolls made with wheat roti now come in chicken, paneer, egg, potato and soya versions, including home style and less oil ones.",
+      },
+      {
+        kind: "new",
+        title: "More snack styles",
+        text: "Popcorn chicken, fried chicken wings and bonda now also come in home style, desi masala and less oil versions.",
+      },
+    ],
+  },
+  {
     version: "1.2.1",
     date: "29 Nov 2026",
     title: "A better desktop view, and more chicken dishes",

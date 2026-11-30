@@ -1,0 +1,459 @@
+{
+ "defaults": {},
+ "foods": [
+  {
+   "id": "chicken_wheat_roll",
+   "name": "Chicken Wheat Roll",
+   "aliases": [
+    "chicken wheat roll",
+    "gehu roll chicken",
+    "chicken atta roll",
+    "whole wheat chicken roll",
+    "chicken roll wheat roti"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 204,
+    "protein": 11,
+    "carbohydrates": 22,
+    "fat": 8,
+    "fiber": 2.5,
+    "sugar": 2,
+    "sodium": 520
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_wheat_roll_home_style",
+   "name": "Chicken Wheat Roll (Home Style)",
+   "aliases": [
+    "homemade chicken wheat roll",
+    "ghar ka chicken wheat roll",
+    "home style chicken atta roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 204,
+    "protein": 11,
+    "carbohydrates": 22,
+    "fat": 8,
+    "fiber": 2.5,
+    "sugar": 2,
+    "sodium": 500
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_wheat_roll_less_oil",
+   "name": "Chicken Wheat Roll (Less Oil)",
+   "aliases": [
+    "chicken wheat roll less oil",
+    "chicken wheat roll no oil",
+    "low oil chicken atta roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 181,
+    "protein": 12,
+    "carbohydrates": 22,
+    "fat": 5,
+    "fiber": 2.5,
+    "sugar": 2,
+    "sodium": 480
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_tikka_wheat_roll",
+   "name": "Chicken Tikka Wheat Roll",
+   "aliases": [
+    "wheat chicken tikka roll",
+    "whole wheat chicken tikka roll",
+    "tikka roll atta"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 199,
+    "protein": 13,
+    "carbohydrates": 21,
+    "fat": 7,
+    "fiber": 2,
+    "sugar": 2,
+    "sodium": 560
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_keema_wheat_roll",
+   "name": "Chicken Keema Wheat Roll",
+   "aliases": [
+    "chicken keema atta roll",
+    "keema roll wheat",
+    "whole wheat keema roll chicken"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 213,
+    "protein": 12,
+    "carbohydrates": 21,
+    "fat": 9,
+    "fiber": 2.2,
+    "sugar": 2,
+    "sodium": 520
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_seekh_wheat_roll",
+   "name": "Chicken Seekh Wheat Roll",
+   "aliases": [
+    "chicken seekh atta roll",
+    "seekh roll wheat",
+    "whole wheat seekh roll chicken"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 204,
+    "protein": 13,
+    "carbohydrates": 20,
+    "fat": 8,
+    "fiber": 2,
+    "sugar": 1.8,
+    "sodium": 600
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_salad_wheat_roll",
+   "name": "Chicken Salad Wheat Roll",
+   "aliases": [
+    "chicken salad atta roll",
+    "light chicken wheat roll",
+    "healthy chicken wheat roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "global",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 165,
+    "protein": 12,
+    "carbohydrates": 18,
+    "fat": 5,
+    "fiber": 3,
+    "sugar": 2.5,
+    "sodium": 420
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "chicken_popcorn_wheat_roll",
+   "name": "Chicken Popcorn Wheat Roll",
+   "aliases": [
+    "chicken popcorn atta roll",
+    "popcorn chicken wheat roll",
+    "whole wheat popcorn chicken roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "indo_chinese",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "snack",
+    "dinner"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 231,
+    "protein": 11,
+    "carbohydrates": 22,
+    "fat": 11,
+    "fiber": 2,
+    "sugar": 1.5,
+    "sodium": 620
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high"
+  },
+  {
+   "id": "paneer_tikka_wheat_roll",
+   "name": "Paneer Tikka Wheat Roll",
+   "aliases": [
+    "paneer roll wheat",
+    "whole wheat paneer roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 236,
+    "protein": 12,
+    "carbohydrates": 20,
+    "fat": 12,
+    "fiber": 2,
+    "sugar": 2,
+    "sodium": 520
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high",
+   "tags": [
+    "contains_dairy"
+   ]
+  },
+  {
+   "id": "egg_bhurji_wheat_roll",
+   "name": "Egg Bhurji Wheat Roll",
+   "aliases": [
+    "egg bhurji atta roll",
+    "egg roll wheat roti",
+    "whole wheat egg roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "non_vegetarian",
+   "mealTypes": [
+    "breakfast",
+    "lunch",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 205,
+    "protein": 11,
+    "carbohydrates": 20,
+    "fat": 9,
+    "fiber": 2,
+    "sugar": 2,
+    "sodium": 480
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high",
+   "tags": [
+    "contains_egg"
+   ]
+  },
+  {
+   "id": "aloo_wheat_roll",
+   "name": "Aloo Wheat Roll",
+   "aliases": [
+    "aloo atta roll",
+    "potato wheat roll",
+    "aloo roll whole wheat"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "vegan",
+   "mealTypes": [
+    "breakfast",
+    "lunch",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 224,
+    "protein": 6,
+    "carbohydrates": 32,
+    "fat": 8,
+    "fiber": 3.5,
+    "sugar": 2,
+    "sodium": 420
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high",
+   "tags": []
+  },
+  {
+   "id": "soya_chunk_wheat_roll",
+   "name": "Soya Chunk Wheat Roll",
+   "aliases": [
+    "soya chunk atta roll",
+    "soya roll wheat",
+    "whole wheat soya roll"
+   ],
+   "category": "fast_food",
+   "subCategory": "wrap_roll",
+   "cuisine": "north_indian",
+   "foodType": "vegetarian",
+   "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+   ],
+   "servingOptions": [
+    {
+     "label": "1 roll (170 g)",
+     "unit": "piece",
+     "grams": 170
+    }
+   ],
+   "nutritionPer100g": {
+    "calories": 185,
+    "protein": 17,
+    "carbohydrates": 18,
+    "fat": 5,
+    "fiber": 3,
+    "sugar": 2,
+    "sodium": 520
+   },
+   "nutritionConfidence": "low",
+   "dataSourceType": "recipe_based",
+   "variability": "high",
+   "tags": [
+    "high_protein"
+   ]
+  }
+ ]
+}

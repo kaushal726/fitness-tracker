@@ -258,6 +258,8 @@ import w1LocalSouth from "../../data/foods/w1-local-south.json" with { type: "js
 import w1LocalEastWestNe from "../../data/foods/w1-local-east-west-ne.json" with { type: "json" };
 import chickenBhunaDryCurries from "../../data/foods/chicken-bhuna-dry-curries.json" with { type: "json" };
 import chickenBhunaDryCombos from "../../data/foods/chicken-bhuna-dry-combos.json" with { type: "json" };
+import chickenWheatRolls from "../../data/foods/chicken-wheat-rolls.json" with { type: "json" };
+import popcornWingsBondaVariants from "../../data/foods/popcorn-wings-bonda-variants.json" with { type: "json" };
 import w1DhabaThaliTapri from "../../data/foods/w1-dhaba-thali-tapri.json" with { type: "json" };
 import w1MandiProduce from "../../data/foods/w1-mandi-produce.json" with { type: "json" };
 import chocolatesChainsBakeryMore from "../../data/foods/chocolates-chains-bakery-more.json" with { type: "json" };
@@ -560,6 +562,8 @@ export const DATA_FILES: DataFile[] = [
   { name: "w1-local-east-west-ne", data: w1LocalEastWestNe as DataFile["data"] },
   { name: "chicken-bhuna-dry-curries", data: chickenBhunaDryCurries as DataFile["data"] },
   { name: "chicken-bhuna-dry-combos", data: chickenBhunaDryCombos as DataFile["data"] },
+  { name: "popcorn-wings-bonda-variants", data: popcornWingsBondaVariants as DataFile["data"] },
+  { name: "chicken-wheat-rolls", data: chickenWheatRolls as DataFile["data"] },
   { name: "w1-dhaba-thali-tapri", data: w1DhabaThaliTapri as DataFile["data"] },
   { name: "w1-mandi-produce", data: w1MandiProduce as DataFile["data"] },
 ];

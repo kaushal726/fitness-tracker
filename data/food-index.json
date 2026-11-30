@@ -1,5 +1,5 @@
 {
-  "count": 18777,
+  "count": 18800,
   "foods": [
     {"id":"beer_regular","name":"Beer Regular","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
     {"id":"beer_strong","name":"Beer Strong","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
@@ -17664,6 +17664,28 @@
     {"id":"egg_chicken_bhuna","name":"Chicken And Egg Bhuna","category":"main_course","subCategory":"chicken","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-curries"},
     {"id":"aloo_chicken_dry","name":"Aloo Chicken Dry","category":"main_course","subCategory":"chicken","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-curries"},
     {"id":"chicken_mushroom_dry","name":"Chicken Mushroom Dry","category":"main_course","subCategory":"chicken","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-curries"},
+    {"id":"popcorn_chicken_home_style","name":"Popcorn Chicken (Home Style)","category":"fast_food","subCategory":"fried_chicken","cuisine":"global","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"popcorn_chicken_desi_masala","name":"Masala Popcorn Chicken (Desi Style)","category":"fast_food","subCategory":"fried_chicken","cuisine":"indo_chinese","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"popcorn_chicken_oven_baked","name":"Popcorn Chicken (Oven Baked, Less Oil)","category":"fast_food","subCategory":"fried_chicken","cuisine":"global","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"chicken_wings_fried_desi_masala","name":"Desi Masala Fried Chicken Wings","category":"fast_food","subCategory":"fried_chicken","cuisine":"north_indian","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"chicken_wings_fried_home_style","name":"Chicken Wings (Fried, Home Style)","category":"fast_food","subCategory":"fried_chicken","cuisine":"global","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"chicken_wings_pan_fried_less_oil","name":"Chicken Wings (Pan Fried, Less Oil)","category":"fast_food","subCategory":"fried_chicken","cuisine":"global","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"schezwan_fried_chicken_wings","name":"Schezwan Fried Chicken Wings","category":"fast_food","subCategory":"fried_chicken","cuisine":"indo_chinese","foodType":"non_vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"aloo_bonda_home_style","name":"Aloo Bonda (Home Style)","category":"snacks","subCategory":"fried","cuisine":"south_indian","foodType":"vegan","file":"popcorn-wings-bonda-variants"},
+    {"id":"aloo_bonda_baked_less_oil","name":"Aloo Bonda (Baked, Less Oil)","category":"snacks","subCategory":"fried","cuisine":"south_indian","foodType":"vegan","file":"popcorn-wings-bonda-variants"},
+    {"id":"paneer_stuffed_aloo_bonda","name":"Paneer Stuffed Aloo Bonda","category":"snacks","subCategory":"fried","cuisine":"south_indian","foodType":"vegetarian","file":"popcorn-wings-bonda-variants"},
+    {"id":"chicken_wheat_roll","name":"Chicken Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_wheat_roll_home_style","name":"Chicken Wheat Roll (Home Style)","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_wheat_roll_less_oil","name":"Chicken Wheat Roll (Less Oil)","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_tikka_wheat_roll","name":"Chicken Tikka Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_keema_wheat_roll","name":"Chicken Keema Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_seekh_wheat_roll","name":"Chicken Seekh Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_salad_wheat_roll","name":"Chicken Salad Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"global","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"chicken_popcorn_wheat_roll","name":"Chicken Popcorn Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"indo_chinese","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"paneer_tikka_wheat_roll","name":"Paneer Tikka Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"egg_bhurji_wheat_roll","name":"Egg Bhurji Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken-wheat-rolls"},
+    {"id":"aloo_wheat_roll","name":"Aloo Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"vegan","file":"chicken-wheat-rolls"},
+    {"id":"soya_chunk_wheat_roll","name":"Soya Chunk Wheat Roll","category":"fast_food","subCategory":"wrap_roll","cuisine":"north_indian","foodType":"vegetarian","file":"chicken-wheat-rolls"},
     {"id":"gongura_chicken_biryani","name":"Gongura Chicken Biryani","category":"main_course","subCategory":"biryani","cuisine":"andhra_telangana","foodType":"non_vegetarian","file":"w1-dhaba-thali-tapri"},
     {"id":"ulavacharu_chicken_biryani","name":"Ulavacharu Chicken Biryani","category":"main_course","subCategory":"biryani","cuisine":"andhra_telangana","foodType":"non_vegetarian","file":"w1-dhaba-thali-tapri"},
     {"id":"bangalore_style_chicken_biryani","name":"Bangalore Style Chicken Biryani","category":"main_course","subCategory":"biryani","cuisine":"karnataka","foodType":"non_vegetarian","file":"w1-dhaba-thali-tapri"},
@@ -18777,6 +18799,7 @@
     {"id":"chicken_pepper_fry_boneless_steamed_rice_plate","name":"Chicken Pepper Fry With Rice","category":"main_course","subCategory":"chicken","cuisine":"south_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-combos"},
     {"id":"chicken_pepper_fry_boneless_naan_plate","name":"Chicken Pepper Fry With Naan","category":"main_course","subCategory":"chicken","cuisine":"south_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-combos"},
     {"id":"chicken_pepper_fry_boneless_paratha_plate","name":"Chicken Pepper Fry With 2 Paratha","category":"main_course","subCategory":"chicken","cuisine":"south_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-combos"},
-    {"id":"chicken_pepper_fry_boneless_jeera_rice_plate","name":"Chicken Pepper Fry With Jeera Rice","category":"main_course","subCategory":"chicken","cuisine":"south_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-combos"}
+    {"id":"chicken_pepper_fry_boneless_jeera_rice_plate","name":"Chicken Pepper Fry With Jeera Rice","category":"main_course","subCategory":"chicken","cuisine":"south_indian","foodType":"non_vegetarian","file":"chicken-bhuna-dry-combos"},
+    {"id":"aloo_bonda_with_chutney","name":"Aloo Bonda With Chutney (2 Pieces)","category":"snacks","subCategory":"fried","cuisine":"south_indian","foodType":"vegan","file":"popcorn-wings-bonda-variants"}
   ]
 }

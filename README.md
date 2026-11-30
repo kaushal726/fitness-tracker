@@ -50,16 +50,16 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 <!-- stats:start -->
 
-**Total foods: 18777** (747 composite, 18030 simple)
+**Total foods: 18800** (748 composite, 18052 simple)
 
 **By category**
 
 | Category | Foods |
 |---|---|
 | Main Course | 3512 |
-| Snacks | 2117 |
+| Snacks | 2121 |
 | Drinks | 1951 |
-| Fast Food | 1923 |
+| Fast Food | 1942 |
 | Packaged Food | 1301 |
 | Chinese | 1240 |
 | Condiments & Cooking | 876 |
@@ -80,9 +80,9 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Cuisine | Foods |
 |---|---|
 | pan_indian | 5549 |
-| global | 4010 |
-| north_indian | 937 |
-| indo_chinese | 926 |
+| global | 4015 |
+| north_indian | 948 |
+| indo_chinese | 929 |
 | american | 900 |
 | punjabi | 730 |
 | tamil | 507 |
@@ -91,8 +91,8 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | maharashtrian | 309 |
 | continental | 256 |
 | nepali_tibetan | 246 |
+| south_indian | 236 |
 | gujarati | 234 |
-| south_indian | 232 |
 | karnataka | 220 |
 | andhra_telangana | 202 |
 | italian | 201 |
@@ -142,17 +142,17 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Food type | Foods |
 |---|---|
-| vegetarian | 8429 |
-| vegan | 5261 |
-| non_vegetarian | 3887 |
+| vegetarian | 8432 |
+| vegan | 5265 |
+| non_vegetarian | 3903 |
 | eggetarian | 1200 |
 
 **By confidence**
 
 | Confidence | Foods |
 |---|---|
-| medium | 8868 |
-| low | 8438 |
+| medium | 8870 |
+| low | 8459 |
 | high | 1471 |
 
 **By variability**
@@ -160,7 +160,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Variability | Foods |
 |---|---|
 | medium | 13665 |
-| high | 2585 |
+| high | 2608 |
 | low | 2527 |
 
 **By data source**
@@ -168,7 +168,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Data source | Foods |
 |---|---|
 | estimated | 9963 |
-| recipe_based | 6892 |
+| recipe_based | 6915 |
 | standard_reference | 1922 |
 
 **Serving units:** `g` (mass), `kg` (mass), `ml` (volume), `litre` (volume), `tsp` (volume), `tbsp` (volume), `cup` (volume), `glass` (volume), `katori` (volume), `bowl` (volume), `bottle` (volume), `can` (volume), `peg` (volume), `piece` (count), `slice` (count), `plate` (count), `serving` (count), `handful` (count), `scoop` (count), `pinch` (count), `packet` (count), `roti` (count, = piece), `paratha` (count, = piece), `dosa` (count, = piece), `idli` (count, = piece), `vada` (count, = piece), `samosa` (count, = piece), `egg` (count, = piece), `banana` (count, = piece), `apple` (count, = piece), `orange` (count, = piece), `mango` (count, = piece), `breast` (count, = piece)
