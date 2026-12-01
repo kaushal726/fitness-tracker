@@ -50,21 +50,21 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 <!-- stats:start -->
 
-**Total foods: 18800** (748 composite, 18052 simple)
+**Total foods: 18813** (748 composite, 18065 simple)
 
 **By category**
 
 | Category | Foods |
 |---|---|
-| Main Course | 3512 |
-| Snacks | 2121 |
-| Drinks | 1951 |
+| Main Course | 3514 |
+| Snacks | 2126 |
+| Drinks | 1953 |
 | Fast Food | 1942 |
 | Packaged Food | 1301 |
 | Chinese | 1240 |
 | Condiments & Cooking | 876 |
+| Sweets | 835 |
 | Breakfast | 834 |
-| Sweets | 831 |
 | Desserts | 774 |
 | Protein Foods | 598 |
 | Bakery | 594 |
@@ -81,12 +81,12 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 |---|---|
 | pan_indian | 5549 |
 | global | 4015 |
-| north_indian | 948 |
+| north_indian | 954 |
 | indo_chinese | 929 |
 | american | 900 |
 | punjabi | 730 |
 | tamil | 507 |
-| bengali | 363 |
+| bengali | 364 |
 | kerala | 362 |
 | maharashtrian | 309 |
 | continental | 256 |
@@ -99,9 +99,9 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | mughlai | 196 |
 | mexican | 191 |
 | japanese_korean | 174 |
+| rajasthani | 157 |
 | bihari_jharkhand | 154 |
 | jharkhandi | 153 |
-| rajasthani | 151 |
 | goan | 140 |
 | middle_eastern | 123 |
 | hyderabadi | 113 |
@@ -142,8 +142,8 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Food type | Foods |
 |---|---|
-| vegetarian | 8432 |
-| vegan | 5265 |
+| vegetarian | 8444 |
+| vegan | 5266 |
 | non_vegetarian | 3903 |
 | eggetarian | 1200 |
 
@@ -152,7 +152,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Confidence | Foods |
 |---|---|
 | medium | 8870 |
-| low | 8459 |
+| low | 8472 |
 | high | 1471 |
 
 **By variability**
@@ -160,7 +160,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Variability | Foods |
 |---|---|
 | medium | 13665 |
-| high | 2608 |
+| high | 2621 |
 | low | 2527 |
 
 **By data source**
@@ -168,7 +168,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Data source | Foods |
 |---|---|
 | estimated | 9963 |
-| recipe_based | 6915 |
+| recipe_based | 6928 |
 | standard_reference | 1922 |
 
 **Serving units:** `g` (mass), `kg` (mass), `ml` (volume), `litre` (volume), `tsp` (volume), `tbsp` (volume), `cup` (volume), `glass` (volume), `katori` (volume), `bowl` (volume), `bottle` (volume), `can` (volume), `peg` (volume), `piece` (count), `slice` (count), `plate` (count), `serving` (count), `handful` (count), `scoop` (count), `pinch` (count), `packet` (count), `roti` (count, = piece), `paratha` (count, = piece), `dosa` (count, = piece), `idli` (count, = piece), `vada` (count, = piece), `samosa` (count, = piece), `egg` (count, = piece), `banana` (count, = piece), `apple` (count, = piece), `orange` (count, = piece), `mango` (count, = piece), `breast` (count, = piece)

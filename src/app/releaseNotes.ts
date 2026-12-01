@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.3",
+    date: "1 Dec 2026",
+    title: "More Rajasthani, Banarasi and street foods",
+    changes: [
+      {
+        kind: "new",
+        title: "Rajasthani and Banarasi dishes",
+        text: "Pyaaz kachori, methi gatta, panchkoota, ghevar, laapsi and Banarasi kachori sabzi and chaat are now in the search.",
+      },
+      {
+        kind: "new",
+        title: "Street and tea-stall drinks",
+        text: "Nimbu pani (lemon soda) and kulhad chai now show up as their own items.",
+      },
+    ],
+  },
+  {
     version: "1.2.2",
     date: "30 Nov 2026",
     title: "More wheat rolls, and more ways to have wings, popcorn chicken and bonda",
