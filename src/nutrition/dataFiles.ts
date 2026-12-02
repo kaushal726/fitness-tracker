@@ -1,3 +1,4 @@
+import packagedDairyRuskAdditions from "../../data/foods/packaged-dairy-rusk-additions.json" with { type: "json" };
 /* Every data file, imported statically here so they form ONE lazy chunk: registry.ts loads this module on demand
  * (loadFoods), and Node scripts and tests can import it directly.
  * Adding a file? Add it here (a test fails if a data/foods/*.json file is missing from this list).
@@ -568,4 +569,5 @@ export const DATA_FILES: DataFile[] = [
   { name: "regional-city-street-gaps", data: regionalCityStreetGaps as DataFile["data"] },
   { name: "w1-dhaba-thali-tapri", data: w1DhabaThaliTapri as DataFile["data"] },
   { name: "w1-mandi-produce", data: w1MandiProduce as DataFile["data"] },
+  { name: "packaged-dairy-rusk-additions", data: packagedDairyRuskAdditions as DataFile["data"] },
 ];
