@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.4",
+    date: "2 Dec 2026",
+    title: "More fast food and drink choices",
+    changes: [
+      {
+        kind: "new",
+        title: "Burgers, pizzas and sides from popular chains",
+        text: "Search now finds more items from the big burger and pizza chains, including burgers, wings, sides and drinks. Values are estimates, so check the label when it matters.",
+      },
+      {
+        kind: "new",
+        title: "More spirits and brandies",
+        text: "Several more whisky, rum, brandy and vodka brands are now in the search, each with a 30 ml peg.",
+      },
+    ],
+  },
+  {
     version: "1.2.3",
     date: "1 Dec 2026",
     title: "More Rajasthani, Banarasi and street foods",

@@ -50,7 +50,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 <!-- stats:start -->
 
-**Total foods: 18813** (748 composite, 18065 simple)
+**Total foods: 18923** (748 composite, 18175 simple)
 
 **By category**
 
@@ -58,19 +58,19 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 |---|---|
 | Main Course | 3514 |
 | Snacks | 2126 |
-| Drinks | 1953 |
-| Fast Food | 1942 |
-| Packaged Food | 1301 |
+| Fast Food | 2012 |
+| Drinks | 1975 |
+| Packaged Food | 1303 |
 | Chinese | 1240 |
-| Condiments & Cooking | 876 |
+| Condiments & Cooking | 878 |
 | Sweets | 835 |
 | Breakfast | 834 |
-| Desserts | 774 |
+| Desserts | 775 |
+| Bakery | 603 |
 | Protein Foods | 598 |
-| Bakery | 594 |
 | Vegetables | 590 |
 | Staples & Grains | 483 |
-| Dairy & Eggs | 364 |
+| Dairy & Eggs | 368 |
 | Fruits | 296 |
 | Supplements | 251 |
 | Nuts & Seeds | 242 |
@@ -79,11 +79,11 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Cuisine | Foods |
 |---|---|
-| pan_indian | 5549 |
-| global | 4015 |
+| pan_indian | 5579 |
+| global | 4026 |
+| american | 969 |
 | north_indian | 954 |
 | indo_chinese | 929 |
-| american | 900 |
 | punjabi | 730 |
 | tamil | 507 |
 | bengali | 364 |
@@ -142,32 +142,32 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Food type | Foods |
 |---|---|
-| vegetarian | 8444 |
+| vegetarian | 8538 |
 | vegan | 5266 |
-| non_vegetarian | 3903 |
+| non_vegetarian | 3919 |
 | eggetarian | 1200 |
 
 **By confidence**
 
 | Confidence | Foods |
 |---|---|
-| medium | 8870 |
-| low | 8472 |
+| medium | 8901 |
+| low | 8551 |
 | high | 1471 |
 
 **By variability**
 
 | Variability | Foods |
 |---|---|
-| medium | 13665 |
-| high | 2621 |
-| low | 2527 |
+| medium | 13755 |
+| high | 2626 |
+| low | 2542 |
 
 **By data source**
 
 | Data source | Foods |
 |---|---|
-| estimated | 9963 |
+| estimated | 10073 |
 | recipe_based | 6928 |
 | standard_reference | 1922 |
 
