@@ -1,5 +1,5 @@
 {
-  "count": 18923,
+  "count": 18931,
   "foods": [
     {"id":"beer_regular","name":"Beer Regular","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
     {"id":"beer_strong","name":"Beer Strong","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
@@ -3531,6 +3531,14 @@
     {"id":"paneer_tikka_momos","name":"Paneer Tikka Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-more"},
     {"id":"chocolate_momos","name":"Chocolate Momos","category":"desserts","subCategory":"pastry","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-more"},
     {"id":"chilli_garlic_momos","name":"Chilli Garlic Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"non_vegetarian","file":"momos-more"},
+    {"id":"atta_chicken_momos_steamed","name":"Whole Wheat Chicken Momos Steamed","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"non_vegetarian","file":"momos-without-maida"},
+    {"id":"atta_paneer_momos_steamed","name":"Whole Wheat Paneer Momos Steamed","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-without-maida"},
+    {"id":"atta_mushroom_momos_steamed","name":"Whole Wheat Mushroom Momos Steamed","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-without-maida"},
+    {"id":"multigrain_veg_momos_steamed","name":"Multigrain Veg Momos Steamed","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-without-maida"},
+    {"id":"besan_veg_momos_steamed","name":"Besan Veg Momos Steamed","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-without-maida"},
+    {"id":"cabbage_wrap_veg_momos","name":"Cabbage Wrap Veg Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-without-maida"},
+    {"id":"lettuce_cup_chicken_momos","name":"Lettuce Cup Chicken Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"non_vegetarian","file":"momos-without-maida"},
+    {"id":"rice_paper_veg_momos","name":"Rice Paper Veg Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-without-maida"},
     {"id":"mutton_bhuna","name":"Mutton Bhuna","category":"main_course","subCategory":"mutton","cuisine":"north_indian","foodType":"non_vegetarian","file":"mutton-beef-pork"},
     {"id":"mutton_do_pyaza","name":"Mutton Do Pyaza","category":"main_course","subCategory":"mutton","cuisine":"north_indian","foodType":"non_vegetarian","file":"mutton-beef-pork"},
     {"id":"mutton_korma","name":"Mutton Korma","category":"main_course","subCategory":"mutton","cuisine":"mughlai","foodType":"non_vegetarian","file":"mutton-beef-pork"},

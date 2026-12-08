@@ -43,6 +43,8 @@ export interface Settings {
   reminders: import("../domain/reminders.ts").Reminders;
   /** Phone notifications to drink water through the day. */
   waterReminders: import("../domain/reminders.ts").WaterReminders;
+  /** Whether the water card shows on the Today screen. Off by default; still reachable from Profile. */
+  showWaterOnHome: boolean;
 }
 
 export interface Entry {

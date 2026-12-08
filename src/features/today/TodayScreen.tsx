@@ -76,7 +76,7 @@ export function TodayScreen({ profile, date, today, onSelectDate, onAdd }: Props
           <div className={styles.tiles}>
             {askWeight && <WeighInCard profile={profile} index={1} onLog={() => setWeighing(true)} />}
             <MacroGrid totals={totals} targets={plan.targets} index={1} alerts={alerts} />
-            <WaterCard water={water} index={2} onOpen={() => setWaterOpen(true)} />
+            {settings.showWaterOnHome && <WaterCard water={water} index={2} onOpen={() => setWaterOpen(true)} />}
           </div>
         </div>
         <div className={styles.meals}>

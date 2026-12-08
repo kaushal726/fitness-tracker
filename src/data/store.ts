@@ -27,7 +27,7 @@ export interface AppState {
 }
 
 const KEY = { profile: "profile", settings: "settings", favorites: "favorites", lastUsed: "lastUsed", water: "water", weights: "weights" } as const;
-export const DEFAULT_SETTINGS: Settings = { mealStartHours: DEFAULT_MEAL_STARTS, customCalories: null, customWaterGoalMl: null, waterGlassMl: DEFAULT_GLASS_ML, reminders: DEFAULT_REMINDERS, waterReminders: DEFAULT_WATER_REMINDERS };
+export const DEFAULT_SETTINGS: Settings = { mealStartHours: DEFAULT_MEAL_STARTS, customCalories: null, customWaterGoalMl: null, waterGlassMl: DEFAULT_GLASS_ML, reminders: DEFAULT_REMINDERS, waterReminders: DEFAULT_WATER_REMINDERS, showWaterOnHome: false };
 
 let state: AppState = { ready: false, profile: null, settings: DEFAULT_SETTINGS, entries: [], customFoods: [], favorites: [], lastUsed: {}, water: {}, weights: {} };
 const listeners = new Set<() => void>();

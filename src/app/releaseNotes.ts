@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.5",
+    date: "8 Dec 2026",
+    title: "Water is optional on Today, and momos without maida",
+    changes: [
+      {
+        kind: "new",
+        title: "Show water on Today, if you want it",
+        text: "The water card is now off on the Today screen. Turn on \"Show water on Today\" in Profile to bring it back. You can still log water from Profile any time.",
+      },
+      {
+        kind: "new",
+        title: "Momos made without maida",
+        text: "Search now finds whole wheat, ragi, besan, oats, cabbage-wrap, lettuce-cup and rice-paper momos. Values are estimates, so check the label when it matters.",
+      },
+    ],
+  },
+  {
     version: "1.2.4",
     date: "2 Dec 2026",
     title: "More fast food and drink choices",

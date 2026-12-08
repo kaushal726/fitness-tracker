@@ -1,0 +1,364 @@
+{
+  "defaults": {
+    "category": "chinese",
+    "cuisine": "nepali_tibetan",
+    "nutritionConfidence": "low",
+    "dataSourceType": "estimated",
+    "variability": "high"
+  },
+  "foods": [
+    {
+      "id": "atta_chicken_momos_steamed",
+      "name": "Whole Wheat Chicken Momos Steamed",
+      "aliases": [
+        "atta chicken momos",
+        "atta momo chicken",
+        "whole wheat chicken momo",
+        "wheat chicken momos",
+        "atta chicken momo steamed"
+      ],
+      "foodType": "non_vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 25
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 150
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 200,
+        "protein": 11,
+        "carbohydrates": 29,
+        "fat": 5,
+        "fiber": 2,
+        "sugar": 1,
+        "sodium": 470
+      },
+      "ingredients": [
+        "Whole wheat flour (atta)",
+        "Chicken mince",
+        "Onion",
+        "Ginger garlic"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Atta dough with no maida, chicken filling, steamed (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "atta_paneer_momos_steamed",
+      "name": "Whole Wheat Paneer Momos Steamed",
+      "aliases": [
+        "atta paneer momos",
+        "atta momo paneer",
+        "whole wheat paneer momo",
+        "wheat paneer momos",
+        "atta paneer momo steamed"
+      ],
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 25
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 150
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 205,
+        "protein": 8,
+        "carbohydrates": 31,
+        "fat": 6,
+        "fiber": 2.5,
+        "sugar": 1.5,
+        "sodium": 390
+      },
+      "ingredients": [
+        "Whole wheat flour (atta)",
+        "Paneer",
+        "Capsicum",
+        "Onion"
+      ],
+      "tags": [
+        "contains_gluten",
+        "contains_dairy"
+      ],
+      "preparationMethod": "Atta dough with no maida, paneer filling, steamed (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "atta_mushroom_momos_steamed",
+      "name": "Whole Wheat Mushroom Momos Steamed",
+      "aliases": [
+        "atta mushroom momos",
+        "atta momo mushroom",
+        "whole wheat mushroom momo",
+        "wheat mushroom momos"
+      ],
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 25
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 150
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 158,
+        "protein": 4.5,
+        "carbohydrates": 31,
+        "fat": 2.5,
+        "fiber": 3,
+        "sugar": 2,
+        "sodium": 360
+      },
+      "ingredients": [
+        "Whole wheat flour (atta)",
+        "Button mushroom",
+        "Onion",
+        "Garlic"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Atta dough with no maida, mushroom filling, steamed (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "multigrain_veg_momos_steamed",
+      "name": "Multigrain Veg Momos Steamed",
+      "aliases": [
+        "multigrain momos",
+        "multigrain momo",
+        "multi grain veg momos",
+        "mixed grain momos",
+        "multigrain veg momo"
+      ],
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 25
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 150
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 167,
+        "protein": 5,
+        "carbohydrates": 33,
+        "fat": 2.5,
+        "fiber": 4,
+        "sugar": 2,
+        "sodium": 360
+      },
+      "ingredients": [
+        "Multigrain flour",
+        "Cabbage",
+        "Carrot",
+        "Onion"
+      ],
+      "tags": [],
+      "preparationMethod": "Multigrain flour dough with no maida, vegetable filling, steamed (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "besan_veg_momos_steamed",
+      "name": "Besan Veg Momos Steamed",
+      "aliases": [
+        "besan momos",
+        "besan momo",
+        "gram flour momos",
+        "chickpea flour momos",
+        "besan veg momo"
+      ],
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 25
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 150
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 172,
+        "protein": 7,
+        "carbohydrates": 30,
+        "fat": 3.5,
+        "fiber": 4,
+        "sugar": 2,
+        "sodium": 360
+      },
+      "ingredients": [
+        "Besan (gram flour)",
+        "Cabbage",
+        "Carrot",
+        "Onion"
+      ],
+      "tags": [],
+      "preparationMethod": "Besan dough with no maida, vegetable filling, steamed (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "cabbage_wrap_veg_momos",
+      "name": "Cabbage Wrap Veg Momos",
+      "aliases": [
+        "cabbage momos",
+        "cabbage momo",
+        "cabbage wrap momos",
+        "veg cabbage momos",
+        "no maida momos cabbage"
+      ],
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 30
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 180
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 70,
+        "protein": 3,
+        "carbohydrates": 9,
+        "fat": 3,
+        "fiber": 2.5,
+        "sugar": 3,
+        "sodium": 300
+      },
+      "ingredients": [
+        "Cabbage leaves",
+        "Carrot",
+        "Paneer or tofu",
+        "Onion",
+        "Soy sauce"
+      ],
+      "tags": [],
+      "preparationMethod": "Blanched cabbage leaf wrapped around a veg filling, steamed. No flour wrapper (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "lettuce_cup_chicken_momos",
+      "name": "Lettuce Cup Chicken Momos",
+      "aliases": [
+        "lettuce momos",
+        "lettuce wrap chicken momos",
+        "chicken lettuce momos",
+        "no flour chicken momos",
+        "lettuce chicken momo"
+      ],
+      "foodType": "non_vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 30
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 180
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 90,
+        "protein": 9,
+        "carbohydrates": 4,
+        "fat": 4.5,
+        "fiber": 1.5,
+        "sugar": 1,
+        "sodium": 380
+      },
+      "ingredients": [
+        "Lettuce leaves",
+        "Chicken mince",
+        "Onion",
+        "Ginger garlic",
+        "Soy sauce"
+      ],
+      "tags": [],
+      "preparationMethod": "Chicken filling served in lettuce cups, steamed (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    },
+    {
+      "id": "rice_paper_veg_momos",
+      "name": "Rice Paper Veg Momos",
+      "aliases": [
+        "rice paper momos",
+        "rice paper momo",
+        "rice wrapper momos",
+        "veg rice paper momos",
+        "rice sheet momos"
+      ],
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 momo",
+          "unit": "piece",
+          "grams": 20
+        },
+        {
+          "label": "6 momos",
+          "unit": "plate",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 166,
+        "protein": 3.5,
+        "carbohydrates": 30,
+        "fat": 4,
+        "fiber": 2,
+        "sugar": 2,
+        "sodium": 280
+      },
+      "ingredients": [
+        "Rice paper",
+        "Cabbage",
+        "Carrot",
+        "Capsicum",
+        "Sesame oil"
+      ],
+      "tags": [],
+      "preparationMethod": "Rice paper wrapper with veg filling, lightly steamed or pan fried (estimated)",
+      "subCategory": "momos",
+      "category": "chinese"
+    }
+  ]
+}
