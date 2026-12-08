@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.6",
+    date: "8 Dec 2026",
+    title: "Rotis made from dal",
+    changes: [
+      {
+        kind: "new",
+        title: "Urad, moong, chana, masoor, toor and mixed dal rotis",
+        text: "Search now finds rotis made from dal itself, including the white urad dal that is used for idli. Values are estimates, so check the label when it matters.",
+      },
+    ],
+  },
+  {
     version: "1.2.5",
     date: "8 Dec 2026",
     title: "Water is optional on Today, and momos without maida",

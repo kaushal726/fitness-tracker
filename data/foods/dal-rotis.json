@@ -1,0 +1,289 @@
+{
+  "defaults": {},
+  "foods": [
+    {
+      "id": "urad_dal_roti_dhuli",
+      "name": "Urad Dal Roti (Dhuli Urad, Idli Wali Dal)",
+      "aliases": [
+        "urad dal ki roti",
+        "white urad dal roti",
+        "dhuli urad ki roti",
+        "idli dal roti",
+        "urad dal chapati",
+        "urad ki roti"
+      ],
+      "category": "main_course",
+      "subCategory": "roti",
+      "cuisine": "north_indian",
+      "foodType": "vegan",
+      "servingOptions": [
+        {
+          "label": "1 roti",
+          "unit": "roti",
+          "grams": 60
+        },
+        {
+          "label": "2 rotis",
+          "unit": "serving",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 240,
+        "protein": 13,
+        "carbohydrates": 39,
+        "fat": 4.5,
+        "fiber": 5,
+        "sugar": 1,
+        "sodium": 180
+      },
+      "ingredients": [
+        "Dhuli urad dal (split white gram)",
+        "Whole wheat flour (atta)",
+        "Oil"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Dal ground to a flour or paste with a little atta to bind, rolled and cooked on a tawa with minimal oil (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "moong_dal_roti",
+      "name": "Moong Dal Roti",
+      "aliases": [
+        "moong dal ki roti",
+        "yellow moong roti",
+        "moong ki roti",
+        "moong dal chapati"
+      ],
+      "category": "main_course",
+      "subCategory": "roti",
+      "cuisine": "north_indian",
+      "foodType": "vegan",
+      "servingOptions": [
+        {
+          "label": "1 roti",
+          "unit": "roti",
+          "grams": 60
+        },
+        {
+          "label": "2 rotis",
+          "unit": "serving",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 238,
+        "protein": 14,
+        "carbohydrates": 38,
+        "fat": 4,
+        "fiber": 5,
+        "sugar": 1,
+        "sodium": 170
+      },
+      "ingredients": [
+        "Moong dal",
+        "Whole wheat flour (atta)",
+        "Oil"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Dal ground to a flour or paste with a little atta to bind, rolled and cooked on a tawa with minimal oil (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "chana_dal_roti",
+      "name": "Chana Dal Roti",
+      "aliases": [
+        "chana dal ki roti",
+        "bengal gram roti",
+        "chane ki dal ki roti",
+        "chana dal chapati"
+      ],
+      "category": "main_course",
+      "subCategory": "roti",
+      "cuisine": "north_indian",
+      "foodType": "vegan",
+      "servingOptions": [
+        {
+          "label": "1 roti",
+          "unit": "roti",
+          "grams": 60
+        },
+        {
+          "label": "2 rotis",
+          "unit": "serving",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 247,
+        "protein": 14,
+        "carbohydrates": 40,
+        "fat": 5,
+        "fiber": 7,
+        "sugar": 2,
+        "sodium": 190
+      },
+      "ingredients": [
+        "Chana dal",
+        "Whole wheat flour (atta)",
+        "Oil"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Dal ground to a flour or paste with a little atta to bind, rolled and cooked on a tawa with minimal oil (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "masoor_dal_roti",
+      "name": "Masoor Dal Roti",
+      "aliases": [
+        "masoor dal ki roti",
+        "red lentil roti",
+        "masoor ki roti",
+        "masoor dal chapati"
+      ],
+      "category": "main_course",
+      "subCategory": "roti",
+      "cuisine": "north_indian",
+      "foodType": "vegan",
+      "servingOptions": [
+        {
+          "label": "1 roti",
+          "unit": "roti",
+          "grams": 60
+        },
+        {
+          "label": "2 rotis",
+          "unit": "serving",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 232,
+        "protein": 14,
+        "carbohydrates": 38,
+        "fat": 3.8,
+        "fiber": 5,
+        "sugar": 1,
+        "sodium": 170
+      },
+      "ingredients": [
+        "Masoor dal",
+        "Whole wheat flour (atta)",
+        "Oil"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Dal ground to a flour or paste with a little atta to bind, rolled and cooked on a tawa with minimal oil (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "toor_dal_roti",
+      "name": "Toor Dal Roti",
+      "aliases": [
+        "toor dal ki roti",
+        "arhar dal ki roti",
+        "arhar roti",
+        "pigeon pea roti"
+      ],
+      "category": "main_course",
+      "subCategory": "roti",
+      "cuisine": "north_indian",
+      "foodType": "vegan",
+      "servingOptions": [
+        {
+          "label": "1 roti",
+          "unit": "roti",
+          "grams": 60
+        },
+        {
+          "label": "2 rotis",
+          "unit": "serving",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 236,
+        "protein": 13,
+        "carbohydrates": 40,
+        "fat": 4,
+        "fiber": 6,
+        "sugar": 1,
+        "sodium": 175
+      },
+      "ingredients": [
+        "Toor dal",
+        "Whole wheat flour (atta)",
+        "Oil"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Dal ground to a flour or paste with a little atta to bind, rolled and cooked on a tawa with minimal oil (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "mixed_dal_roti",
+      "name": "Mixed Dal Roti",
+      "aliases": [
+        "mix dal ki roti",
+        "panchmel dal roti",
+        "multi dal roti",
+        "mixed dal chapati"
+      ],
+      "category": "main_course",
+      "subCategory": "roti",
+      "cuisine": "north_indian",
+      "foodType": "vegan",
+      "servingOptions": [
+        {
+          "label": "1 roti",
+          "unit": "roti",
+          "grams": 60
+        },
+        {
+          "label": "2 rotis",
+          "unit": "serving",
+          "grams": 120
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 235,
+        "protein": 13.5,
+        "carbohydrates": 38,
+        "fat": 4.5,
+        "fiber": 6,
+        "sugar": 1,
+        "sodium": 175
+      },
+      "ingredients": [
+        "Mixed dals (moong, masoor, toor, chana)",
+        "Whole wheat flour (atta)",
+        "Oil"
+      ],
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Dal ground to a flour or paste with a little atta to bind, rolled and cooked on a tawa with minimal oil (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    }
+  ]
+}

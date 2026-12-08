@@ -1,5 +1,5 @@
 {
-  "count": 18931,
+  "count": 18937,
   "foods": [
     {"id":"beer_regular","name":"Beer Regular","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
     {"id":"beer_strong","name":"Beer Strong","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
@@ -3517,6 +3517,12 @@
     {"id":"amaranth_cooked","name":"Amaranth Cooked","category":"staples","subCategory":"cooked_grain","cuisine":"pan_indian","foodType":"vegan","file":"millets"},
     {"id":"buckwheat_cooked","name":"Buckwheat Cooked","category":"staples","subCategory":"cooked_grain","cuisine":"pan_indian","foodType":"vegan","file":"millets"},
     {"id":"quinoa_cooked_plain","name":"Quinoa Cooked Plain","category":"staples","subCategory":"cooked_grain","cuisine":"pan_indian","foodType":"vegan","file":"millets"},
+    {"id":"urad_dal_roti_dhuli","name":"Urad Dal Roti (Dhuli Urad, Idli Wali Dal)","category":"main_course","subCategory":"roti","cuisine":"north_indian","foodType":"vegan","file":"dal-rotis"},
+    {"id":"moong_dal_roti","name":"Moong Dal Roti","category":"main_course","subCategory":"roti","cuisine":"north_indian","foodType":"vegan","file":"dal-rotis"},
+    {"id":"chana_dal_roti","name":"Chana Dal Roti","category":"main_course","subCategory":"roti","cuisine":"north_indian","foodType":"vegan","file":"dal-rotis"},
+    {"id":"masoor_dal_roti","name":"Masoor Dal Roti","category":"main_course","subCategory":"roti","cuisine":"north_indian","foodType":"vegan","file":"dal-rotis"},
+    {"id":"toor_dal_roti","name":"Toor Dal Roti","category":"main_course","subCategory":"roti","cuisine":"north_indian","foodType":"vegan","file":"dal-rotis"},
+    {"id":"mixed_dal_roti","name":"Mixed Dal Roti","category":"main_course","subCategory":"roti","cuisine":"north_indian","foodType":"vegan","file":"dal-rotis"},
     {"id":"mutton_momos_steamed","name":"Mutton Momos Steamed","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"non_vegetarian","file":"momos-more"},
     {"id":"cheese_momos","name":"Cheese Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-more"},
     {"id":"corn_cheese_momos","name":"Corn Cheese Momos","category":"chinese","subCategory":"momos","cuisine":"nepali_tibetan","foodType":"vegetarian","file":"momos-more"},
