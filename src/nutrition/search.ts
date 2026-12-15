@@ -18,6 +18,8 @@ const MIN_SUBSTRING_LENGTH = 3;
 const SCORE = {
   exactName: 1000,
   exactAlias: 900,
+  /** Same words, but one is singular and the other plural: just below the spelling typed, so it never displaces it. */
+  singularSlip: 10,
   namePrefix: 530,
   /** Below a whole-word match in the name, so a "Veg Sandwich" beats a food that only lists "sandwich bread" as a nickname. */
   aliasPrefix: 450,
@@ -54,6 +56,9 @@ interface Indexed {
   name: string;
   nameWords: string[];
   aliases: string[];
+  /** The name and each nickname with every word reduced to its singular, to meet a query typed as "veg momo" for "veg momos". */
+  singularName: string;
+  singularAliases: Set<string>;
   aliasWords: Set<string>;
   textWords: Set<string>;
   categoryWords: Set<string>;
@@ -68,6 +73,8 @@ function index(food: Food): Indexed {
     name: normalizeForSearch(food.name),
     nameWords: tokenizeForSearch(food.name).map(stem),
     aliases,
+    singularName: tokenizeForSearch(food.name).map(stem).join(" "),
+    singularAliases: new Set(aliases.map((a) => a.split(" ").map(stem).join(" "))),
     aliasWords: new Set(aliases.flatMap((a) => a.split(" ")).map(stem)),
     textWords: new Set(tokenizeForSearch(food.searchableText).map(stem)),
     categoryWords: new Set(tokenizeForSearch(`${food.category} ${food.subCategory} ${food.cuisine}`).map(stem)),
@@ -134,8 +141,13 @@ function wordMatchScore(ix: Indexed, tokens: string[], fuzzy: boolean): number {
 }
 
 function baseScore(ix: Indexed, query: string, tokens: string[], fuzzy = true): number {
+  // Singular and plural are the same food: "veg momo" is "Veg Momos", "egg" is "Eggs".
+  const singular = tokens.join(" ");
+  const aliasScore = isUnaskedBrand(ix, tokens) ? SCORE.brandedExactAlias : SCORE.exactAlias;
   if (ix.name === query) return SCORE.exactName;
-  if (ix.aliases.includes(query)) return isUnaskedBrand(ix, tokens) ? SCORE.brandedExactAlias : SCORE.exactAlias;
+  if (ix.aliases.includes(query)) return aliasScore;
+  if (ix.singularName === singular) return SCORE.exactName - SCORE.singularSlip;
+  if (ix.singularAliases.has(singular)) return aliasScore - SCORE.singularSlip;
   const endsWord = (text: string) => text.length === query.length || text[query.length] === " ";
   if (ix.name.startsWith(query)) return endsWord(ix.name) ? SCORE.namePrefix : SCORE.partialWordPrefix;
   const words = wordMatchScore(ix, tokens, fuzzy);

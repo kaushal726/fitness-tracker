@@ -92,12 +92,25 @@ const PHRASES: [RegExp, string][] = [
   [/\bblack eyed peas?\b/g, "lobia"], [/\bkidney beans?\b/g, "rajma"], [/\bchick peas?\b/g, "chickpea"], [/\bice ?cream\b/g, "ice cream"], [/\bmilk ?shakes?\b/g, "milkshake"],
   [/\bcorn ?flakes\b/g, "cornflakes"], [/\bfrench fries\b/g, "fries"], [/\bgol ?gappe?a?s?\b/g, "pani puri"], [/\bphuchka\b/g, "pani puri"], [/\bwhole wheat\b/g, "wholewheat"],
   [/\bgulab jamoons?\b/g, "gulab jamun"], [/\bbread omlet+e?\b/g, "bread omelette"], [/\bomlet+e?\b/g, "omelette"], [/\bbisi ?bele ?(?:bhat|bath|bhaat)\b/g, "bisi bele bath"], [/\bbisibele\b/g, "bisi bele"],
+  // Black pepper, not a chilli: without this "mirch" below would turn "kali mirch" into "kali chilli" and a chilli search would list it.
+  [/\bkali ?mirch(?:i)?\b/g, "black pepper"],
 ];
+
+/** A word that ends in "s" but is not the plural of the spelling before it ("rawas" is a fish, not "rawa" twice over). */
+const NOT_PLURALS: ReadonlySet<string> = new Set(["rawas"]);
+
+/** The way the data spells a word; a plural ("chapatis") is spelled like its singular ("chapati" is a roti). */
+function respell(word: string): string {
+  const spelled = SPELLING_VARIANTS[word];
+  if (spelled !== undefined) return spelled;
+  const single = word.endsWith("s") && !NOT_PLURALS.has(word) ? SPELLING_VARIANTS[word.slice(0, -1)] : undefined;
+  return single ?? word;
+}
 
 /** normalizeText with every word spelled the way the data spells it, so either spelling finds the same foods. */
 export function normalizeForSearch(input: string): string {
   const text = PHRASES.reduce((t, [pattern, to]) => t.replace(pattern, to), normalizeText(input));
-  return text.split(" ").map((word) => SPELLING_VARIANTS[word] ?? word).join(" ");
+  return text.split(" ").map(respell).join(" ");
 }
 export function tokenizeForSearch(input: string): string[] {
   const text = normalizeForSearch(input);

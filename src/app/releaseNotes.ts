@@ -25,6 +25,28 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.7",
+    date: "15 Dec 2026",
+    title: "Smarter search and more soya dishes",
+    changes: [
+      {
+        kind: "fix",
+        title: "Chilli searches no longer list black pepper dishes",
+        text: "Searching for chilli chicken, chilli paneer or soya chilli used to bring up Kali Mirch dishes, which are made with black pepper. They now stay apart.",
+      },
+      {
+        kind: "better",
+        title: "Search understands plurals",
+        text: "Typing chapatis, veg momo or cashew now finds the same foods as chapati, veg momos or cashews, with the plain food first.",
+      },
+      {
+        kind: "new",
+        title: "Soya chaap starters and soyabean chilli",
+        text: "Chilli, manchurian, 65, schezwan, honey chilli, crispy, hot garlic, black pepper and lollipop soya chaap, dry or in gravy. Soyabean chilli and soya nuggets chilli now find the chilli soya chunks. Values are estimates, so check the label when it matters.",
+      },
+    ],
+  },
+  {
     version: "1.2.6",
     date: "8 Dec 2026",
     title: "Rotis made from dal",

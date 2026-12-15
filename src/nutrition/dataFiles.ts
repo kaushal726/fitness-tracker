@@ -134,6 +134,7 @@ import middleEastern from "../../data/foods/middle-eastern.json" with { type: "j
 import milkDrinks from "../../data/foods/milk-drinks.json" with { type: "json" };
 import millets from "../../data/foods/millets.json" with { type: "json" };
 import dalRotis from "../../data/foods/dal-rotis.json" with { type: "json" };
+import soyaChaapIndoChinese from "../../data/foods/soya-chaap-indo-chinese.json" with { type: "json" };
 import momosMore from "../../data/foods/momos-more.json" with { type: "json" };
 import momosWithoutMaida from "../../data/foods/momos-without-maida.json" with { type: "json" };
 import muttonBeefPork from "../../data/foods/mutton-beef-pork.json" with { type: "json" };
@@ -420,6 +421,7 @@ export const DATA_FILES: DataFile[] = [
   { name: "milk-drinks", data: milkDrinks as DataFile["data"] },
   { name: "millets", data: millets as DataFile["data"] },
   { name: "dal-rotis", data: dalRotis as DataFile["data"] },
+  { name: "soya-chaap-indo-chinese", data: soyaChaapIndoChinese as DataFile["data"] },
   { name: "momos-more", data: momosMore as DataFile["data"] },
   { name: "momos-without-maida", data: momosWithoutMaida as DataFile["data"] },
   { name: "mutton-beef-pork", data: muttonBeefPork as DataFile["data"] },

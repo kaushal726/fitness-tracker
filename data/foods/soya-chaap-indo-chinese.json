@@ -1,0 +1,509 @@
+{
+  "defaults": {},
+  "foods": [
+    {
+      "id": "chilli_soya_chaap_dry",
+      "name": "Chilli Soya Chaap (Dry)",
+      "aliases": [
+        "soya chaap chilli",
+        "soy chaap chilli",
+        "soyabean chaap chilli",
+        "chaap chilli",
+        "chilli soya chaap",
+        "chilli chaap",
+        "chilli soy chaap",
+        "chilli soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 178,
+        "protein": 9,
+        "carbohydrates": 14,
+        "fat": 9.5,
+        "fiber": 1.5,
+        "sugar": 3,
+        "sodium": 600
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "soya_chaap_manchurian_dry",
+      "name": "Soya Chaap Manchurian (Dry)",
+      "aliases": [
+        "soya chaap manchurian",
+        "soy chaap manchurian",
+        "soyabean chaap manchurian",
+        "chaap manchurian",
+        "manchurian soya chaap",
+        "manchurian chaap",
+        "manchurian soy chaap",
+        "manchurian soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 176,
+        "protein": 9,
+        "carbohydrates": 14,
+        "fat": 9.5,
+        "fiber": 1.5,
+        "sugar": 3,
+        "sodium": 620
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "soya_chaap_65_dry",
+      "name": "Soya Chaap 65 (Dry)",
+      "aliases": [
+        "soya chaap 65",
+        "soy chaap 65",
+        "soyabean chaap 65",
+        "chaap 65",
+        "65 soya chaap",
+        "65 chaap",
+        "65 soy chaap",
+        "65 soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 205,
+        "protein": 9,
+        "carbohydrates": 15,
+        "fat": 12.5,
+        "fiber": 1.5,
+        "sugar": 2,
+        "sodium": 640
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "schezwan_soya_chaap_dry",
+      "name": "Schezwan Soya Chaap (Dry)",
+      "aliases": [
+        "soya chaap schezwan",
+        "soy chaap schezwan",
+        "soyabean chaap schezwan",
+        "chaap schezwan",
+        "schezwan soya chaap",
+        "schezwan chaap",
+        "schezwan soy chaap",
+        "schezwan soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 182,
+        "protein": 9,
+        "carbohydrates": 14,
+        "fat": 10,
+        "fiber": 1.5,
+        "sugar": 3,
+        "sodium": 660
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "honey_chilli_soya_chaap_dry",
+      "name": "Honey Chilli Soya Chaap (Dry)",
+      "aliases": [
+        "soya chaap honey chilli",
+        "soy chaap honey chilli",
+        "soyabean chaap honey chilli",
+        "chaap honey chilli",
+        "honey chilli soya chaap",
+        "honey chilli chaap",
+        "honey chilli soy chaap",
+        "honey chilli soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 200,
+        "protein": 9,
+        "carbohydrates": 20,
+        "fat": 10,
+        "fiber": 1.5,
+        "sugar": 8,
+        "sodium": 600
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "crispy_soya_chaap_dry",
+      "name": "Crispy Soya Chaap (Dry)",
+      "aliases": [
+        "soya chaap crispy",
+        "soy chaap crispy",
+        "soyabean chaap crispy",
+        "chaap crispy",
+        "crispy soya chaap",
+        "crispy chaap",
+        "crispy soy chaap",
+        "crispy soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 230,
+        "protein": 10,
+        "carbohydrates": 17,
+        "fat": 14,
+        "fiber": 1.5,
+        "sugar": 2,
+        "sodium": 520
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "soya_chaap_in_hot_garlic_sauce_dry",
+      "name": "Soya Chaap In Hot Garlic Sauce (Dry)",
+      "aliases": [
+        "soya chaap hot garlic",
+        "soy chaap hot garlic",
+        "soyabean chaap hot garlic",
+        "chaap hot garlic",
+        "hot garlic soya chaap",
+        "hot garlic chaap",
+        "hot garlic soy chaap",
+        "hot garlic soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 176,
+        "protein": 9,
+        "carbohydrates": 14,
+        "fat": 9.5,
+        "fiber": 1.5,
+        "sugar": 3,
+        "sodium": 640
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "soya_chaap_black_pepper_dry",
+      "name": "Soya Chaap Black Pepper (Dry)",
+      "aliases": [
+        "soya chaap black pepper",
+        "soy chaap black pepper",
+        "soyabean chaap black pepper",
+        "chaap black pepper",
+        "black pepper soya chaap",
+        "black pepper chaap",
+        "black pepper soy chaap",
+        "black pepper soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 174,
+        "protein": 9,
+        "carbohydrates": 13,
+        "fat": 9.5,
+        "fiber": 1.5,
+        "sugar": 2,
+        "sodium": 560
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "soya_chaap_lollipop_dry",
+      "name": "Soya Chaap Lollipop (Dry)",
+      "aliases": [
+        "soya chaap lollipop",
+        "soy chaap lollipop",
+        "soyabean chaap lollipop",
+        "chaap lollipop",
+        "lollipop soya chaap",
+        "lollipop chaap",
+        "lollipop soy chaap",
+        "lollipop soya chaap dry"
+      ],
+      "category": "chinese",
+      "subCategory": "starter",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 plate",
+          "unit": "plate",
+          "grams": 200
+        },
+        {
+          "label": "1 piece",
+          "unit": "piece",
+          "grams": 30
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 215,
+        "protein": 9,
+        "carbohydrates": 17,
+        "fat": 12.5,
+        "fiber": 1.5,
+        "sugar": 3,
+        "sodium": 560
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces tossed in the sauce, dry style like veg manchurian dry (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "chilli_soya_chaap_gravy",
+      "name": "Chilli Soya Chaap (Gravy)",
+      "aliases": [
+        "soya chaap chilli gravy",
+        "soy chaap chilli gravy",
+        "soyabean chaap chilli gravy",
+        "chaap chilli gravy",
+        "chilli soya chaap gravy",
+        "chilli chaap gravy",
+        "chilli soy chaap gravy"
+      ],
+      "category": "chinese",
+      "subCategory": "gravy",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 katori",
+          "unit": "katori",
+          "grams": 150
+        },
+        {
+          "label": "1 bowl",
+          "unit": "bowl",
+          "grams": 250
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 110,
+        "protein": 5,
+        "carbohydrates": 9,
+        "fat": 6,
+        "fiber": 1,
+        "sugar": 2,
+        "sodium": 380
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces in the sauce, gravy style like veg manchurian gravy (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    },
+    {
+      "id": "soya_chaap_manchurian_gravy",
+      "name": "Soya Chaap Manchurian (Gravy)",
+      "aliases": [
+        "soya chaap manchurian gravy",
+        "soy chaap manchurian gravy",
+        "soyabean chaap manchurian gravy",
+        "chaap manchurian gravy",
+        "manchurian soya chaap gravy",
+        "manchurian chaap gravy",
+        "manchurian soy chaap gravy"
+      ],
+      "category": "chinese",
+      "subCategory": "gravy",
+      "cuisine": "indo_chinese",
+      "foodType": "vegetarian",
+      "servingOptions": [
+        {
+          "label": "1 katori",
+          "unit": "katori",
+          "grams": 150
+        },
+        {
+          "label": "1 bowl",
+          "unit": "bowl",
+          "grams": 250
+        }
+      ],
+      "nutritionPer100g": {
+        "calories": 108,
+        "protein": 5,
+        "carbohydrates": 9,
+        "fat": 6,
+        "fiber": 1,
+        "sugar": 2,
+        "sodium": 390
+      },
+      "tags": [
+        "contains_gluten"
+      ],
+      "preparationMethod": "Soya chaap pieces in the sauce, gravy style like veg manchurian gravy (estimated)",
+      "nutritionConfidence": "low",
+      "dataSourceType": "estimated",
+      "variability": "high"
+    }
+  ]
+}

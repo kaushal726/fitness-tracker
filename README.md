@@ -50,7 +50,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 <!-- stats:start -->
 
-**Total foods: 18937** (748 composite, 18189 simple)
+**Total foods: 18948** (748 composite, 18200 simple)
 
 **By category**
 
@@ -61,7 +61,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Fast Food | 2012 |
 | Drinks | 1975 |
 | Packaged Food | 1303 |
-| Chinese | 1248 |
+| Chinese | 1259 |
 | Condiments & Cooking | 878 |
 | Sweets | 835 |
 | Breakfast | 834 |
@@ -83,7 +83,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | global | 4026 |
 | american | 969 |
 | north_indian | 960 |
-| indo_chinese | 929 |
+| indo_chinese | 940 |
 | punjabi | 730 |
 | tamil | 507 |
 | bengali | 364 |
@@ -142,7 +142,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Food type | Foods |
 |---|---|
-| vegetarian | 8544 |
+| vegetarian | 8555 |
 | vegan | 5272 |
 | non_vegetarian | 3921 |
 | eggetarian | 1200 |
@@ -152,7 +152,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Confidence | Foods |
 |---|---|
 | medium | 8901 |
-| low | 8565 |
+| low | 8576 |
 | high | 1471 |
 
 **By variability**
@@ -160,14 +160,14 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Variability | Foods |
 |---|---|
 | medium | 13755 |
-| high | 2640 |
+| high | 2651 |
 | low | 2542 |
 
 **By data source**
 
 | Data source | Foods |
 |---|---|
-| estimated | 10087 |
+| estimated | 10098 |
 | recipe_based | 6928 |
 | standard_reference | 1922 |
 
