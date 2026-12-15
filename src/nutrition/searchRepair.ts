@@ -5,7 +5,8 @@
 import { boundedDistance, fold, foldLimit, mustStartTheSame } from "./text.ts";
 
 const MIN_WORD_LENGTH = 3;
-const MAX_REPAIRS_PER_WORD = 3;
+/** Likeliest first; the search tries each and keeps the one that finds its food best, so a likelier-sounding guess cannot hide the right one. */
+const MAX_REPAIRS_PER_WORD = 5;
 /** A word this many foods use is taken as meant; a rarer one may be a slip that happens to be a real word ("wet" for "veg"). */
 const TRUSTED_COUNT = 3;
 

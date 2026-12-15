@@ -47,7 +47,7 @@ const SCORE = {
 } as const;
 
 /** How well one typed word matched a food. Higher is better; 0 is no match. */
-const LEVEL = { nameWord: 100, namePrefix: 90, aliasWord: 80, aliasPrefix: 70, textWord: 50, textPrefix: 40, nameSubstring: 30, fuzzy: 25 } as const;
+const LEVEL = { nameWord: 100, namePrefix: 90, aliasWord: 80, aliasPrefix: 70, textWord: 50, textPrefix: 40, nameSubstring: 30, fuzzy: 25, fuzzyOneSlip: 2, fuzzySameStart: 2 } as const;
 
 const POPULARITY = new Map<string, number>((popular.ids as string[]).map((id, i, all) => [id, SCORE.popularMax * (1 - i / all.length)]));
 
@@ -64,9 +64,11 @@ interface Indexed {
   categoryWords: Set<string>;
   /** The words of the brand, empty for a plain food. */
   brandWords: Set<string>;
+  /** True for a food of the built-in list, whose words nearWords() has already compared with a typed word. */
+  inRegistry: boolean;
 }
 
-function index(food: Food): Indexed {
+function index(food: Food, inRegistry = false): Indexed {
   const aliases = food.aliases.map(normalizeForSearch);
   return {
     food,
@@ -79,11 +81,12 @@ function index(food: Food): Indexed {
     textWords: new Set(tokenizeForSearch(food.searchableText).map(stem)),
     categoryWords: new Set(tokenizeForSearch(`${food.category} ${food.subCategory} ${food.cuisine}`).map(stem)),
     brandWords: new Set(tokenizeForSearch(food.brand ?? "").map(stem)),
+    inRegistry,
   };
 }
 
 let baseIndex: Indexed[] | null = null;
-const registryIndex = () => (baseIndex ??= getAllFoods().map(index));
+const registryIndex = () => (baseIndex ??= getAllFoods().map((food) => index(food, true)));
 
 let baseVocabulary: Vocabulary | null = null;
 const vocabularyOf = (pool: Indexed[]): Vocabulary => buildVocabulary(pool.map((ix) => [...ix.nameWords, ...ix.aliasWords]), (word) => SKIPPABLE_WORDS.has(word) || PARTICLES.has(word), SPELLING_VARIANTS);
@@ -98,11 +101,45 @@ function hasPrefix(words: Iterable<string>, token: string): boolean {
   return false;
 }
 
-function isFuzzy(words: Iterable<string>, token: string): boolean {
+/** How near one word is to the typed one when it is a slip away: 0 when it is not. One slip beats two, and a word that starts the same
+ * beats one that does not, since a slip rarely changes the first letter ("sabmar" is "sambar", not "tamar"). Stays below a whole-word match. */
+function slipLevel(word: string, token: string, max: number): number {
+  const distance = boundedDistance(token, word, max);
+  if (distance > max) return 0;
+  return LEVEL.fuzzy + (distance === 1 ? LEVEL.fuzzyOneSlip : 0) + (word[0] === token[0] ? LEVEL.fuzzySameStart : 0);
+}
+
+/** Every distinct word of the built-in list. A typed word is compared with these once, instead of with the words of each of 19,000 foods. */
+let registryWords: string[] | null = null;
+const distinctWords = (): string[] => (registryWords ??= [...new Set(registryIndex().flatMap((ix) => [...ix.nameWords, ...ix.aliasWords]))]);
+
+const NEAR_CACHE_SIZE = 64;
+const nearCache = new Map<string, Map<string, number>>();
+/** The words of the built-in list that are a slip away from the typed word, each with how near; kept for the last few typed words, so typing on adds little. */
+function nearWords(token: string): Map<string, number> {
+  const kept = nearCache.get(token);
+  if (kept) return kept;
+  const near = new Map<string, number>();
   const max = maxDistance(token);
-  if (max === 0) return false;
-  for (const w of words) if (boundedDistance(token, w, max) <= max) return true;
-  return false;
+  if (max > 0) for (const word of distinctWords()) { const level = slipLevel(word, token, max); if (level > 0) near.set(word, level); }
+  if (nearCache.size >= NEAR_CACHE_SIZE) nearCache.clear();
+  nearCache.set(token, near);
+  return near;
+}
+
+/** How near the closest of the food's words is to the typed one when it is a slip away: 0 when none is. */
+function fuzzyLevel(ix: Indexed, token: string): number {
+  const max = maxDistance(token);
+  if (max === 0) return 0;
+  const near = ix.inRegistry ? nearWords(token) : null;
+  let best = 0;
+  for (const words of [ix.nameWords, ix.aliasWords]) {
+    for (const w of words) {
+      const level = near ? near.get(w) ?? 0 : slipLevel(w, token, max);
+      if (level > best) best = level;
+    }
+  }
+  return best;
 }
 
 function tokenLevel(ix: Indexed, token: string, fuzzy = true): number {
@@ -113,17 +150,18 @@ function tokenLevel(ix: Indexed, token: string, fuzzy = true): number {
   if (ix.textWords.has(token)) return LEVEL.textWord;
   if (hasPrefix(ix.textWords, token)) return LEVEL.textPrefix;
   if (token.length >= MIN_SUBSTRING_LENGTH && ix.nameWords.some((w) => w.includes(token))) return LEVEL.nameSubstring;
-  if (fuzzy && (isFuzzy(ix.nameWords, token) || isFuzzy(ix.aliasWords, token))) return LEVEL.fuzzy;
-  return 0;
+  return fuzzy ? fuzzyLevel(ix, token) : 0;
 }
 
 /** True when the food is a brand's product and none of the typed words is part of that brand. */
 const isUnaskedBrand = (ix: Indexed, tokens: string[]): boolean => ix.brandWords.size > 0 && !tokens.some((t) => ix.brandWords.has(t));
 
-/** True when the words stand next to each other, in this order, in the food's name. */
-function nameHasPhrase(nameWords: string[], tokens: string[]): boolean {
+/** True when the words stand next to each other, in this order, in the food's name. The last word may still be being typed ("corn sandwi"), and a word may be a slip away. */
+function nameHasPhrase(nameWords: string[], tokens: string[], fuzzy: boolean): boolean {
+  const last = tokens.length - 1;
+  const sameWord = (word: string, token: string): boolean => word === token || (fuzzy && boundedDistance(token, word, maxDistance(token)) <= maxDistance(token) && maxDistance(token) > 0);
   for (let start = 0; start + tokens.length <= nameWords.length; start++) {
-    if (tokens.every((t, i) => nameWords[start + i] === t)) return true;
+    if (tokens.every((t, i) => (i === last ? nameWords[start + i].startsWith(t) || sameWord(nameWords[start + i], t) : sameWord(nameWords[start + i], t)))) return true;
   }
   return false;
 }
@@ -136,7 +174,7 @@ function wordMatchScore(ix: Indexed, tokens: string[], fuzzy: boolean): number {
     if (level === 0) return 0;
     total += level;
   }
-  const together = tokens.length > 1 && nameHasPhrase(ix.nameWords, tokens) ? SCORE.phraseInName : 0;
+  const together = tokens.length > 1 && nameHasPhrase(ix.nameWords, tokens, fuzzy) ? SCORE.phraseInName : 0;
   return SCORE.wordMatchBase + (total / tokens.length) * SCORE.wordMatchPerLevel + together;
 }
 
@@ -149,8 +187,13 @@ function baseScore(ix: Indexed, query: string, tokens: string[], fuzzy = true): 
   if (ix.singularName === singular) return SCORE.exactName - SCORE.singularSlip;
   if (ix.singularAliases.has(singular)) return aliasScore - SCORE.singularSlip;
   const endsWord = (text: string) => text.length === query.length || text[query.length] === " ";
-  if (ix.name.startsWith(query)) return endsWord(ix.name) ? SCORE.namePrefix : SCORE.partialWordPrefix;
   const words = wordMatchScore(ix, tokens, fuzzy);
+  if (ix.name.startsWith(query) && endsWord(ix.name)) return SCORE.namePrefix;
+  // The same, once plurals are set aside: "tiger prawn" begins "Tiger Prawns Jumbo", whole words, only just below "Tiger Prawn (Grilled)".
+  if (ix.singularName.startsWith(singular) && (ix.singularName.length === singular.length || ix.singularName[singular.length] === " ")) return SCORE.namePrefix - SCORE.singularSlip;
+  // The name starts with what was typed but the last word is still being typed ("corn sandwi"): no better than the same words in a looser
+  // name, unless they also stand together, which the word score counts.
+  if (ix.name.startsWith(query)) return Math.max(SCORE.partialWordPrefix, words);
   // A nickname that starts with the query never ranks a food below what its own name's words earn.
   if (ix.aliases.some((a) => a.startsWith(query) && endsWord(a))) return Math.max(SCORE.aliasPrefix, words);
   return words;
@@ -214,7 +257,7 @@ export interface SearchOutcome {
 }
 
 /** The most readings of a query tried together; each unknown word multiplies them. */
-const MAX_READINGS = 8;
+const MAX_READINGS = 12;
 /** Fewer matches than this for a query with a descriptor word and the plain food is added after them. */
 const FEW_MATCHES = 5;
 
@@ -237,12 +280,12 @@ export function searchFoodDetailed(query: string, options: SearchOptions = {}): 
   const favorites = new Set(options.favoriteIds);
   const recents = new Map((options.recentIds ?? []).map((id, i) => [id, i]));
   const frequent = new Map((options.frequentIds ?? []).map((id, i) => [id, i]));
-  const pool = options.extraFoods?.length ? [...registryIndex(), ...options.extraFoods.map(index)] : registryIndex();
+  const pool = options.extraFoods?.length ? [...registryIndex(), ...options.extraFoods.map((food) => index(food))] : registryIndex();
   const allowed = (ix: Indexed): boolean => passesFilters(ix.food, options);
 
   /** The pool ranked by `base` (0 = no match), then by how common, favourite and recent a food is, and by a shorter name. */
-  const rank = (words: string[], base: (ix: Indexed) => number): Food[] => {
-    const scored: { food: Food; score: number }[] = [];
+  const rankScored = (words: string[], base: (ix: Indexed) => number): { food: Food; score: number; match: number }[] => {
+    const scored: { food: Food; score: number; match: number }[] = [];
     for (const ix of pool) {
       if (!allowed(ix)) continue;
       const b = base(ix);
@@ -258,11 +301,12 @@ export function searchFoodDetailed(query: string, options: SearchOptions = {}): 
         - (ix.food.type === "composite" ? SCORE.composite : 0)
         - (isUnaskedBrand(ix, words) ? SCORE.brandedPenalty : 0)
         - ix.name.length * SCORE.perNameChar;
-      scored.push({ food: ix.food, score });
+      scored.push({ food: ix.food, score, match: b });
     }
     scored.sort((a, b) => b.score - a.score || a.food.name.localeCompare(b.food.name));
-    return scored.slice(0, options.limit ?? DEFAULT_LIMIT).map((s) => s.food);
+    return scored.slice(0, options.limit ?? DEFAULT_LIMIT);
   };
+  const rank = (words: string[], base: (ix: Indexed) => number): Food[] => rankScored(words, base).map((s) => s.food);
   const everyWord = (text: string, words: string[], fuzzy = true): Food[] => rank(words, (ix) => baseScore(ix, text, words, fuzzy));
 
   /** "fresh curd" matches a few branded foods; the plain food the descriptor only describes ("curd") follows them. */
@@ -287,11 +331,17 @@ export function searchFoodDetailed(query: string, options: SearchOptions = {}): 
   const vocabulary = options.extraFoods?.length ? vocabularyOf(pool) : (baseVocabulary ??= vocabularyOf(pool));
   const doubtful = new Set(tokens.filter((t) => !isSkippable(t) && !isTrustedWord(vocabulary, t)));
   if (doubtful.size > 0) {
-    // The first reading (every word as typed) is what already found nothing.
+    // The first reading (every word as typed) is what already found nothing. Each other reading is tried and the one whose best food
+    // matches best wins, the likelier reading first on a tie: a reading that only finds a loose match ("free toor") must not beat the one
+    // that finds the food by name ("fresh toor").
+    let best: { reading: string[]; found: { food: Food; score: number; match: number }[]; match: number } | null = null;
     for (const reading of readings(tokens, doubtful, vocabulary).slice(1)) {
-      const repaired = everyWord(reading.join(" "), reading, false);
-      if (repaired.length > 0) return { foods: repaired, closest: false, corrected: reading.join(" ") };
+      const found = rankScored(reading, (ix) => baseScore(ix, reading.join(" "), reading, false));
+      // How well the best food matches the words, before how common the food is: a popular food must not make a loose reading win.
+      const match = found.reduce((top, f) => Math.max(top, f.match), 0);
+      if (found.length > 0 && (best === null || match > best.match)) best = { reading, found, match };
     }
+    if (best) return { foods: best.found.map((f) => f.food), closest: false, corrected: best.reading.join(" ") };
   }
   if (tokens.length < 2) return { foods: [], closest: false };
 

@@ -25,6 +25,28 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.8",
+    date: "15 Dec 2026",
+    title: "Faster, more forgiving search",
+    changes: [
+      {
+        kind: "better",
+        title: "Search copes with typing mistakes",
+        text: "Swapped or missing letters, like sabmar idli or jera rusk, now find the right food much more often, and the closest spelling is picked first.",
+      },
+      {
+        kind: "better",
+        title: "Results while you are still typing",
+        text: "Typing half a word, like corn sandwi, now puts the food that starts with it at the top instead of foods that only share a word.",
+      },
+      {
+        kind: "better",
+        title: "Search is about twice as fast",
+        text: "Results come up sooner as you type, which helps most on older phones.",
+      },
+    ],
+  },
+  {
     version: "1.2.7",
     date: "15 Dec 2026",
     title: "Smarter search and more soya dishes",

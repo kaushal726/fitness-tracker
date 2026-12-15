@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { createCustomFood } from "./custom.ts";
 import { searchFood } from "./search.ts";
 import { normalizeForSearch } from "./text.ts";
 
@@ -47,5 +48,28 @@ describe("search reads the way a person types", () => {
     expect(names("chilli soya chaap", 1)).toEqual(["Chilli Soya Chaap (Dry)"]);
     expect(names("soya chaap manchurian", 2)).toEqual(["Soya Chaap Manchurian (Dry)", "Soya Chaap Manchurian (Gravy)"]);
     expect(names("soya chaap 65", 1)).toEqual(["Soya Chaap 65 (Dry)"]);
+  });
+
+  it("finds a food while its last word is still being typed", () => {
+    expect(names("corn sandwi", 1)).toEqual(["Corn Sandwich"]);
+    expect(names("sambar idl", 3)).toContain("Sambar Idli");
+  });
+
+  it("finds a food whose word has two letters swapped, with the whole name ahead of foods that share one word", () => {
+    expect(names("sabmar idli", 1)).toEqual(["Sambar Idli"]);
+    expect(names("kdahi chawal", 2)).toContain("Kadhi Chawal");
+  });
+
+  it("puts the singular name ahead of a plural-led name that only continues it", () => {
+    expect(names("tiger prawn", 1)[0]).toMatch(/^Tiger Prawn \(/);
+  });
+
+  it("reads a word nobody has as the likeliest sound of the whole query", () => {
+    expect(names("jera rusk", 1)).toEqual(["Jeera Rusk"]);
+  });
+
+  it("finds the user's own food through a slip in a word", () => {
+    const own = createCustomFood({ id: "custom_slip", name: "Amma Sambar", servingLabel: "1 bowl", calories: 120, protein: 5, carbs: 18, fat: 3, fiber: 4 });
+    expect(searchFood("amma sabmar", { limit: 3, extraFoods: [own] })[0]?.id).toBe("custom_slip");
   });
 });
