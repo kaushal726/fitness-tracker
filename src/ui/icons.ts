@@ -36,6 +36,7 @@ export {
   LuScale as IconScale,
   LuSearch as IconSearch,
   LuShare as IconBrowserShare,
+  LuLink as IconLink,
   LuShare2 as IconShare,
   LuShieldCheck as IconShield,
   LuSmartphone as IconPhone,

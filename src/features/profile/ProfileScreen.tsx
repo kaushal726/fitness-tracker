@@ -13,9 +13,10 @@ import { formatHour, MEAL_ORDER } from "../../domain/meals.ts";
 import { formatVolume, waterGoal } from "../../domain/water.ts";
 import { downloadBlob } from "../../lib/files.ts";
 import { formatNumber } from "../../lib/format.ts";
+import { copyText } from "../../lib/share.ts";
 import { Avatar } from "../../ui/Avatar";
 import { useConfirm } from "../../ui/Confirm";
-import { IconBell, IconBook, IconClock, IconColor, IconDownload, IconFlame, IconInfo, IconPalette, IconPhone, IconShare, IconText, IconTarget, IconTrash, IconUpload, IconWater } from "../../ui/icons";
+import { IconBell, IconBook, IconClock, IconColor, IconDownload, IconFlame, IconInfo, IconLink, IconPalette, IconPhone, IconShare, IconText, IconTarget, IconTrash, IconUpload, IconWater } from "../../ui/icons";
 import { MadeWithLove } from "../../ui/MadeWithLove";
 import { Segmented } from "../../ui/Segmented";
 import { SettingsGroup, SettingsRow } from "../../ui/SettingsList";
@@ -81,6 +82,20 @@ export function ProfileScreen({ profile, today }: { profile: Profile; today: str
     toast("Backup restored");
   };
 
+  const shareApp = async () => {
+    const url = new URL(import.meta.env.BASE_URL, window.location.origin).href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: APP_NAME, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    if (await copyText(url).catch(() => false)) toast("App link copied");
+    else window.prompt("Copy the app link", url);
+  };
+
   const erase = async () => {
     const ok = await confirm({ title: "Erase all data?", message: session ? "Your goal, your logs and your own foods are deleted from this phone and from your account. This cannot be undone." : "Your goal, your logs and your own foods are deleted from this device. This cannot be undone.", confirmLabel: "Erase everything", danger: true });
     if (ok) resetAll();
@@ -119,6 +134,7 @@ export function ProfileScreen({ profile, today }: { profile: Profile; today: str
       <AccountSection />
 
       <SettingsGroup label="Share">
+        <SettingsRow icon={<IconLink />} tone="green" title="Share app" subtitle={`Send a link to ${APP_NAME}`} onClick={shareApp} />
         <SettingsRow icon={<IconShare />} tone="blue" title="Share your progress" subtitle="Today as a picture, a month as a report" onClick={() => setOpen("share")} />
       </SettingsGroup>
 
