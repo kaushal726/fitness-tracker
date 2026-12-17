@@ -19,9 +19,15 @@ export function Switch({ label, hint, checked, onChange, disabled }: SwitchProps
         <span className={styles.label}>{label}</span>
         {hint && <span className={styles.hint}>{hint}</span>}
       </span>
-      <span className={cx(styles.track, checked && styles.on)} aria-hidden>
-        <span className={styles.thumb} />
-      </span>
+      <SwitchTrack checked={checked} />
     </button>
+  );
+}
+
+export function SwitchTrack({ checked }: { checked: boolean }) {
+  return (
+    <span className={cx(styles.track, checked && styles.on)} aria-hidden>
+      <span className={styles.thumb} />
+    </span>
   );
 }

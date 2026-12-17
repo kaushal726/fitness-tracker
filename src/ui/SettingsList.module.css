@@ -95,6 +95,10 @@ button.row:active {
   white-space: nowrap;
 }
 
+.row[role="switch"] .subtitle {
+  white-space: normal;
+}
+
 .value {
   flex: none;
   max-width: 45%;

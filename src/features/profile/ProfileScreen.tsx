@@ -16,11 +16,10 @@ import { formatNumber } from "../../lib/format.ts";
 import { copyText } from "../../lib/share.ts";
 import { Avatar } from "../../ui/Avatar";
 import { useConfirm } from "../../ui/Confirm";
-import { IconBell, IconBook, IconClock, IconColor, IconDownload, IconFlame, IconInfo, IconLink, IconPalette, IconPhone, IconShare, IconText, IconTarget, IconTrash, IconUpload, IconWater } from "../../ui/icons";
+import { IconBell, IconBook, IconClock, IconColor, IconDownload, IconDrops, IconFlame, IconInfo, IconLink, IconPalette, IconPhone, IconShare, IconText, IconTarget, IconTrash, IconUpload, IconWater } from "../../ui/icons";
 import { MadeWithLove } from "../../ui/MadeWithLove";
 import { Segmented } from "../../ui/Segmented";
 import { SettingsGroup, SettingsRow } from "../../ui/SettingsList";
-import { Switch } from "../../ui/Switch";
 import { useToast } from "../../ui/Toast";
 import { PlanPreview } from "../onboarding/PlanPreview.tsx";
 import { useSession } from "../../sync/session.ts";
@@ -125,7 +124,7 @@ export function ProfileScreen({ profile, today }: { profile: Profile; today: str
         <SettingsRow icon={<IconClock />} tone="blue" title="Meal times" subtitle={mealTimes} onClick={() => setOpen("meals")} />
         <SettingsRow icon={<IconBell />} tone="amber" title="Reminders" subtitle={reminderSummary} value={settings.reminders.enabled || settings.waterReminders.enabled ? "On" : "Off"} onClick={() => setOpen("reminders")} />
         <SettingsRow icon={<IconWater />} tone="blue" title="Water" subtitle={water.custom ? `Set by you · one glass is ${settings.waterGlassMl} ml` : `From your weight · one glass is ${settings.waterGlassMl} ml`} value={formatVolume(water.ml)} onClick={() => setOpen("water")} />
-        <Switch label="Show water on Today" hint="Adds the water card to the home screen" checked={settings.showWaterOnHome} onChange={(showWaterOnHome) => saveSettings({ showWaterOnHome })} />
+        <SettingsRow icon={<IconDrops />} tone="blue" title="Show water on Today" subtitle="Adds the water card to the home screen" checked={settings.showWaterOnHome} onClick={() => saveSettings({ showWaterOnHome: !settings.showWaterOnHome })} />
         <SettingsRow icon={<IconBook />} tone="rose" title="My foods" subtitle="Foods you added yourself" value={customFoods.length ? String(customFoods.length) : undefined} onClick={() => setOpen("foods")} />
       </SettingsGroup>
 
