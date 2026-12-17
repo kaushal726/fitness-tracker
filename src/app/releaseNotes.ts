@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.9",
+    date: "17 Dec 2026",
+    title: "Share EatRight with friends",
+    changes: [
+      {
+        kind: "new",
+        title: "Share the app from Settings",
+        text: "Tap Share app to send a friend a link to EatRight. If your device can’t open a share menu, you can copy the link instead. Your logs and progress stay private.",
+      },
+      {
+        kind: "fix",
+        title: "Water toggle in Settings",
+        text: "The Show water on Today switch now lines up with the other settings, and its description wraps on small screens.",
+      },
+    ],
+  },
+  {
     version: "1.2.8",
     date: "15 Dec 2026",
     title: "Faster, more forgiving search",

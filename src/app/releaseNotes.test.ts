@@ -40,10 +40,10 @@ describe("release notes", () => {
 });
 
 describe("when the note is shown", () => {
-  const latest = "1.2.8";
+  const latest = latestRelease().version;
   it("shows it once to someone who has the app and has not seen this release", () => {
     expect(shouldShowReleaseNotes({ seen: null, latest, hasProfile: true })).toBe(true);
-    expect(shouldShowReleaseNotes({ seen: "1.0.0", latest, hasProfile: true })).toBe(true);
+    expect(shouldShowReleaseNotes({ seen: RELEASES[1].version, latest, hasProfile: true })).toBe(true);
     expect(shouldShowReleaseNotes({ seen: latest, latest, hasProfile: true })).toBe(false);
   });
 
