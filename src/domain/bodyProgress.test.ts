@@ -10,6 +10,8 @@ const TDEE = 2500;
 const GOAL = 2000;
 const TODAY = "2026-10-20";
 const profile: Profile = { name: "A", age: 30, gender: "male", heightCm: 175, weightKg: 85, goal: "lose_fat", targetWeightKg: 75, weeks: 20, activity: "light", weightDate: "2026-10-01", startWeightKg: 85 };
+/** A profile saved before the weigh-in date existed. */
+const older: Profile = { ...profile, weightDate: undefined, startWeightKg: undefined };
 const day = (n: number) => `2026-10-${String(n).padStart(2, "0")}`;
 const run = (entries: ReturnType<typeof entry>[], p: Profile = profile) => bodyProgress({ entries, profile: p, tdee: TDEE, goalCalories: GOAL, today: TODAY });
 /** Every day from the 2nd to the 11th at the same intake. */
@@ -23,8 +25,7 @@ describe("which days count", () => {
   });
 
   it("counts from the first logged day when the profile has no weigh-in date", () => {
-    const old: Profile = { ...profile, weightDate: undefined, startWeightKg: undefined };
-    const p = run([entry(day(1), 1500), entry(day(2), 1700)], old);
+    const p = run([entry(day(1), 1500), entry(day(2), 1700)], older);
     expect(p.countedDays).toBe(2);
     expect(p.since).toBe(day(1));
     expect(p.startKg).toBe(85);
@@ -32,7 +33,7 @@ describe("which days count", () => {
 
   it("counts the finished days since the weigh-in, logged or not", () => {
     expect(run([entry(day(5), 1800)]).elapsedDays).toBe(18); // 2nd to 19th
-    expect(run([entry(day(5), 1800)], { ...profile, weightDate: undefined, startWeightKg: undefined }).elapsedDays).toBe(15); // 5th to 19th
+    expect(run([entry(day(5), 1800)], older).elapsedDays).toBe(15); // 5th to 19th
     expect(run([]).elapsedDays).toBe(18);
   });
 
@@ -121,6 +122,14 @@ describe("the path and the weeks", () => {
     expect(p.path.length).toBe(p.countedDays + 2);
   });
 
+  it("puts two points on the first day of a profile with no weigh-in date: the weight it holds, then the estimate after that day's food", () => {
+    // The chart's screen-reader table cannot key its rows by date alone because of this.
+    const p = run([entry(day(5), 1700), entry(day(6), 1900)], older);
+    expect(p.path[0]).toEqual({ date: day(5), kg: 85 });
+    expect(p.path[1].kg).toBeCloseTo(85 + (1700 - TDEE) / KCAL_PER_KG, 9);
+    expect(p.path.map((point) => point.date)).toEqual([day(5), day(5), day(6), TODAY]);
+  });
+
   it("splits the change into Monday weeks that add back up to the whole", () => {
     const p = run(steady(2100, 16)); // 2nd to 17th, across three weeks
     expect(p.weeks.length).toBeLessThanOrEqual(WEEKS_SHOWN);
@@ -143,5 +152,22 @@ describe("generated scenarios", () => {
       if (p.kgPerWeek !== null && p.target?.status === "heading") expect(p.target.etaDays).toBeGreaterThan(0);
       if (p.kgPerWeek === null) expect(p.target?.status === "unknown" || p.target?.status === "reached").toBe(true);
     }
+  });
+
+  it("lists the path's days in order, each once, apart from the two points a profile with no weigh-in date starts with", () => {
+    const next = random(11);
+    const pathDates = (entries: ReturnType<typeof entry>[], p: Profile) => run(entries, p).path.map((point) => point.date);
+    const eachOnce = (days: string[]) => expect(days).toEqual([...new Set(days)].sort());
+    let startedOnOneDay = 0;
+    for (let round = 0; round < 60; round++) {
+      const entries = [];
+      for (let d = 1 + Math.floor(next() * 6); d < 20; d++) if (next() > 0.3) entries.push(entry(day(d), 100 + Math.floor(next() * 1700)));
+      eachOnce(pathDates(entries, profile));
+      const fromFirstLogged = pathDates(entries, older);
+      expect(fromFirstLogged).toEqual([...fromFirstLogged].sort());
+      eachOnce(fromFirstLogged.slice(1));
+      if (fromFirstLogged[0] === fromFirstLogged[1]) startedOnOneDay += 1;
+    }
+    expect(startedOnOneDay).toBeGreaterThan(0);
   });
 });

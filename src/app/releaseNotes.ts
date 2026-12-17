@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.10",
+    date: "17 Dec 2026",
+    title: "Weight history for screen readers",
+    changes: [
+      {
+        kind: "fix",
+        title: "Two weights on the first day",
+        text: "If your profile has no weigh-in date, the weight chart’s screen reader table now keeps your starting weight and your first day’s estimate in separate rows as the chart updates.",
+      },
+    ],
+  },
+  {
     version: "1.2.9",
     date: "17 Dec 2026",
     title: "Share EatRight with friends",

@@ -79,7 +79,8 @@ export function WeightPathChart({ progress }: Props) {
       <div className="visually-hidden">
         <table>
           <caption>Estimated weight on the days that count, in kg</caption>
-          <tbody>{points.map((p) => <tr key={p.date}><th scope="row">{formatDate(p.date)}</th><td>{p.kg.toFixed(1)}</td></tr>)}</tbody>
+          {/* A date alone can repeat: a profile with no weigh-in date has two points on its first day. */}
+          <tbody>{points.map((p, i) => <tr key={`${p.date}-${i}`}><th scope="row">{formatDate(p.date)}</th><td>{p.kg.toFixed(1)}</td></tr>)}</tbody>
         </table>
       </div>
     </figure>
