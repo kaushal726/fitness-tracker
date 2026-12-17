@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.11",
+    date: "17 Dec 2026",
+    title: "Chicken Patpora",
+    changes: [
+      {
+        kind: "new",
+        title: "Log Jharkhand’s leaf-roasted chicken",
+        text: "Search for Chicken Patpora or Patpora Chicken and log it by plate, katori or gram. Nutrition estimates exclude bones and the leaf wrapping.",
+      },
+    ],
+  },
+  {
     version: "1.2.10",
     date: "17 Dec 2026",
     title: "Weight history for screen readers",

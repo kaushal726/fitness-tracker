@@ -1,5 +1,5 @@
 {
-  "count": 18948,
+  "count": 18949,
   "foods": [
     {"id":"beer_regular","name":"Beer Regular","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
     {"id":"beer_strong","name":"Beer Strong","category":"drinks","subCategory":"alcohol","cuisine":"global","foodType":"vegan","file":"alcoholic-beverages"},
@@ -605,6 +605,7 @@
     {"id":"dehrori_rice_flour_curd_sweet","name":"Dehrori (Rice Flour Curd Sweet)","category":"sweets","subCategory":"fried_sweet","cuisine":"chhattisgarhi","foodType":"vegetarian","file":"chhattisgarhi"},
     {"id":"khurmi_jaggery_wheat_sticks","name":"Khurmi (Jaggery Wheat Sticks)","category":"sweets","subCategory":"jaggery_sweet","cuisine":"chhattisgarhi","foodType":"vegan","file":"chhattisgarhi"},
     {"id":"tikhur_halwa_arrowroot_halwa","name":"Tikhur Halwa (Arrowroot Halwa)","category":"sweets","subCategory":"halwa","cuisine":"chhattisgarhi","foodType":"vegetarian","file":"chhattisgarhi"},
+    {"id":"chicken_patpora","name":"Chicken Patpora","category":"main_course","subCategory":"chicken","cuisine":"jharkhandi","foodType":"non_vegetarian","file":"chicken"},
     {"id":"chicken_lababdar","name":"Chicken Lababdar","category":"main_course","subCategory":"chicken","cuisine":"punjabi","foodType":"non_vegetarian","file":"chicken"},
     {"id":"chicken_do_pyaza","name":"Chicken Do Pyaza","category":"main_course","subCategory":"chicken","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken"},
     {"id":"chicken_bhuna","name":"Chicken Bhuna","category":"main_course","subCategory":"chicken","cuisine":"north_indian","foodType":"non_vegetarian","file":"chicken"},
