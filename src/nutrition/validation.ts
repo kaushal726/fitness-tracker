@@ -7,6 +7,7 @@ import popular from "../../data/popular-foods.json" with { type: "json" };
 import { ALCOHOL_SUB_CATEGORY, KCAL_PER_G } from "./constants.ts";
 import { DATA_FILES } from "./dataFiles.ts";
 import { isComposite } from "./loader.ts";
+import { allMealFoodIds } from "./mealFoods.ts";
 import { foodsLoaded, getAllFoods, getFoodById, setDataFiles } from "./registry.ts";
 import { normalizeText } from "./text.ts";
 import { baseUnitId, resolveUnitId } from "./units.ts";
@@ -152,5 +153,6 @@ export function validateDataset(): Issue[] {
     if (food.type === "composite") checkNutrition(food.nutritionPer100g, push, food.subCategory === ALCOHOL_SUB_CATEGORY);
   }
   for (const id of popular.ids) if (!getFoodById(id)) issues.push({ level: "error", id, file: "popular-foods", message: "popular-foods.json lists an id that does not exist" });
+  for (const id of new Set(allMealFoodIds())) if (!getFoodById(id)) issues.push({ level: "error", id, file: "meal-foods", message: "meal-foods.json lists an id that does not exist" });
   return issues;
 }

@@ -1,0 +1,67 @@
+{
+  "_readme": "What people really eat at each meal, most common first. The Add page suggests from these lists, so a food belongs here only if someone would eat it at that meal as it is: no raw ingredients. 'popular' is the everyday plate, 'protein' closes a protein gap, 'light' is healthy and low in calories, 'change' is for a change from the usual, and 'sides' only ever goes with something else. Ids that do not exist are reported by validation.",
+  "meals": {
+    "breakfast": {
+      "sides": ["aloo_sabzi", "chole"],
+      "popular": ["milk_tea", "poha", "aloo_paratha", "idli", "masala_dosa", "egg_boiled", "bread_butter_toast", "omelette", "upma", "banana", "puri", "paratha", "coffee_milk_sugar", "plain_dosa", "oats_porridge_water", "besan_chilla", "milk", "cornflakes_with_milk", "medu_vada", "veg_sandwich", "curd", "poori_sabzi", "paneer_paratha", "sambar", "uttapam", "egg_bhurji", "maggi_masala_noodles_cooked"],
+      "protein": ["omelette", "egg_boiled", "moong_dal_chilla", "protein_shake", "sprouts_salad", "egg_bhurji", "paneer_bhurji", "besan_chilla", "greek_yogurt", "egg_white", "oats_bowl", "paneer_paratha", "egg_sandwich", "sattu_sharbat"],
+      "light": ["oats_porridge_water", "idli", "moong_dal_chilla", "sprouts_salad", "papaya", "poha", "egg_white", "upma", "fruit_salad", "besan_chilla", "apple", "dhokla", "greek_yogurt", "ragi_dosa"],
+      "change": ["thepla", "sabudana_khichdi", "pesarattu", "ven_pongal", "sattu_paratha", "misal_pav", "french_toast", "rava_dosa", "appam", "thalipeeth", "gobi_paratha", "methi_paratha", "litti_chokha", "handvo", "set_dosa", "idiyappam", "chole_bhature", "pancakes", "muesli", "neer_dosa", "podi_idli", "mooli_paratha"]
+    },
+    "lunch": {
+      "sides": ["papad_roasted", "kheer"],
+      "popular": ["roti", "steamed_rice", "dal_tadka", "mix_veg", "rajma", "curd", "chicken_curry", "aloo_gobi", "chole", "paneer_butter_masala", "green_salad", "bhindi_masala", "egg_curry", "sambar", "palak_paneer", "veg_pulao", "home_thali", "chicken_biryani", "buttermilk", "fish_curry", "khichdi", "curd_rice", "punjabi_kadhi", "jeera_rice", "aloo_matar", "veg_biryani"],
+      "protein": ["chicken_curry", "rajma", "egg_curry", "paneer_bhurji", "chicken_breast_grilled", "chole", "fish_curry", "dal_tadka", "soya_chunk_curry", "palak_paneer", "kala_chana_curry", "sprouts_salad", "greek_yogurt", "curd", "chicken_rice_bowl", "moong_dal"],
+      "light": ["green_salad", "moong_dal", "lauki_sabzi", "khichdi", "buttermilk", "kachumber_salad", "mix_veg", "cucumber_raita", "bhindi_masala", "sprouts_salad", "curd_rice", "dal_palak", "karela_sabzi", "sambar"],
+      "change": ["bisi_bele_bath", "lemon_rice", "dal_makhani", "litti_chokha", "kadhi_chawal", "baingan_bharta", "veg_fried_rice", "tamarind_rice", "missi_roti", "sarson_ka_saag", "malai_kofta", "mutton_curry", "butter_chicken", "south_indian_meals", "keema", "egg_biryani", "matar_paneer", "kadai_paneer", "coconut_rice", "prawn_curry", "kala_chana_curry", "chicken_korma"]
+    },
+    "snack": {
+      "sides": ["green_chutney", "tamarind_chutney", "tomato_ketchup"],
+      "popular": ["milk_tea", "banana", "samosa", "marie_biscuit", "roasted_chana", "apple", "coffee_milk_sugar", "roasted_makhana", "veg_sandwich", "peanuts_roasted", "bhel_puri", "pakora", "vada_pav", "egg_boiled", "maggi_masala_noodles_cooked", "pani_puri", "popcorn_plain", "coconut_water", "parle_g_biscuit", "almonds", "aloo_tikki", "veg_momos", "cold_coffee", "potato_chips", "mango", "green_tea"],
+      "protein": ["egg_boiled", "roasted_chana", "protein_shake", "sprouts_salad", "paneer_tikka", "greek_yogurt", "peanuts_roasted", "chicken_tikka", "protein_bar", "almonds", "milk", "egg_white", "sattu_sharbat", "grilled_paneer"],
+      "light": ["roasted_makhana", "fruit_salad", "coconut_water", "sprouts_salad", "roasted_chana", "apple", "green_tea", "papaya", "guava", "popcorn_plain", "watermelon", "buttermilk", "orange", "dhokla", "egg_white"],
+      "change": ["dahi_puri", "pav_bhaji", "kachori", "sev_puri", "ragda_pattice", "khandvi", "dahi_vada", "papdi_chaat", "sabudana_vada", "muri_ghugni_puffed_rice_with_black_chana_curry", "sweet_corn_soup", "paneer_roll", "egg_roll", "banana_shake", "french_fries", "grilled_sandwich", "mango_shake", "dhuska", "trail_mix", "veg_puff", "kanda_bhaji", "chicken_momos"]
+    },
+    "dinner": {
+      "sides": ["papad_roasted", "kheer"],
+      "popular": ["roti", "dal_tadka", "mix_veg", "steamed_rice", "paneer_butter_masala", "chicken_curry", "aloo_gobi", "khichdi", "egg_curry", "green_salad", "curd", "bhindi_masala", "palak_paneer", "jeera_rice", "aloo_matar", "rajma", "veg_pulao", "chole", "paratha", "fish_curry", "chicken_biryani", "matar_paneer", "butter_chicken", "veg_fried_rice", "tomato_soup_creamy", "milk"],
+      "protein": ["paneer_bhurji", "egg_curry", "chicken_breast_grilled", "chicken_curry", "dal_tadka", "palak_paneer", "fish_curry", "moong_dal", "soya_chunk_curry", "tandoori_chicken", "egg_bhurji", "rajma", "grilled_paneer", "omelette", "kala_chana_curry", "milk"],
+      "light": ["khichdi", "moong_dal", "tomato_soup_creamy", "green_salad", "lauki_sabzi", "moong_dal_chilla", "sweet_corn_soup", "mix_veg", "hot_and_sour_soup", "omelette", "dal_palak", "kachumber_salad", "curd", "bhindi_masala"],
+      "change": ["veg_hakka_noodles", "dal_makhani", "malai_kofta", "masala_dosa", "pav_bhaji", "kadai_paneer", "paneer_tikka_masala", "baingan_bharta", "chilli_paneer_dry", "mutton_curry", "pasta_red_sauce", "litti_chokha", "missi_roti", "chicken_tikka_masala", "shahi_paneer", "egg_biryani", "margherita_pizza", "uttapam", "veg_manchurian_dry", "paneer_roll", "keema", "chicken_fried_rice"]
+    }
+  },
+  "_usualCounts": "How many of a food people take at a time, where one serving is a single piece.",
+  "usualCounts": {
+    "roti": 2, "missi_roti": 2, "puri": 4, "thepla": 2, "idli": 3, "podi_idli": 3, "medu_vada": 2, "appam": 2, "neer_dosa": 3, "set_dosa": 3, "idiyappam": 3, "ragi_dosa": 2,
+    "besan_chilla": 2, "moong_dal_chilla": 2, "dhokla": 4, "khandvi": 5, "bread_butter_toast": 2, "bread_brown": 2, "rusk": 2, "pancakes": 2,
+    "egg_boiled": 2, "egg_white": 3, "omelette": 2, "marie_biscuit": 4, "parle_g_biscuit": 4, "pani_puri": 6, "dahi_puri": 6, "sev_puri": 6, "pakora": 5,
+    "veg_momos": 6, "chicken_momos": 6, "paneer_tikka": 4, "chicken_tikka": 6, "grilled_paneer": 4, "dahi_vada": 2, "sabudana_vada": 2, "popcorn_plain": 3
+  },
+  "_goesWith": "What completes a plate, best first. The first rule that names the food's id, or else its kind (category/subCategory), is used; 'like' matches a part of the id.",
+  "goesWith": [
+    { "ids": ["upma"], "pairs": ["coconut_chutney", "milk_tea", "banana"] },
+    { "like": ["biryani"], "pairs": ["boondi_raita", "green_salad", "mirchi_ka_salan", "buttermilk"] },
+    { "like": ["paratha", "thepla", "kulcha"], "pairs": ["curd", "milk_tea", "mango_pickle", "butter", "green_salad"] },
+    { "ids": ["puri", "bhatura"], "pairs": ["aloo_sabzi", "chole", "curd", "mango_pickle", "kheer"] },
+    { "kinds": ["breakfast/south_indian"], "pairs": ["sambar", "coconut_chutney", "south_indian_filter_coffee", "tomato_chutney"] },
+    { "ids": ["khichdi"], "kinds": ["main_course/khichdi"], "pairs": ["curd", "papad_roasted", "ghee", "mango_pickle"] },
+    { "ids": ["veg_pulao"], "kinds": ["main_course/pulao"], "pairs": ["boondi_raita", "green_salad", "dal_tadka", "papad_roasted"] },
+    { "ids": ["curd_rice", "lemon_rice", "tamarind_rice", "coconut_rice", "sambar_rice", "bisi_bele_bath"], "pairs": ["papad_roasted", "curd", "mango_pickle", "buttermilk"] },
+    { "kinds": ["main_course/roti"], "pairs": ["dal_tadka", "mix_veg", "chicken_curry", "green_salad", "curd", "butter"] },
+    { "kinds": ["main_course/rice", "staples/cooked_grain"], "pairs": ["dal_tadka", "mix_veg", "chicken_curry", "curd", "papad_roasted", "green_salad"] },
+    { "kinds": ["main_course/thali", "main_course/one_pot", "main_course/regional"], "pairs": ["curd", "green_salad", "papad_roasted", "buttermilk"] },
+    { "kinds": ["main_course/dal", "main_course/pulses", "main_course/kadhi", "main_course/sambar_rasam"], "pairs": ["steamed_rice", "roti", "mix_veg", "green_salad", "papad_roasted", "curd"] },
+    { "kinds": ["main_course/chicken", "main_course/mutton", "main_course/fish", "main_course/seafood", "main_course/egg", "protein/chicken", "protein/fish"], "pairs": ["roti", "steamed_rice", "green_salad", "boondi_raita"] },
+    { "kinds": ["main_course/vegetable_curry", "main_course/dry_sabzi", "main_course/paneer", "main_course/kofta", "main_course/saag", "main_course/soya_mushroom"], "pairs": ["roti", "dal_tadka", "steamed_rice", "curd", "green_salad"] },
+    { "kinds": ["breakfast/cereal", "breakfast/high_protein"], "pairs": ["banana", "almonds", "egg_boiled", "milk"] },
+    { "kinds": ["protein/egg", "breakfast/egg_based"], "pairs": ["bread_brown", "roti", "milk_tea", "banana"] },
+    { "kinds": ["bakery/bread", "bakery/toast", "bakery/bun"], "pairs": ["omelette", "butter", "milk_tea", "peanut_butter"] },
+    { "kinds": ["breakfast/western_indian", "breakfast/north_indian", "breakfast/western", "breakfast/regional", "breakfast/healthy"], "pairs": ["milk_tea", "curd", "banana", "green_chutney"] },
+    { "kinds": ["drinks/tea", "drinks/coffee"], "pairs": ["marie_biscuit", "bread_butter_toast", "poha", "samosa", "rusk", "roasted_makhana"] },
+    { "kinds": ["snacks/fried", "snacks/pakora", "snacks/street_food", "snacks/chaat", "snacks/indian", "snacks/farsan"], "pairs": ["milk_tea", "green_chutney", "tamarind_chutney", "buttermilk"] },
+    { "kinds": ["fast_food/burger", "fast_food/sandwich", "fast_food/wrap_roll", "fast_food/pizza", "snacks/sandwich"], "pairs": ["french_fries", "cold_coffee", "tomato_ketchup", "diet_cola"] },
+    { "kinds": ["chinese/rice", "chinese/noodles"], "pairs": ["veg_manchurian_dry", "chilli_chicken_dry", "chilli_paneer_dry", "hot_and_sour_soup"] },
+    { "kinds": ["chinese/momos", "chinese/starter"], "pairs": ["hot_and_sour_soup", "veg_hakka_noodles", "schezwan_sauce"] },
+    { "kinds": ["fruits/tropical", "fruits/fresh", "fruits/citrus", "fruits/melon"], "pairs": ["milk", "almonds", "greek_yogurt"] }
+  ]
+}

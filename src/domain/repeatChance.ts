@@ -10,7 +10,7 @@ const COOKED_ONCE = 0.45;
 
 /** By "category/subCategory", then by category alone. */
 const BY_KIND: Record<string, number> = {
-  "main_course/roti": 0.25,
+  "main_course/roti": 0.1,
   "main_course/paneer": 0.4,
   "main_course/egg": 0.3,
   "breakfast/cereal": 0.1,

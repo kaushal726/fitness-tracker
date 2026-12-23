@@ -1,0 +1,8 @@
+/* What goes with the meal, over the total so far. */
+.footer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}

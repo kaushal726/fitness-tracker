@@ -131,7 +131,7 @@
   --content-max: 640px;
   --sidenav-width: 248px;
   /* How much of the bottom of a phone screen the bar takes, Add button included. */
-  --dock-h: 70px;
+  --dock-h: 80px;
   --touch: 44px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);

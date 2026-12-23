@@ -4,8 +4,11 @@ import type { Entry } from "../../data/types.ts";
 import { addDays } from "../../lib/dates.ts";
 import { ZERO_TOTALS } from "../../nutrition/constants.ts";
 import type { Food, MealType } from "../../nutrition/types.ts";
+import { fitsMeal, platePart } from "../../domain/mealFit.ts";
+import { popularFoods } from "../../nutrition/index.ts";
 import { hashOf } from "./discover.ts";
-import { buildSuggestions } from "./suggestions.ts";
+import { pairsFor } from "./pairs.ts";
+import { buildSuggestions, type SuggestionSection } from "./suggestions.ts";
 
 const TODAY = "2026-10-21";
 const lookup = makeFoodLookup([]);
@@ -23,16 +26,18 @@ function log(daysAgo: number, meal: MealType, foodId: string, quantity = 1, unit
 }
 const onDays = (days: number[], meal: MealType, foodId: string, quantity = 1, unit?: string): Entry[] => days.map((d) => log(d, meal, foodId, quantity, unit));
 
-const build = (history: Entry[], extra: { favorites?: string[]; meal?: MealType } = {}) =>
+/** The sections made from the person's own record; what is offered beyond it is tested on its own below. */
+const OWN_KINDS = ["likely", "pairs", "sabzi", "more"];
+const build = (history: Entry[], extra: { favorites?: string[]; meal?: MealType } = {}): SuggestionSection[] =>
+  buildAll(history, extra).filter((s) => OWN_KINDS.includes(s.kind));
+const buildAll = (history: Entry[], extra: { favorites?: string[]; meal?: MealType } = {}): SuggestionSection[] =>
   buildSuggestions({ history, meal: extra.meal ?? "breakfast", date: TODAY, today: TODAY, favorites: extra.favorites ?? [], customFoods: [], lookup });
 const idsOf = (section: { items: { food: Food }[] }): string[] => section.items.map((i) => i.food.id);
 
 describe("buildSuggestions", () => {
-  it("offers common foods to someone with no history", () => {
-    const sections = build([]);
-    expect(sections).toHaveLength(1);
-    expect(sections[0].title).toBe("Popular");
-    expect(sections[0].items.every((i) => i.portion === undefined)).toBe(true);
+  it("has nothing of their own to offer someone with no history", () => {
+    expect(build([])).toEqual([]);
+    expect(buildAll([])[0].title).toBe("Popular for breakfast");
   });
 
   it("puts what is usually eaten for the meal first, each with the amount usually had", () => {
@@ -54,11 +59,12 @@ describe("buildSuggestions", () => {
   });
 
   it("shows the rest of their foods below: favourites first, then what they eat at other meals", () => {
-    const history = [...onDays([1, 2, 3], "breakfast", "banana"), ...onDays([1, 2, 3, 4], "lunch", "steamed_rice"), ...onDays([1, 2], "dinner", "roti")];
-    const [usual, more] = build(history, { favorites: ["egg_boiled"] });
+    const history = [...onDays([1, 2, 3], "breakfast", "banana"), ...onDays([1, 2, 3, 4], "lunch", "steamed_rice"), ...onDays([1, 2], "snack", "milk_tea"), ...onDays([1], "dinner", "paratha")];
+    const [usual, more] = build(history, { favorites: ["rajma"] });
     expect(idsOf(usual)).toEqual(["banana"]);
     expect(more.title).toBe("More of your foods");
-    expect(idsOf(more)).toEqual(["egg_boiled", "steamed_rice", "roti"]);
+    // Rice belongs to lunch, so it stays out of breakfast; rajma does too, but it is starred.
+    expect(idsOf(more)).toEqual(["rajma", "milk_tea", "paratha"]);
     // One tap adds each, in the amount they usually have.
     expect(more.items.every((i) => i.portion !== undefined)).toBe(true);
   });
@@ -71,7 +77,7 @@ describe("buildSuggestions", () => {
   });
 
   it("is one list called Your foods when nothing was eaten at this meal yet", () => {
-    const sections = build(onDays([1, 2, 3], "lunch", "steamed_rice"));
+    const sections = build(onDays([1, 2, 3], "lunch", "steamed_rice"), { meal: "dinner" });
     expect(sections).toHaveLength(1);
     expect(sections[0].title).toBe("Your foods");
     expect(idsOf(sections[0])).toEqual(["steamed_rice"]);
@@ -84,9 +90,7 @@ describe("buildSuggestions", () => {
 
   it("skips foods that no longer exist, and falls back to common ones when nothing else is left", () => {
     expect(idsOf(build([...onDays([1, 2, 3], "breakfast", "banana"), ...onDays([1, 2, 3, 4], "breakfast", "gone_food", 1, "serving")])[0])).toEqual(["banana"]);
-    const sections = build(onDays([1, 2, 3], "breakfast", "gone_food", 1, "serving"));
-    expect(sections).toHaveLength(1);
-    expect(sections[0].title).toBe("Popular");
+    expect(buildAll(onDays([1, 2, 3], "breakfast", "gone_food", 1, "serving"))[0].title).toBe("Popular for breakfast");
   });
 
   it("shows no more than eight usual foods", () => {
@@ -154,47 +158,97 @@ describe("why a food is offered", () => {
 
 
 describe("what is offered beyond what was logged", () => {
-  const some = (ids: string[]): Food[] => ids.map(food);
-  const POPULAR = ["egg_boiled", "roti", "banana", "steamed_rice", "chicken_breast_grilled", "paneer", "milk_tea", "apple"];
+  const MEALS: MealType[] = ["breakfast", "lunch", "snack", "dinner"];
   const wide = (history: Entry[], extra: Partial<Parameters<typeof buildSuggestions>[0]> = {}, meal: MealType = "breakfast") =>
-    buildSuggestions({ history, meal, date: TODAY, today: TODAY, favorites: [], customFoods: [], lookup, pool: some(POPULAR), popular: some(POPULAR), ...extra });
-  const titled = (sections: ReturnType<typeof buildSuggestions>, start: string) => sections.find((s) => s.title.startsWith(start));
+    buildSuggestions({ history, meal, date: TODAY, today: TODAY, favorites: [], customFoods: [], lookup, popular: popularFoods(), ...extra });
+  const titled = (sections: SuggestionSection[], start: string) => sections.find((s) => s.title.startsWith(start));
 
-  it("offers the common foods for the meal to someone with no history, each a tap from being added", () => {
+  it("offers the common foods for the meal, each a tap from being added in the amount people take", () => {
     const popular = titled(wide([]), "Popular for breakfast")!;
-    expect(popular).toBeDefined();
-    expect(idsOf(popular)).toContain("egg_boiled");
     expect(popular.items.every((i) => i.portion !== undefined)).toBe(true);
+    expect(popular.items.find((i) => i.food.id === "idli")?.portion?.quantity).toBe(3);
+    // The amount they last had wins over the common one.
+    const again = titled(wide([], { lastUsed: { idli: { quantity: 5, unit: unitOf("idli") } } }), "Popular")!;
+    expect(again.items.find((i) => i.food.id === "idli")?.portion?.quantity).toBe(5);
   });
 
-  it("offers a food only for the meals it suits", () => {
-    const all = wide([], {}, "snack").flatMap(idsOf);
-    for (const id of all) expect(food(id).mealTypes).toContain("snack");
+  it("offers a food only at the meals people eat it, and never a raw ingredient", () => {
+    const history = [...onDays([1, 2, 3], "lunch", "dal_tadka"), ...onDays([1, 2, 3], "breakfast", "milk_tea"), ...onDays([1, 2], "snack", "samosa")];
+    for (const meal of MEALS) {
+      for (const { food: f } of [...wide([], {}, meal), ...wide(history, {}, meal)].flatMap((s) => s.items)) {
+        expect(fitsMeal(f, meal) || f.category === "condiments", `${f.name} at ${meal}`).toBe(true);
+        expect(f.name).not.toMatch(/\b(raw|powder|flour)\b/i);
+        expect(["raw", "leafy", "gourd", "root"]).not.toContain(f.subCategory);
+      }
+    }
+    expect(wide(history, {}, "lunch").flatMap(idsOf)).not.toContain("milk_tea");
+    expect(wide(history, {}, "breakfast").flatMap(idsOf)).not.toContain("dal_tadka");
   });
 
   it("puts no food on the page twice, and leaves out what is already in the meal", () => {
-    const sections = wide([...onDays([1, 2, 3], "breakfast", "banana"), log(0, "breakfast", "egg_boiled")]);
-    const ids = sections.flatMap(idsOf);
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).not.toContain("egg_boiled");
+    for (const meal of MEALS) {
+      const ids = wide([...onDays([1, 2, 3], meal, "banana"), ...onDays([1, 2], "dinner", "aloo_gobi"), log(0, meal, "egg_boiled")], {}, meal).flatMap(idsOf);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(ids).not.toContain("egg_boiled");
+    }
   });
 
   it("does not offer meat to someone who has logged enough without any", () => {
-    const veg = [...onDays([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "lunch", "steamed_rice")];
-    expect(wide(veg, {}, "lunch").flatMap(idsOf)).not.toContain("chicken_breast_grilled");
-    expect(wide([], {}, "lunch").flatMap(idsOf)).toContain("chicken_breast_grilled");
+    const veg = onDays([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "lunch", "steamed_rice");
+    expect(wide(veg, {}, "lunch").flatMap((s) => s.items).filter((i) => i.food.foodType === "non_vegetarian")).toEqual([]);
+    expect(wide([], {}, "lunch").flatMap(idsOf)).toContain("chicken_curry");
   });
 
-  it("has a protein section only when the day is short of protein, and only for foods with protein in them", () => {
+  it("has a protein section only when the day is short of protein", () => {
     expect(titled(wide([], { remaining: { calories: 900, protein: 5 } }), "High protein")).toBeUndefined();
     const section = titled(wide([], { remaining: { calories: 900, protein: 60 } }, "lunch"), "High protein")!;
-    expect(section).toBeDefined();
-    for (const { food: f } of section.items) expect(f.nutritionPerServing.protein).toBeGreaterThanOrEqual(12);
+    for (const { food: f } of section.items) expect(f.nutritionPerServing.protein).toBeGreaterThanOrEqual(5);
+  });
+
+  it("puts what the day has no room for last", () => {
+    const names = idsOf(titled(wide([], { remaining: { calories: 100, protein: 0 } }), "Popular")!);
+    expect(names.indexOf("banana")).toBeLessThan(names.includes("aloo_paratha") ? names.indexOf("aloo_paratha") : Infinity);
+  });
+
+  it("leans towards the cuisine this person eats", () => {
+    const place = (history: Entry[]) => idsOf(titled(wide(history), "Popular")!).indexOf("masala_dosa");
+    expect(place(onDays([1, 2, 3, 4, 5], "breakfast", "idli", 3))).toBeLessThan(place([]));
   });
 
   it("changes from day to day and not within a day", () => {
     expect(hashOf("2026-11-04|roti")).toBe(hashOf("2026-11-04|roti"));
-    expect(hashOf("2026-11-04|roti")).not.toBe(hashOf("2026-11-05|roti"));
+    const change = (date: string) => idsOf(titled(wide([], { date }), "Something different")!);
+    expect(change("2026-11-04")).toEqual(change("2026-11-04"));
+    expect(change("2026-11-04")).not.toEqual(change("2026-11-05"));
+  });
+});
+
+describe("what goes with the plate", () => {
+  const pairs = (entries: Entry[], meal: MealType) => pairsFor({ entries, meal, date: TODAY, today: TODAY, lookup }, 6);
+  const ids = (entries: Entry[], meal: MealType) => pairs(entries, meal).map((p) => p.food.id);
+
+  it("completes the plate, and offers nothing for an empty one", () => {
+    expect(ids([], "lunch")).toEqual([]);
+    expect(ids([log(0, "lunch", "roti")], "lunch").slice(0, 2)).toEqual(["dal_tadka", "mix_veg"]);
+    expect(ids([log(0, "breakfast", "idli")], "breakfast").slice(0, 2)).toEqual(["sambar", "coconut_chutney"]);
+  });
+
+  it("does not offer a part the plate already has", () => {
+    const parts = pairs([log(0, "lunch", "roti"), log(0, "lunch", "rajma")], "lunch").map((p) => platePart(p.food));
+    expect(parts).not.toContain("dal");
+    expect(parts).not.toContain("bread");
+    expect(parts).toContain("sabzi");
+  });
+
+  it("puts what they have really had with it first, however unusual", () => {
+    const history = [...onDays([1, 2, 3], "lunch", "roti"), ...onDays([1, 2, 3], "lunch", "omelette"), log(0, "lunch", "roti")];
+    expect(ids(history, "lunch")[0]).toBe("omelette");
+  });
+
+  it("offers their own dal in place of the common one", () => {
+    const history = [...onDays([1, 2, 3], "dinner", "moong_dal"), log(0, "lunch", "roti")];
+    expect(ids(history, "lunch")[0]).toBe("moong_dal");
+    expect(ids(history, "lunch")).not.toContain("dal_tadka");
   });
 });
 

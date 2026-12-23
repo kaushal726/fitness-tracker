@@ -25,6 +25,38 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.0",
+    date: "23 Dec 2026",
+    title: "Suggestions that know your food",
+    changes: [
+      {
+        kind: "new",
+        title: "Have it again",
+        text: "Add food now starts with the meals you have had before. One tap adds the whole meal, in the amounts you had.",
+      },
+      {
+        kind: "new",
+        title: "Goes with your meal",
+        text: "Add a roti and see what completes it, starting with what you usually have with it. It updates with every food you add.",
+      },
+      {
+        kind: "better",
+        title: "The right foods for each meal",
+        text: "Breakfast, lunch, snack and dinner each have their own suggestions now, with your own foods first. No more tea at lunch, dal at breakfast or raw vegetables as healthy picks.",
+      },
+      {
+        kind: "better",
+        title: "Real amounts",
+        text: "Suggestions add what people really take, like 3 idlis or 2 rotis, until you choose your own.",
+      },
+      {
+        kind: "better",
+        title: "Bottom bar",
+        text: "A little taller and easier to tap.",
+      },
+    ],
+  },
+  {
     version: "1.3.0",
     date: "23 Dec 2026",
     title: "A new, softer look",

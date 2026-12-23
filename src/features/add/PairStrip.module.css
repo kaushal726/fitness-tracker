@@ -1,0 +1,60 @@
+.strip {
+  min-width: 0;
+}
+
+/* "Added Roti" must not cover what goes with it. */
+:global(:root):has(.strip) {
+  --toast-lift: 84px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: max(11px, calc(12.5px * var(--fs-scale)));
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+/* One line that scrolls sideways, out to the edges of the footer. */
+.row {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--primary-soft);
+  color: var(--ink-3);
+  font-size: calc(13.5px * var(--fs-scale));
+  white-space: nowrap;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.icon {
+  flex: none;
+  color: var(--primary);
+  font-size: calc(17px * var(--fs-scale));
+}
+
+.name {
+  font-weight: 700;
+  color: var(--ink);
+}

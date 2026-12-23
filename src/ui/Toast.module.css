@@ -2,7 +2,8 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: calc(var(--dock-h) + var(--safe-bottom) + 12px);
+  /* --toast-lift: set by a page whose footer is taller than the bottom bar. */
+  bottom: calc(var(--dock-h) + var(--safe-bottom) + 12px + var(--toast-lift, 0px));
   z-index: 200;
   display: flex;
   justify-content: center;

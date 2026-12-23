@@ -1,5 +1,6 @@
 /* What the add page offers before anything is typed: the foods likely for the meal, each one a tap away from being added as
- * it is, and why; then the rest of the person's own foods; or common ones for someone with no history yet.
+ * it is, and why; what goes with the food already in it; the rest of the person's own foods that belong to this meal; and
+ * then what people commonly eat at it.
  *
  * "Likely" comes from four things in the person's own days: what they usually eat for the meal, what they already ate today
  * (a dish cooked in the morning is on the plate again at lunch), what they ate yesterday (leftovers), and what usually
@@ -13,20 +14,22 @@ import { DEFAULT_REPEAT_CHANCE, repeatChance } from "../../domain/repeatChance.t
 import { foodsInMeal, usualFoods, type Usual } from "../../domain/usuals.ts";
 import type { Food, MealType } from "../../nutrition/types.ts";
 import { daysEatenIn, OFTEN_DAYS } from "../../domain/lately.ts";
-import { differentFor, healthyFor, isSabzi, leftOut, moreSabziFor, popularFor, proteinFor, SABZI_MEALS, type DiscoverInput, type Pick } from "./discover.ts";
+import { fitsMeal } from "../../domain/mealFit.ts";
+import { fromList, isSabzi, leftOut, moreSabziFor, pick, proteinFor, SABZI_MEALS, tasteOf, type DiscoverInput, type Pick } from "./discover.ts";
+import { pairsFor } from "./pairs.ts";
+
+/** A kind of food this likely to come back is one that is cooked once and kept. */
+const COOKED_TO_KEEP = 0.2;
 
 const LIKELY_SHOWN = 8;
+const PAIRS_SHOWN = 5;
+const SABZI_SHOWN = 8;
 const OTHERS_SHOWN = 12;
 const POPULAR_SHOWN = 12;
-const HEALTHY_SHOWN = 10;
 const PROTEIN_SHOWN = 6;
-const DIFFERENT_SHOWN = 8;
-/** The commonest foods are in "Popular" already: "something different" is drawn from beyond them. */
-const DIFFERENT_AFTER = 40;
-const SABZI_SHOWN = 8;
+const LIGHT_SHOWN = 6;
 const MORE_SABZI_SHOWN = 6;
-/** Shown to a new person until their own habits take over. */
-const COMMON_IDS = ["egg_boiled", "banana", "milk_tea", "protein_shake", "roti", "steamed_rice", "chicken_breast"];
+const CHANGE_SHOWN = 6;
 
 /** Why a food is offered, when "you usually have it for this meal" is not the whole story. */
 export type Reason =
@@ -45,7 +48,7 @@ export interface Suggestion {
 }
 
 /** What a section is, for its icon and its line of explanation. */
-export type SectionKind = "likely" | "sabzi" | "more" | "protein" | "popular" | "moreSabzi" | "healthy" | "different";
+export type SectionKind = "likely" | "pairs" | "sabzi" | "more" | "popular" | "protein" | "moreSabzi" | "light" | "change";
 
 export interface SuggestionSection {
   kind: SectionKind;
@@ -63,16 +66,13 @@ interface Input {
   favorites: string[];
   customFoods: Food[];
   lookup: (id: string) => Food | undefined;
-  /** Every food there is, and the commonly eaten ones in order: what fills the page beyond what this person has logged. */
-  pool?: readonly Food[];
+  /** The commonly eaten foods, for sabzis beyond the ones this person eats. */
   popular?: readonly Food[];
   /** How each food was last had, for the amount one tap adds. */
   lastUsed?: Record<string, LastUsed>;
   /** What the day still has room for. */
   remaining?: { calories: number; protein: number };
 }
-
-const plain = (food: Food): Suggestion => ({ food });
 
 interface Merged {
   foodId: string;
@@ -98,18 +98,22 @@ function rankLikely(usuals: Usual[], carries: Carry[]): Merged[] {
   return [...merged.values()].sort((a, b) => b.score - a.score || b.days - a.days || (a.foodId < b.foodId ? -1 : 1));
 }
 
-function reasonFor({ carry, usual }: Merged, date: string, lookup: (id: string) => Food | undefined): Reason | undefined {
-  if (carry) return carry.kind === "earlier" ? { kind: "earlier", meal: carry.from } : { kind: "yesterday" };
+function reasonFor({ carry, usual }: Merged, date: string, lookup: (id: string) => Food | undefined, keeps: boolean): Reason | undefined {
+  if (carry?.kind === "earlier") return { kind: "earlier", meal: carry.from };
+  // Rotis are made fresh: that there were some yesterday is not why they are offered today.
+  if (carry && (keeps || !usual)) return { kind: "yesterday" };
   const partner = usual?.partner ? lookup(usual.partner) : undefined;
   if (partner) return { kind: "with", food: partner };
   return usual?.weekday ? { kind: "weekday", date } : undefined;
 }
 
-export function buildSuggestions({ history, meal, date, today, favorites, customFoods, lookup, pool = [], popular = [], lastUsed = {}, remaining }: Input): SuggestionSection[] {
+export function buildSuggestions({ history, meal, date, today, favorites, customFoods, lookup, popular = [], lastUsed = {}, remaining }: Input): SuggestionSection[] {
   const toFoods = (ids: string[]): Food[] => ids.map(lookup).filter((f): f is Food => f !== undefined);
   const priorOf = (id: string): number => {
     const food = lookup(id);
-    return food ? repeatChance(food.category, food.subCategory) : DEFAULT_REPEAT_CHANCE;
+    if (!food) return DEFAULT_REPEAT_CHANCE;
+    // On a guess alone, a food comes back only at a meal it belongs to.
+    return fitsMeal(food, meal) ? repeatChance(food.category, food.subCategory) : 0;
   };
 
   // A food that was deleted is still in the history: it is looked up first, so it cannot leave a gap or an empty list.
@@ -119,7 +123,7 @@ export function buildSuggestions({ history, meal, date, today, favorites, custom
       if (!food) return [];
       // What was eaten earlier today is offered in that amount; otherwise the amount that is usual for the meal.
       const amount = defaultPortion(food, m.carry?.kind === "earlier" ? m.carry.portion : (m.usual?.portion ?? m.carry?.portion));
-      return [{ food, portion: lastPortionSummary(food, amount) ? amount : undefined, reason: reasonFor(m, date, lookup) }];
+      return [{ food, portion: lastPortionSummary(food, amount) ? amount : undefined, reason: reasonFor(m, date, lookup, repeatChance(food.category, food.subCategory) >= COOKED_TO_KEEP) }];
     })
     .slice(0, LIKELY_SHOWN);
 
@@ -136,43 +140,51 @@ export function buildSuggestions({ history, meal, date, today, favorites, custom
   };
   const fresh = (food: Food | undefined): food is Food => food !== undefined && !shown.has(food.id) && !inMeal.has(food.id);
 
+  // What completes the plate, when something is on it.
+  const pairs = pairsFor({ entries: history, meal, date, today, lookup }, PAIRS_SHOWN + shown.size)
+    .filter(({ food }) => !shown.has(food.id))
+    .slice(0, PAIRS_SHOWN)
+    .map(({ food, goesWith }): Suggestion => ({ ...pick(food, { ...lastUsed, ...Object.fromEntries(usualPortionOf) }), reason: { kind: "with", food: goesWith } }));
+  for (const p of pairs) shown.add(p.food.id);
+
   // The sabzis they eat most, for the meals sabzi belongs to.
   const sabzi = SABZI_MEALS.includes(meal)
     ? toFoods(usualOverall.map((u) => u.foodId)).filter((f) => isSabzi(f) && fresh(f)).slice(0, SABZI_SHOWN).map(own)
     : [];
   for (const s of sabzi) shown.add(s.food.id);
 
-  // Then the rest of what they eat and drink, the most eaten first, the foods they marked as favourites ahead of them.
+  // Then the rest of what they eat and drink that belongs to this meal, the most eaten first. The foods they marked as
+  // favourites come ahead of them, whatever the meal: a star is a wish to see it.
+  const starred = new Set(favorites);
   const others = toFoods([...new Set([...favorites, ...usualOverall.map((u) => u.foodId), ...customFoods.map((f) => f.id)])])
-    .filter(fresh)
+    .filter((f) => fresh(f) && (starred.has(f.id) || fitsMeal(f, meal)))
     .slice(0, OTHERS_SHOWN)
     .map(own);
 
-  // Beyond their own foods: the whole food list, by rules on each food, nothing twice on the page.
+  // Beyond their own foods: what people eat at this meal, nothing twice on the page.
   const skip = new Set([...shown, ...others.map((s) => s.food.id), ...inMeal]);
-  const discover: DiscoverInput = { pool, popular, meal, seed: date, skip, leftOut: leftOut(history, lookup), lastUsed, remaining };
+  const discover: DiscoverInput = { lookup, meal, seed: date, skip, leftOut: leftOut(history, lookup), taste: tasteOf(history, lookup), lastUsed, remaining };
   const take = (picks: Pick[]): Suggestion[] => {
     for (const p of picks) skip.add(p.food.id);
     return picks;
   };
   const label = MEAL_LABELS[meal].toLowerCase();
+  const common = take(fromList("popular", discover, POPULAR_SHOWN));
   const protein = take(proteinFor(discover, PROTEIN_SHOWN));
-  const common = take(popularFor(discover, POPULAR_SHOWN));
-  const sabziCuisines = new Set(sabzi.map((s) => s.food.cuisine));
-  const moreSabzi = sabzi.length > 0 ? take(moreSabziFor(discover, MORE_SABZI_SHOWN, sabziCuisines)) : [];
-  const healthy = take(healthyFor(discover, HEALTHY_SHOWN));
-  const different = take(differentFor(discover, DIFFERENT_SHOWN, DIFFERENT_AFTER));
+  const moreSabzi = sabzi.length > 0 ? take(moreSabziFor(discover, popular, MORE_SABZI_SHOWN)) : [];
+  const light = take(fromList("light", discover, LIGHT_SHOWN));
+  const change = take(fromList("change", discover, CHANGE_SHOWN));
 
   const all: SuggestionSection[] = [
     { kind: "likely", title: `Likely for ${label}`, items: likely },
+    { kind: "pairs", title: "Goes with your meal", items: pairs },
     { kind: "sabzi", title: "Your sabzis", items: sabzi },
     { kind: "more", title: likely.length > 0 || sabzi.length > 0 ? "More of your foods" : "Your foods", items: others },
-    { kind: "protein", title: `High protein for ${label}`, items: protein },
     { kind: "popular", title: `Popular for ${label}`, items: common },
+    { kind: "protein", title: `High protein for ${label}`, items: protein },
     { kind: "moreSabzi", title: "More sabzi to try", items: moreSabzi },
-    { kind: "healthy", title: `Healthy picks for ${label}`, items: healthy },
-    { kind: "different", title: `Something different for ${label}`, items: different },
+    { kind: "light", title: `Light and healthy for ${label}`, items: light },
+    { kind: "change", title: `Something different for ${label}`, items: change },
   ];
-  const sections = all.filter((section) => section.items.length > 0);
-  return sections.length > 0 ? sections : [{ kind: "popular", title: "Popular", items: toFoods(COMMON_IDS).map(plain) }];
+  return all.filter((section) => section.items.length > 0);
 }
