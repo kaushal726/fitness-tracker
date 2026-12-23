@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.2",
+    date: "23 Dec 2026",
+    title: "A clearer week by week",
+    changes: [
+      {
+        kind: "better",
+        title: "Week by week",
+        text: "On the Body tab, bars now go down for weight lost and up for weight gained, with the amount on each week. See your total, your best week and your plan at a glance, and tap a week for its details.",
+      },
+    ],
+  },
+  {
     version: "1.4.1",
     date: "23 Dec 2026",
     title: "Your foods, one by one",

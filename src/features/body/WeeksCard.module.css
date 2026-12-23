@@ -1,3 +1,46 @@
-.readout {
-  min-height: 56px;
+.stats {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 10px 4px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.stats div + div {
+  border-left: 1px solid var(--line);
+}
+
+.stats dt {
+  font-size: max(11px, calc(12px * var(--fs-scale)));
+  font-weight: 700;
+  color: var(--ink-3);
+}
+
+.stats dd {
+  margin: 0;
+  font-size: calc(16px * var(--fs-scale));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* The dashed line of the chart, beside the word it stands for. */
+.planKey {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.planKey::before {
+  content: "";
+  width: 14px;
+  border-top: 1.5px dashed currentColor;
 }
