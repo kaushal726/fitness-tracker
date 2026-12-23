@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.1",
+    date: "23 Dec 2026",
+    title: "Your foods, one by one",
+    changes: [
+      {
+        kind: "better",
+        title: "Add each food on its own",
+        text: "Add food now lists everything from your last meal separately, each with its own plus button, so you add only what you had. This takes the place of Have it again.",
+      },
+    ],
+  },
+  {
     version: "1.4.0",
     date: "23 Dec 2026",
     title: "Suggestions that know your food",

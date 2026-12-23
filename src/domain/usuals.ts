@@ -61,6 +61,12 @@ export function foodsInMeal(entries: Entry[], meal: MealType, date: string): Set
   return new Set(entries.filter((e) => e.date === date && e.meal === meal).map((e) => e.foodId));
 }
 
+/** The foods of the last time this meal was logged, before the day being logged. */
+export function foodsLastTime(entries: Entry[], meal: MealType, date: string): Set<string> {
+  const last = entries.reduce((latest, e) => (e.meal === meal && e.date < date && e.date > latest ? e.date : latest), "");
+  return foodsInMeal(entries, meal, last);
+}
+
 /** How much a day says about today: less the older it is, more when it is the same weekday as the day being logged. */
 function dayWeight(day: string, today: string, date: string): number {
   const recency = 0.5 ** (Math.max(0, daysBetween(day, today)) / HALF_LIFE_DAYS);

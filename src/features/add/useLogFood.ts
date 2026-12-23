@@ -14,30 +14,27 @@ export interface LogChoice {
   meal: MealType | null;
 }
 
-export interface LogItem {
-  food: Food;
-  choice: LogChoice;
-}
-
-/** Saves foods, with the amounts the person chose, into a day as one act: they are told once what happened, with one way back. */
-export function useLogFoods(date: string) {
+/** Saves a food, with the amount the person chose, into a day, and tells them what happened, with a way back. */
+export function useLogFood(date: string) {
   const { settings } = useAppState();
   const toast = useToast();
 
   return useCallback(
-    (items: LogItem[]): Entry[] => {
+    (food: Food, choice: LogChoice): Entry => {
       const clock = new Date();
-      const now = date === todayISO() ? clock : atTimeOfDay(date, clock);
-      const entries = items.map(({ food, choice }) => {
-        const entry = buildEntry({ food, quantity: choice.quantity, unit: choice.unit, meal: choice.meal, date, settings, now });
-        addEntry(entry);
-        rememberPortion(food.id, { quantity: choice.quantity, unit: choice.unit });
-        return entry;
+      const entry = buildEntry({
+        food,
+        quantity: choice.quantity,
+        unit: choice.unit,
+        meal: choice.meal,
+        date,
+        settings,
+        now: date === todayISO() ? clock : atTimeOfDay(date, clock),
       });
-      const what = items.length === 1 ? items[0].food.name : `${items.length} foods`;
-      const kcal = entries.reduce((sum, e) => sum + e.nutrition.calories, 0);
-      toast(`Added ${what} · ${formatNumber(kcal)} kcal`, { action: { label: "Undo", onClick: () => entries.forEach((e) => removeEntry(e.id)) } });
-      return entries;
+      addEntry(entry);
+      rememberPortion(food.id, { quantity: choice.quantity, unit: choice.unit });
+      toast(`Added ${food.name} · ${formatNumber(entry.nutrition.calories)} kcal`, { action: { label: "Undo", onClick: () => removeEntry(entry.id) } });
+      return entry;
     },
     [date, settings, toast],
   );

@@ -69,6 +69,17 @@ describe("buildSuggestions", () => {
     expect(more.items.every((i) => i.portion !== undefined)).toBe(true);
   });
 
+  it("offers every food of the last time on its own row, even past the likeliest few, and the rest of them once one is added", () => {
+    const habits = ["banana", "roti", "idli", "poha", "upma", "milk_tea", "omelette", "curd", "paratha"].flatMap((id) => onDays([2, 3, 4], "breakfast", id));
+    const yesterday = [log(1, "breakfast", "dhokla", 2), log(1, "breakfast", "papaya")];
+    const [likely] = build([...habits, ...yesterday]);
+    expect(idsOf(likely)).toEqual(expect.arrayContaining(["dhokla", "papaya"]));
+    expect(likely.items.find((i) => i.food.id === "dhokla")?.portion?.quantity).toBe(2);
+    const [rest] = build([...habits, ...yesterday, log(0, "breakfast", "dhokla", 2)]);
+    expect(idsOf(rest)).toContain("papaya");
+    expect(idsOf(rest)).not.toContain("dhokla");
+  });
+
   it("does not offer again what is already in the meal today", () => {
     const history = [...onDays([1, 2, 3], "breakfast", "banana"), ...onDays([1, 2], "breakfast", "roti"), log(0, "breakfast", "banana")];
     const sections = build(history);

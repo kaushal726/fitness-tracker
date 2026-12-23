@@ -11,8 +11,6 @@ import styles from "./SuggestionSection.module.css";
 
 /** How many rows a section shows before "Show more": the page is long, and the first few are the ones that matter. */
 const FIRST_ROWS = 4;
-/** Their own record is what they came for: more of it shows at once. */
-const FIRST_LIKELY_ROWS = 8;
 
 const KINDS: Record<SectionKind, { Icon: IconType; tone: HeadTone; hint: string }> = {
   likely: { Icon: IconZap, tone: "green", hint: "What you usually have, and what fits the day" },
@@ -37,7 +35,8 @@ interface Props {
 export function SuggestionSection({ section, addedFoodIds, onSelect, onQuickAdd }: Props) {
   const [open, setOpen] = useState(false);
   const { Icon, tone, hint } = KINDS[section.kind];
-  const first = section.kind === "likely" ? FIRST_LIKELY_ROWS : FIRST_ROWS;
+  // Their own record is what they came for: all of it shows at once.
+  const first = section.kind === "likely" ? section.items.length : FIRST_ROWS;
   const hidden = Math.max(0, section.items.length - first);
   const items = open ? section.items : section.items.slice(0, first);
   return (

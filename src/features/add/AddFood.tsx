@@ -22,7 +22,7 @@ import { ReviewView } from "./ReviewView.tsx";
 import { SelectedFood, type Selected } from "./SelectedFood.tsx";
 import { useAddSession } from "./useAddSession.ts";
 import { useFoodBrowser } from "./useFoodSearch.ts";
-import { usePairs, type QuickPair } from "./usePairs.ts";
+import { usePairs } from "./usePairs.ts";
 import styles from "./AddFood.module.css";
 
 interface Props {
@@ -93,8 +93,6 @@ export function AddFood({ onClose, date, initialMeal, initialFood }: Props) {
   };
   /** A suggestion, added as it is: no amount page, and the list stays where it is for the next one. */
   const quickAdd = (food: Food, { quantity, unit }: LastUsed) => session.add(food, { quantity, unit, meal: mealChoice });
-  /** A whole meal they had before, in the amounts of then. */
-  const addMeal = (items: QuickPair[]) => session.addAll(items.map(({ food, portion }) => ({ food, choice: { ...portion, meal: mealChoice } })));
   const save = (entry: Entry, food: Food, { quantity, unit, meal: chosen }: PortionChoice) => {
     session.revise(entry, food, { quantity, unit, meal: chosen ?? entry.meal });
     setSelected(null);
@@ -148,7 +146,7 @@ export function AddFood({ onClose, date, initialMeal, initialFood }: Props) {
       ) : undefined}
     >
       <div ref={pages} hidden={selected !== null}>
-        {view === "add" && <FoodFinder browser={browser} query={query} category={category} addedFoodIds={session.addedFoodIds} onCategory={setCategory} onSelect={(food, portion) => open({ food, portion })} onQuickAdd={quickAdd} onAddMeal={addMeal} onCustom={openCustom} />}
+        {view === "add" && <FoodFinder browser={browser} query={query} category={category} addedFoodIds={session.addedFoodIds} onCategory={setCategory} onSelect={(food, portion) => open({ food, portion })} onQuickAdd={quickAdd} onCustom={openCustom} />}
         {view === "review" && <ReviewView session={session} onEdit={edit} />}
         {view === "custom" && <CustomFoodForm key={customEditing?.id ?? "new"} initialName={customName} editing={customEditing ?? undefined} onCreated={created} onUseExisting={created} />}
       </div>

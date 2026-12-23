@@ -6,7 +6,6 @@ import { usualFoods } from "../../domain/usuals.ts";
 import { todayISO } from "../../lib/dates.ts";
 import { browseCategory, popularFoods, searchFoodDetailed, type SearchOutcome } from "../../nutrition/index.ts";
 import type { Food, MealType } from "../../nutrition/types.ts";
-import { mealsToRepeat, type MealAgain } from "./mealsAgain.ts";
 import { buildSuggestions, type SuggestionSection } from "./suggestions.ts";
 import { useFoods, type FoodsStatus } from "./useFoods.ts";
 
@@ -25,8 +24,6 @@ export interface FoodBrowser {
   retry: () => void;
   /** What to show before anything is typed: what the person usually has for the meal, then their other foods; common ones for a newcomer. */
   suggestions: SuggestionSection[];
-  /** Whole meals they had before at this time of day, to add again in one tap. */
-  mealsAgain: MealAgain[];
   /** Ranked matches for the query, inside the chosen category if there is one. Empty for an empty query. */
   results: Food[];
   /** True when no food has every word typed, so `results` are only the closest. */
@@ -61,8 +58,6 @@ export function useFoodBrowser(query: string, category: string | null, { meal, d
     [ready, history, meal, date, favorites, customFoods, lookup, lastUsed, remaining],
   );
 
-  const mealsAgain = useMemo(() => (ready ? mealsToRepeat({ entries: history, meal, date, today: todayISO() }, lookup) : []), [ready, history, meal, date, lookup]);
-
   // What is eaten most for this meal, then what is eaten most at all: a search puts these first.
   const frequentIds = useMemo(() => {
     const at = { entries, date, today: todayISO() };
@@ -75,5 +70,5 @@ export function useFoodBrowser(query: string, category: string | null, { meal, d
   );
   const inCategory = useMemo(() => (ready && category ? browseCategory(category, customFoods) : []), [ready, category, customFoods]);
 
-  return { status, retry, suggestions, mealsAgain, results: found.foods, closestMatches: found.closest, correctedTo: found.corrected, inCategory };
+  return { status, retry, suggestions, results: found.foods, closestMatches: found.closest, correctedTo: found.corrected, inCategory };
 }

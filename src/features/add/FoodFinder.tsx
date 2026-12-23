@@ -3,10 +3,8 @@ import type { Food } from "../../nutrition/types.ts";
 import { CategoryChips } from "./CategoryChips.tsx";
 import { CategoryFoods } from "./CategoryFoods.tsx";
 import { FoodsNotReady } from "./FoodsNotReady.tsx";
-import { MealsAgain } from "./MealsAgain.tsx";
 import { SearchResults } from "./SearchResults.tsx";
 import { SuggestionSection } from "./SuggestionSection.tsx";
-import type { QuickPair } from "./usePairs.ts";
 import type { FoodBrowser } from "./useFoodSearch.ts";
 import styles from "./FoodFinder.module.css";
 
@@ -21,13 +19,11 @@ interface Props {
   onSelect: (food: Food, portion?: LastUsed) => void;
   /** Adds a suggested food as it is, in the amount that is usual for it. */
   onQuickAdd: (food: Food, portion: LastUsed) => void;
-  /** Adds a whole meal they had before. */
-  onAddMeal: (items: QuickPair[]) => void;
   onCustom: (name: string) => void;
 }
 
 /** The one list of the add page: what the person usually has for the meal to start with, then a category, or what a search found. */
-export function FoodFinder({ browser, query, category, addedFoodIds, onCategory, onSelect, onQuickAdd, onAddMeal, onCustom }: Props) {
+export function FoodFinder({ browser, query, category, addedFoodIds, onCategory, onSelect, onQuickAdd, onCustom }: Props) {
   if (browser.status !== "ready") return <FoodsNotReady status={browser.status} onRetry={browser.retry} />;
 
   const searching = query.trim() !== "";
@@ -41,12 +37,9 @@ export function FoodFinder({ browser, query, category, addedFoodIds, onCategory,
             : <CategoryFoods key={category} foods={browser.inCategory} onSelect={onSelect} onCustom={() => onCustom("")} />}
         </div>
       ) : (
-        <>
-          {browser.mealsAgain.length > 0 && <MealsAgain meals={browser.mealsAgain} addedFoodIds={addedFoodIds} onAdd={onAddMeal} />}
-          {browser.suggestions.map((section) => (
-            <SuggestionSection key={section.title} section={section} addedFoodIds={addedFoodIds} onSelect={onSelect} onQuickAdd={onQuickAdd} />
-          ))}
-        </>
+        browser.suggestions.map((section) => (
+          <SuggestionSection key={section.title} section={section} addedFoodIds={addedFoodIds} onSelect={onSelect} onQuickAdd={onQuickAdd} />
+        ))
       )}
     </>
   );

@@ -11,7 +11,7 @@ import { carryOvers, type Carry } from "../../domain/carryOver.ts";
 import { MEAL_LABELS } from "../../domain/meals.ts";
 import { defaultPortion, lastPortionSummary } from "../../domain/portions.ts";
 import { DEFAULT_REPEAT_CHANCE, repeatChance } from "../../domain/repeatChance.ts";
-import { foodsInMeal, usualFoods, type Usual } from "../../domain/usuals.ts";
+import { foodsInMeal, foodsLastTime, usualFoods, type Usual } from "../../domain/usuals.ts";
 import type { Food, MealType } from "../../nutrition/types.ts";
 import { daysEatenIn, OFTEN_DAYS } from "../../domain/lately.ts";
 import { fitsMeal } from "../../domain/mealFit.ts";
@@ -116,6 +116,8 @@ export function buildSuggestions({ history, meal, date, today, favorites, custom
     return fitsMeal(food, meal) ? repeatChance(food.category, food.subCategory) : 0;
   };
 
+  // The likeliest few, and everything they had at this meal the last time, each food on its own row.
+  const lastTime = foodsLastTime(history, meal, date);
   // A food that was deleted is still in the history: it is looked up first, so it cannot leave a gap or an empty list.
   const likely = rankLikely(usualFoods({ entries: history, meal, date, today }), carryOvers({ entries: history, meal, date, priorOf }))
     .flatMap((m): Suggestion[] => {
@@ -125,7 +127,7 @@ export function buildSuggestions({ history, meal, date, today, favorites, custom
       const amount = defaultPortion(food, m.carry?.kind === "earlier" ? m.carry.portion : (m.usual?.portion ?? m.carry?.portion));
       return [{ food, portion: lastPortionSummary(food, amount) ? amount : undefined, reason: reasonFor(m, date, lookup, repeatChance(food.category, food.subCategory) >= COOKED_TO_KEEP) }];
     })
-    .slice(0, LIKELY_SHOWN);
+    .filter(({ food }, index) => index < LIKELY_SHOWN || lastTime.has(food.id));
 
   const shown = new Set(likely.map((s) => s.food.id));
   const inMeal = foodsInMeal(history, meal, date);
