@@ -1,4 +1,5 @@
 import { formatDate, formatDayLabel } from "../../lib/dates.ts";
+import { ProfileButton } from "../../app/ProfileButton.tsx";
 import { Button } from "../../ui/Button";
 import { ScreenHeader } from "../../ui/ScreenHeader";
 import { StreakChip } from "./StreakChip.tsx";
@@ -32,8 +33,8 @@ export function DayHeader({ date, today, name, streak, onBackToToday }: Props) {
     );
   }
   const hello = greeting(new Date().getHours());
-  const chip = <StreakChip days={streak} />;
+  const actions = <><StreakChip days={streak} /><ProfileButton /></>;
   return name
-    ? <ScreenHeader eyebrow={hello} title={name} actions={chip} />
-    : <ScreenHeader eyebrow={formatDate(date, { weekday: "long", day: "numeric", month: "long" })} title={hello} actions={chip} />;
+    ? <ScreenHeader eyebrow={hello} title={name} actions={actions} />
+    : <ScreenHeader eyebrow={formatDate(date, { weekday: "long", day: "numeric", month: "long" })} title={hello} actions={actions} />;
 }

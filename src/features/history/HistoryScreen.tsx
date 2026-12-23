@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ProfileButton } from "../../app/ProfileButton.tsx";
 import { entriesOn, loggedDates, sumEntries } from "../../data/selectors.ts";
 import { useAppState } from "../../data/store.ts";
 import type { Profile } from "../../data/types.ts";
@@ -46,7 +47,7 @@ export function HistoryScreen({ profile, today, onOpenDay }: Props) {
   let index = 0;
   return (
     <>
-      <ScreenHeader eyebrow="Your days" title="History" />
+      <ScreenHeader eyebrow="Your days" title="History" actions={<ProfileButton />} />
       {days.length === 0 ? (
         <EmptyState icon={<IconHistory />} title="Nothing here yet" message="The days you log will show up here, with how each one went against your goal." />
       ) : (

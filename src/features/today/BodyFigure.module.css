@@ -1,0 +1,39 @@
+.figure {
+  display: block;
+  width: 112px;
+  height: 224px;
+}
+
+.empty {
+  fill: var(--hero-ink);
+  fill-opacity: 0.24;
+}
+
+/* A change of build is eased where the browser can ease a path; elsewhere it simply changes. */
+.part {
+  transition: d 600ms var(--ease-out);
+}
+
+.level {
+  transition: transform 900ms var(--ease-out), opacity var(--dur) ease;
+}
+
+.liquid {
+  fill: var(--body-fill, var(--mint));
+  animation: slosh 3.6s linear infinite;
+}
+
+.shade {
+  flood-color: var(--overlay);
+}
+
+.light {
+  flood-color: var(--hero-ink);
+  flood-opacity: 0.6;
+}
+
+@keyframes slosh {
+  to {
+    transform: translateX(68px);
+  }
+}

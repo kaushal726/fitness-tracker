@@ -1,6 +1,8 @@
 .main {
   min-height: 100dvh;
-  padding: calc(14px + var(--safe-top)) 16px calc(var(--dock-h) + var(--safe-bottom) + var(--dock-gap) + 96px);
+  /* A screen sliding in must not make the page scroll sideways. */
+  overflow-x: clip;
+  padding: calc(12px + var(--safe-top)) 16px calc(var(--dock-h) + var(--safe-bottom) + 28px);
 }
 
 @media (min-width: 900px) {

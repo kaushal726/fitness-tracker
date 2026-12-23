@@ -4,8 +4,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 34%;
-  background: var(--grad-primary);
-  color: var(--on-primary);
+  background: var(--grad-deep);
+  color: var(--on-deep);
   box-shadow: var(--glow-primary);
   font-weight: 800;
   letter-spacing: -0.02em;

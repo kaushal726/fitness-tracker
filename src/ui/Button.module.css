@@ -24,8 +24,8 @@
 }
 
 .primary {
-  background: var(--grad-primary);
-  color: var(--on-primary);
+  background: var(--grad-deep);
+  color: var(--on-deep);
   box-shadow: var(--glow-primary);
 }
 
@@ -35,6 +35,14 @@
 
 .primary:disabled {
   box-shadow: none;
+}
+
+/* A round white button that stands off what it is on. */
+.raised {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
+  border-color: var(--line);
 }
 
 .soft {

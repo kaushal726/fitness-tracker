@@ -10,6 +10,7 @@ import { WhatsNewPopup } from "../features/releases/WhatsNewPopup.tsx";
 import { ProfileScreen } from "../features/profile/ProfileScreen.tsx";
 import { TodayScreen } from "../features/today/TodayScreen.tsx";
 import { endInstantArrival } from "../lib/arrival.ts";
+import { sideOf, type Side } from "../lib/side.ts";
 import { gateFor, startSync, useSyncStatus, watchChanges } from "../sync/engine.ts";
 import { syncConfigured } from "../sync/config.ts";
 import { useLocalOnly } from "../sync/localMode.ts";
@@ -19,11 +20,11 @@ import { loadFoods } from "../nutrition/registry.ts";
 import type { Food, MealType } from "../nutrition/types.ts";
 import { useToast } from "../ui/Toast";
 import { AccountScreen } from "./AccountScreen.tsx";
-import { AddButton } from "./AddButton.tsx";
 import { Dock } from "./Dock.tsx";
 import { InstallSheet } from "./InstallSheet.tsx";
+import { OpenProfileContext } from "./openProfile.ts";
 import { saveReminderPlan } from "./reminderPush.ts";
-import type { TabId } from "./navItems.ts";
+import { NAV_ITEMS, type TabId } from "./navItems.ts";
 import { Screen } from "./Screen.tsx";
 import { SideNav } from "./SideNav.tsx";
 import { UpdatePrompt } from "./UpdatePrompt.tsx";
@@ -37,11 +38,14 @@ interface AddRequest {
   food?: Food;
 }
 
+const tabPlace = (id: TabId) => NAV_ITEMS.findIndex((item) => item.id === id);
+
 export function App() {
   const { ready, profile, settings } = useAppState();
   const toast = useToast();
   const today = useToday();
   const [tab, setTab] = useState<TabId>("today");
+  const [from, setFrom] = useState<Side>("right");
   /** Null means "follow today". */
   const [pickedDate, setPickedDate] = useState<string | null>(null);
   const [adding, setAdding] = useState<AddRequest | null>(null);
@@ -80,6 +84,7 @@ export function App() {
   }, [ready]);
 
   const selectTab = (next: TabId) => {
+    if (next !== tab) setFrom(sideOf(tabPlace(tab), tabPlace(next)));
     if (next === "today" && tab === "today") setPickedDate(null);
     setTab(next);
     window.scrollTo(0, 0);
@@ -100,17 +105,18 @@ export function App() {
           <SideNav active={tab} onSelect={selectTab} onAdd={() => openAdd(null)} />
           <main className={styles.main}>
             <CoveredContext.Provider value={adding !== null}>
-              <Screen key={tab}>
-                {tab === "today" && <TodayScreen profile={profile} date={date} today={today} onSelectDate={selectDate} onAdd={openAdd} />}
-                {tab === "history" && <HistoryScreen profile={profile} today={today} onOpenDay={openDay} />}
-                {tab === "insights" && <InsightsScreen profile={profile} today={today} onAdd={openAdd} />}
-                {tab === "body" && <BodyScreen profile={profile} today={today} />}
-                {tab === "profile" && <ProfileScreen profile={profile} today={today} />}
-              </Screen>
+              <OpenProfileContext.Provider value={() => selectTab("profile")}>
+                <Screen key={tab} from={from}>
+                  {tab === "today" && <TodayScreen profile={profile} date={date} today={today} onSelectDate={selectDate} onAdd={openAdd} />}
+                  {tab === "history" && <HistoryScreen profile={profile} today={today} onOpenDay={openDay} />}
+                  {tab === "insights" && <InsightsScreen profile={profile} today={today} onAdd={openAdd} />}
+                  {tab === "body" && <BodyScreen profile={profile} today={today} />}
+                  {tab === "profile" && <ProfileScreen profile={profile} today={today} />}
+                </Screen>
+              </OpenProfileContext.Provider>
             </CoveredContext.Provider>
           </main>
-          <Dock active={tab} onSelect={selectTab} />
-          <AddButton onClick={() => openAdd(null)} />
+          <Dock active={tab} onSelect={selectTab} onAdd={() => openAdd(null)} />
           {adding && <AddFood date={adding.date} initialMeal={adding.meal} initialFood={adding.food} onClose={() => setAdding(null)} />}
           <UpdatePrompt />
         </>

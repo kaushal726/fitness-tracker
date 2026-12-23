@@ -22,7 +22,7 @@ interface Props {
   alerts?: Partial<Record<(typeof MACROS)[number]["key"], MacroAlert>>;
 }
 
-/** The four nutrients of the day, two across. */
+/** The four nutrients of the day, side by side. */
 export function MacroGrid({ totals, targets, index, alerts }: Props) {
   const animates = useAnimatesIn();
   return (

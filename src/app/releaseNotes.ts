@@ -25,6 +25,43 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.3.0",
+    date: "23 Dec 2026",
+    title: "A new, softer look",
+    changes: [
+      {
+        kind: "new",
+        title: "Your calories on a body that fills up",
+        text: "The card on Today shows what is left in big figures, and a body beside it fills from the feet up as you eat. It starts very thin, fills out with every tenth of your goal you eat, and grows heavier if you go over.",
+      },
+      {
+        kind: "new",
+        title: "One meal at a time",
+        text: "Tap Breakfast, Lunch, Snack or Dinner on Today to see what is in it and add to it.",
+      },
+      {
+        kind: "better",
+        title: "Protein, carbs, fat and fiber fill as you go",
+        text: "Each one has its own tile that fills up towards your goal, with a tick once you are there.",
+      },
+      {
+        kind: "better",
+        title: "A new bar at the bottom",
+        text: "Today, History, Insights and Body sit around one Add button. Open your profile from the button at the top of the screen.",
+      },
+      {
+        kind: "better",
+        title: "Screens and meals slide in",
+        text: "Changing tabs or meals now slides the next one in from its side.",
+      },
+      {
+        kind: "better",
+        title: "Every screen redrawn",
+        text: "Softer cards and rounder buttons, in light and dark and in every accent colour.",
+      },
+    ],
+  },
+  {
     version: "1.2.12",
     date: "23 Dec 2026",
     title: "Oats and milk in one tap",

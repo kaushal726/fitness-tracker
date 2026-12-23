@@ -7,9 +7,8 @@ import { formatNumber } from "../../lib/format.ts";
 import type { NutritionTotals } from "../../nutrition/types.ts";
 import { Card } from "../../ui/Card";
 import { CountUp } from "../../ui/CountUp";
-import { IconAlert, IconCheck, IconChevronRight, IconEaten, IconFlame, IconShare, IconTarget, IconZap } from "../../ui/icons";
-import { Ring } from "../../ui/Ring";
-import { GaugeTicks } from "./GaugeTicks.tsx";
+import { IconAlert, IconCheck, IconChevronRight, IconShare } from "../../ui/icons";
+import { BodyFigure } from "./BodyFigure.tsx";
 import styles from "./CalorieHero.module.css";
 
 interface Props {
@@ -28,54 +27,54 @@ const STATUS = {
   onTrack: { text: "On track", Icon: IconCheck },
 } as const;
 
-const GAUGE_SIZE = 204;
-const GAUGE_STROKE = 18;
-/** The gauge is open at the bottom: this much of a circle is drawn. */
-const GAUGE_SWEEP = 264;
-/** How far the speedometer ticks reach outside the gauge. */
-const TICK_REACH = 20;
 const PERCENT = 100;
+/** A figure with more characters than this is set smaller on a narrow card. */
+const SHORT_AMOUNT = 3;
 
-/** The day's calories: a gauge of how much is left, and what was eaten against the goal under it. */
+/** The day's calories: how much is left, a body filling with what has been eaten, and the figures under it. */
 export function CalorieHero({ totals, targets, status, onSeeIdeas, onShare }: Props) {
   const animates = useAnimatesIn();
   const { over, amount } = calorieBalance(totals.calories, targets.calories);
-  const used = targets.calories > 0 ? Math.round((totals.calories / targets.calories) * PERCENT) : 0;
+  const share = targets.calories > 0 ? totals.calories / targets.calories : 0;
   return (
     <Card tone="lead" padded={false} className={cx(styles.hero, over && styles.over, animates && "motion-rise")} role="region" aria-label="Calories">
-      <header className={styles.head}>
-        <span className={styles.title}><IconFlame className={styles.flame} aria-hidden /> Calories</span>
-        {status && <StatusTag status={status} onOpen={status === "over" ? onSeeIdeas : undefined} />}
-        {onShare && (
-          <button type="button" className={styles.share} onClick={onShare} aria-label="Share this day" title="Share this day">
-            <IconShare aria-hidden />
-          </button>
-        )}
-      </header>
+      <div className={styles.top}>
+        <header className={styles.head}>
+          <span className={styles.title}>Calories</span>
+          {status && <StatusTag status={status} onOpen={status === "over" ? onSeeIdeas : undefined} />}
+          {onShare && (
+            <button type="button" className={styles.share} onClick={onShare} aria-label="Share this day" title="Share this day">
+              <IconShare aria-hidden />
+            </button>
+          )}
+        </header>
 
-      <div className={styles.gauge}>
-        <div className={styles.dial}>
-          <span className={styles.orbit} aria-hidden><i /><i /><i /></span>
-          <GaugeTicks ringSize={GAUGE_SIZE} reach={TICK_REACH} sweep={GAUGE_SWEEP} share={targets.calories > 0 ? totals.calories / targets.calories : 0} />
-          <Ring className={styles.ring} value={totals.calories} max={targets.calories} size={GAUGE_SIZE} stroke={GAUGE_STROKE} sweep={GAUGE_SWEEP} glow knob shine label={`${formatNumber(totals.calories)} of ${formatNumber(targets.calories)} calories eaten`}>
-          <span className={cx(styles.leftValue, "num")}><CountUp value={amount} /></span>
-          <span className={styles.leftLabel}>{over ? "kcal over" : "kcal left"}</span>
-          </Ring>
+        <div className={styles.stage}>
+          <p className={styles.left}>
+            <span className={cx(styles.leftValue, formatNumber(amount).length > SHORT_AMOUNT && styles.long, "num")}><CountUp value={amount} /></span>
+            <span className={styles.leftLabel}>{over ? "kcal over" : "kcal left"}</span>
+          </p>
+          <BodyFigure className={styles.figure} share={share} label={`${formatNumber(totals.calories)} of ${formatNumber(targets.calories)} calories eaten`} />
         </div>
+
+        {/* The card's white rises into the colour in a wave, lowest where the body stands. */}
+        <svg className={styles.wave} viewBox="0 0 362 46" preserveAspectRatio="none" aria-hidden>
+          <path d="M0 14C40 2 100 2 148 16c38 12 58 26 104 26s74-28 110-32v36H0Z" />
+        </svg>
       </div>
 
       <dl className={styles.figures}>
-        <div className={styles.figure}>
-          <dt><IconEaten aria-hidden /> Eaten</dt>
+        <div className={styles.fact}>
+          <dt>Eaten</dt>
           <dd className="num"><CountUp value={totals.calories} /></dd>
         </div>
-        <div className={styles.figure}>
-          <dt><IconTarget aria-hidden /> Goal</dt>
+        <div className={styles.fact}>
+          <dt>Goal</dt>
           <dd className="num">{formatNumber(targets.calories)}</dd>
         </div>
-        <div className={styles.figure}>
-          <dt><IconZap aria-hidden /> Used</dt>
-          <dd className="num"><CountUp value={used} />%</dd>
+        <div className={styles.fact}>
+          <dt>Used</dt>
+          <dd className="num"><CountUp value={Math.round(share * PERCENT)} />%</dd>
         </div>
       </dl>
     </Card>

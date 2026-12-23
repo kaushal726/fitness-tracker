@@ -1,121 +1,117 @@
-/* A nutrient's tile wears the soft tint of its colour; the label and the tick wear the colour itself. */
 .tile {
   position: relative;
   min-width: 0;
-  border-radius: var(--r-md);
-  background: var(--tile-soft);
+  overflow: hidden;
+  border: 1px solid var(--card-border, transparent);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="dark"] .tile {
+  --card-border: var(--line);
 }
 
 .inner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: block;
   width: 100%;
   height: 100%;
-  min-width: 0;
-  padding: 10px 12px 10px 10px;
+  min-height: 110px;
+  padding: 0;
   border: 0;
-  border-radius: inherit;
   background: none;
   color: inherit;
   font: inherit;
-  text-align: left;
 }
 
 button.inner:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
-/* A nutrient that needs a look: an outline in the warning colour that pulses softly. */
-.alert {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--warn) 55%, transparent);
+/* The colour that rises with what was eaten, the wave riding on top of it. Faded as one, so no seam shows. */
+.fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  transition: transform 900ms var(--ease-out), visibility var(--dur-slow);
 }
 
-.alert::after {
+.fill::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 45%, transparent);
-  pointer-events: none;
-  animation: tile-pulse 2.6s ease-out 0.8s infinite;
+  background: var(--tile-color);
 }
 
-@keyframes tile-pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--warn) 40%, transparent);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--warn) 0%, transparent);
-  }
+.fill svg {
+  position: absolute;
+  left: 0;
+  /* A pixel into the body under it, or a hairline shows where they meet. */
+  bottom: calc(100% - 1px);
+  display: block;
+  width: 100%;
+  height: 9px;
+  fill: var(--tile-color);
 }
 
-.alertText {
-  display: inline-flex;
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  margin-top: 2px;
-  font-size: max(11px, calc(12px * var(--fs-scale)));
-  font-weight: 800;
-  color: var(--warn);
+  justify-content: center;
+  gap: 1px;
+  height: 100%;
+  min-height: 110px;
+  padding: 8px 2px;
+  text-align: center;
   white-space: nowrap;
 }
 
-.alertText svg {
-  flex: none;
-  font-size: calc(13px * var(--fs-scale));
-  stroke-width: 2.6;
-}
-
-.more {
-  flex: none;
-  margin-left: auto;
-  color: var(--warn);
-  font-size: calc(18px * var(--fs-scale));
-}
-
-.protein { --tile-color: var(--n-protein); --tile-soft: var(--n-protein-soft); }
-.carbs { --tile-color: var(--n-carbs); --tile-soft: var(--n-carbs-soft); }
-.fat { --tile-color: var(--n-fat); --tile-soft: var(--n-fat-soft); }
-.fiber { --tile-color: var(--n-fiber); --tile-soft: var(--n-fiber-soft); }
-
 .percent {
-  font-size: max(11px, calc(11.5px * var(--fs-scale)));
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  font-size: max(11px, calc(12.5px * var(--fs-scale)));
   font-weight: 800;
-  letter-spacing: -0.02em;
   color: var(--ink-2);
 }
 
 .check {
-  font-size: calc(19px * var(--fs-scale));
+  font-size: calc(18px * var(--fs-scale));
   stroke-width: 3;
-  color: var(--tile-color);
+  color: var(--ink);
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.value {
+  font-size: calc(20px * var(--fs-scale));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .label {
   font-size: max(11px, calc(12.5px * var(--fs-scale)));
   font-weight: 800;
-  color: color-mix(in srgb, var(--tile-color) 78%, var(--ink));
 }
 
-.value {
-  font-size: calc(18px * var(--fs-scale));
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.value small {
-  font-size: max(11px, calc(12px * var(--fs-scale)));
+.of {
+  font-size: max(10.5px, calc(11.5px * var(--fs-scale)));
   font-weight: 600;
-  letter-spacing: 0;
   color: var(--ink-2);
 }
+
+/* A nutrient that needs a look: an outline and words in the warning colour. */
+.alert {
+  border-color: color-mix(in srgb, var(--warn) 60%, transparent);
+}
+
+.alert .of {
+  font-weight: 800;
+  color: var(--warn);
+}
+
+.protein { --tile-color: var(--n-protein); }
+.carbs { --tile-color: var(--n-carbs); }
+.fat { --tile-color: var(--n-fat); }
+.fiber { --tile-color: var(--n-fiber); }

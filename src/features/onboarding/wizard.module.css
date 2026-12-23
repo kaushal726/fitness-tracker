@@ -34,13 +34,23 @@
 
 .body {
   flex: 1;
-  padding: 28px 0 24px;
+  margin: 0 -14px;
+  padding: 16px 14px 24px;
   overflow-x: clip;
 }
 
 .step {
   display: flex;
   flex-direction: column;
+  padding: 24px 20px;
+  border: 1px solid var(--card-border, transparent);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="dark"] .step {
+  --card-border: var(--line);
 }
 
 .fromRight {
@@ -192,7 +202,7 @@
 
   .body {
     flex: none;
-    padding: 36px 0 4px;
+    padding: 24px 14px 4px;
   }
 
   .footer {

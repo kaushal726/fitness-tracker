@@ -71,6 +71,29 @@
   }
 }
 
+/* A page that replaced another in a row of tabs: it comes in from the side its tab is on. */
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+.motion-from-left {
+  animation: from-left var(--dur-slow) var(--ease-out) both;
+}
+
+.motion-from-right {
+  animation: from-right var(--dur-slow) var(--ease-out) both;
+}
+
 /* An item arriving in a list. Give it `--i`, its place in the list, and the items come one after another. */
 .motion-rise {
   animation: rise-in var(--dur) var(--ease-out) both;

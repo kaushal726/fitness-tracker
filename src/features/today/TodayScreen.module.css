@@ -2,15 +2,15 @@
 .tiles {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
   margin-top: 14px;
 }
 
 .meals {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 22px;
+  gap: 14px;
+  margin-top: 14px;
 }
 
 /* Wide screens: the day's card, the nutrients and the water stay in view on the left; the meals take the wide column on the right. */
@@ -38,6 +38,8 @@
 /* A short window cannot show all of the left column at once: it scrolls by itself instead of being cut off. */
 @media (min-width: 1100px) and (max-height: 820px) {
   .aside {
+    margin: 0 -14px;
+    padding: 0 14px 24px;
     max-height: calc(100dvh - 56px);
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -15,8 +15,8 @@
   width: 44px;
   height: 44px;
   border-radius: 15px;
-  background: var(--primary);
-  color: var(--on-primary, #ffffff);
+  background: var(--grad-deep);
+  color: var(--on-deep);
   font-size: calc(22px * var(--fs-scale));
 }
 

@@ -46,15 +46,15 @@
   min-height: 52px;
   border: 0;
   border-radius: var(--r-pill);
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--grad-deep);
+  color: var(--on-deep);
   font-size: calc(15.5px * var(--fs-scale));
   font-weight: 800;
   transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }
 
 .add:hover {
-  background: var(--primary-strong);
+  filter: brightness(1.08);
 }
 
 .add:active {
@@ -96,8 +96,8 @@
 }
 
 .item[aria-current="page"] {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--deep);
+  color: var(--on-deep);
 }
 
 .foot {

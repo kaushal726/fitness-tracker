@@ -1,83 +1,108 @@
-/* A bar of glass that floats over the page, clear of the edges. On a phone with a home indicator it sits a little into that space, as the system's own bars do. */
+/* The bar itself lets taps through where it is see-through: only what is drawn on it can be pressed. */
 .dock {
   position: fixed;
-  left: var(--dock-gap);
-  right: var(--dock-gap);
-  bottom: max(var(--dock-gap), calc(var(--safe-bottom) - 12px));
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 30;
+  height: calc(72px + var(--safe-bottom));
+  pointer-events: none;
+}
+
+.wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 -5px 10px var(--nav-shadow));
+  pointer-events: none;
+}
+
+.wave path {
+  pointer-events: auto;
+}
+
+.from {
+  stop-color: var(--nav-top);
+}
+
+.to {
+  stop-color: var(--nav-bottom);
+}
+
+/* Two places, the gap Add sits in, two places. The outer ones ride a little higher, with the bar's crests. */
+.row {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: calc(4px + var(--safe-bottom));
   display: grid;
-  padding: 0 4px;
-  border: 1px solid var(--glass-line);
-  border-radius: 26px;
-  background: var(--glass);
-  box-shadow: var(--shadow-float);
-  -webkit-backdrop-filter: blur(22px) saturate(1.6);
-  backdrop-filter: blur(22px) saturate(1.6);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 72px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
 }
 
 .tab {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: max(11px, calc(11px * var(--fs-scale)));
+  font-weight: 700;
+  color: var(--nav-ink);
+  pointer-events: auto;
+  transition: color var(--dur-fast) ease;
+}
+
+.tab:first-child,
+.tab:last-child {
+  margin-bottom: 4px;
+}
+
+.face {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-width: 0;
-  height: var(--dock-h);
-  border: 0;
-  background: none;
-  font-size: max(11px, calc(11px * var(--fs-scale)));
-  font-weight: 700;
-  color: var(--ink-3);
-  transition: color var(--dur-fast) ease;
-}
-
-/* The icon sits on a pill; on the current place the pill opens behind it, so it is marked by more than colour. */
-.icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 30px;
+  gap: 1px;
+  width: 100%;
+  max-width: 58px;
+  height: 46px;
+  line-height: 1.2;
+  isolation: isolate;
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.icon::before {
-  content: "";
+.tab:active .face {
+  transform: scale(0.93);
+}
+
+.blob {
   position: absolute;
   inset: 0;
-  border-radius: var(--r-pill);
-  background: var(--primary-soft);
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  fill: var(--nav-blob);
   opacity: 0;
-  transform: scaleX(0.45);
-  transition: opacity var(--dur-fast) ease, transform var(--dur) var(--ease-spring);
+  transform: scale(0.4) rotate(-40deg);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-slow) var(--ease-spring);
 }
 
-.icon svg {
+.icon {
   position: relative;
-  font-size: calc(22px * var(--fs-scale));
-  transition: transform var(--dur) var(--ease-spring);
-}
-
-.tab:active .icon {
-  transform: scale(0.92);
+  font-size: calc(19px * var(--fs-scale));
 }
 
 .tab[aria-current="page"] {
-  color: var(--primary);
+  color: var(--nav-ink-on);
+  font-weight: 800;
 }
 
-.tab[aria-current="page"] .icon::before {
+.tab[aria-current="page"] .blob {
   opacity: 1;
-  transform: scaleX(1);
-}
-
-.tab[aria-current="page"] .icon svg {
-  transform: scale(1.1);
-}
-
-@media (max-width: 359px) {
-  .tab {
-    font-size: max(11px, calc(10.5px * var(--fs-scale)));
-  }
+  transform: none;
 }

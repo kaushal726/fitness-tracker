@@ -1,28 +1,31 @@
-.fab {
-  position: fixed;
-  right: 16px;
-  bottom: calc(var(--dock-h) + var(--safe-bottom) + var(--dock-gap) + 14px);
-  z-index: 31;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 56px;
-  padding: 0 22px 0 18px;
+.halo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-left: -31px;
+  border-radius: 50%;
+  background: var(--nav-halo);
+  pointer-events: auto;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
   border: 0;
-  border-radius: var(--r-pill);
-  background: var(--grad-primary);
-  color: var(--on-primary);
-  font-size: calc(16.5px * var(--fs-scale));
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  box-shadow: var(--shadow-float), var(--glow-primary);
-  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) ease;
+  border-radius: 50%;
+  background: var(--grad-deep);
+  color: var(--on-deep);
+  font-size: calc(24px * var(--fs-scale));
+  box-shadow: var(--glow-primary);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
-.fab svg {
-  font-size: calc(22px * var(--fs-scale));
-}
-
-.fab:active {
-  transform: scale(0.96);
+.add:active {
+  transform: scale(0.92);
 }

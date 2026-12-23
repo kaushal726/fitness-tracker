@@ -1,47 +1,65 @@
-import { useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import type { Entry } from "../../data/types.ts";
-import { MEAL_ORDER } from "../../domain/meals.ts";
+import { MEAL_LABELS, MEAL_ORDER } from "../../domain/meals.ts";
+import { useAnimatesIn } from "../../lib/arrival.ts";
+import { sideOf, type Side } from "../../lib/side.ts";
+import { cx } from "../../lib/cx.ts";
 import type { MealType } from "../../nutrition/types.ts";
-import { MealCard } from "./MealCard.tsx";
-
-type MealFlags = Record<MealType, boolean>;
-type MealCounts = Record<MealType, number>;
+import { Card } from "../../ui/Card";
+import { MealPanel } from "./MealPanel.tsx";
+import { MealTabs } from "./MealTabs.tsx";
+import styles from "./MealList.module.css";
 
 interface Props {
   byMeal: Record<MealType, Entry[]>;
-  /** The meal being eaten now (only when the screen is showing today). Nothing else starts open. */
+  /** The meal being eaten now (only when the screen is showing today). */
   currentMeal: MealType | null;
   onOpenEntry: (entry: Entry) => void;
   onAdd: (meal: MealType) => void;
 }
 
 /** The day's card, the nutrients and the water come first, so the meals arrive after them. */
-const FIRST_MEAL_INDEX = 3;
+const MEALS_INDEX = 3;
 
-const countsOf = (byMeal: Record<MealType, Entry[]>): MealCounts => Object.fromEntries(MEAL_ORDER.map((m) => [m, byMeal[m].length])) as MealCounts;
+type MealNumbers = Record<MealType, number>;
+
+const perMeal = (value: (meal: MealType) => number): MealNumbers => Object.fromEntries(MEAL_ORDER.map((m) => [m, value(m)])) as MealNumbers;
 
 /**
- * The day's meals as an accordion, so a full day is a few lines and not a long scroll. The meal being eaten now
- * starts open and the rest are folded to one line that still says what is in them. Food added to a folded
- * meal opens it, so what was just logged is never out of sight. Give it `key={date}` to start afresh on each day.
+ * The day's meals in one card, one meal at a time. It opens on the meal being eaten now, or the first with food in
+ * it, and moves to a meal that food is added to, so what was just logged is never out of sight. Give it
+ * `key={date}` to start afresh on each day.
  */
 export function MealList({ byMeal, currentMeal, onOpenEntry, onAdd }: Props) {
-  const counts = countsOf(byMeal);
-  const [open, setOpen] = useState<MealFlags>(() => Object.fromEntries(MEAL_ORDER.map((m) => [m, m === currentMeal])) as MealFlags);
+  const animates = useAnimatesIn();
+  const panelId = useId();
+  const counts = perMeal((m) => byMeal[m].length);
+  const [selected, setSelected] = useState<MealType>(() => currentMeal ?? MEAL_ORDER.find((m) => counts[m] > 0) ?? MEAL_ORDER[0]);
   const [seen, setSeen] = useState(counts);
+  /** Which side the meal on show came in from; null until the first change. */
+  const [from, setFrom] = useState<Side | null>(null);
+  const select = (meal: MealType) => {
+    if (meal === selected) return;
+    setFrom(sideOf(MEAL_ORDER.indexOf(selected), MEAL_ORDER.indexOf(meal)));
+    setSelected(meal);
+  };
+  // What was here when the screen appeared is not new: only food that comes after it rises into place and glows.
+  const [known] = useState(() => new Set(MEAL_ORDER.flatMap((m) => byMeal[m].map((e) => e.id))));
 
   if (MEAL_ORDER.some((m) => counts[m] !== seen[m])) {
     setSeen(counts);
-    setOpen((flags) => ({ ...flags, ...Object.fromEntries(MEAL_ORDER.filter((m) => counts[m] > seen[m]).map((m) => [m, true])) }));
+    const grown = MEAL_ORDER.filter((m) => counts[m] > seen[m]).at(-1);
+    if (grown) select(grown);
   }
 
-  const toggle = (meal: MealType) => setOpen((flags) => ({ ...flags, [meal]: !flags[meal] }));
-
   return (
-    <>
-      {MEAL_ORDER.map((meal, i) => (
-        <MealCard key={meal} meal={meal} index={FIRST_MEAL_INDEX + i} entries={byMeal[meal]} open={open[meal]} onToggle={toggle} onOpen={onOpenEntry} onAdd={onAdd} />
-      ))}
-    </>
+    <Card padded={false} className={cx(styles.card, animates && "motion-rise")} style={{ "--i": MEALS_INDEX } as CSSProperties} role="region" aria-label="Meals">
+      <MealTabs selected={selected} calories={perMeal((m) => byMeal[m].reduce((sum, e) => sum + e.nutrition.calories, 0))} panelId={panelId} onSelect={select} />
+      <div id={panelId} className={styles.panel} role="tabpanel" aria-label={MEAL_LABELS[selected]}>
+        <div key={selected} className={cx(styles.page, from && `motion-from-${from}`)}>
+          <MealPanel meal={selected} entries={byMeal[selected]} known={known} onSeen={(id) => known.add(id)} onOpen={onOpenEntry} onAdd={onAdd} />
+        </div>
+      </div>
+    </Card>
   );
 }

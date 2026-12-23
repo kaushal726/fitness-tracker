@@ -1,12 +1,16 @@
-/* A card with a wash of the water's blue from its left edge. */
 .card {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 12px 8px 6px;
-  border: 1px solid var(--water-line);
+  border: 1px solid var(--card-border, transparent);
   border-radius: var(--r-lg);
-  background: linear-gradient(100deg, var(--water-soft), color-mix(in srgb, var(--water-soft) 35%, var(--surface)) 70%);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="dark"] .card {
+  --card-border: var(--line);
 }
 
 .open {
@@ -82,8 +86,9 @@
 }
 
 .minus {
-  border: 1.5px solid var(--water-line);
+  border: 1px solid var(--line);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   color: var(--water-strong);
 }
 

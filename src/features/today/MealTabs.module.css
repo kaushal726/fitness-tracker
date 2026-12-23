@@ -1,0 +1,70 @@
+.tabs {
+  --pad: 5px;
+  --space: 4px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space);
+  padding: var(--pad);
+  border-radius: 22px;
+  background: var(--surface-2);
+}
+
+/* The pill behind the chosen meal: as wide as one tab, and it slides along to the next one chosen. */
+.marker {
+  position: absolute;
+  z-index: -1;
+  top: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  width: calc((100% - 2 * var(--pad) - 3 * var(--space)) / 4);
+  border-radius: 18px;
+  background: var(--grad-primary);
+  transform: translateX(calc(var(--at) * (100% + var(--space))));
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--ink);
+  transition: background var(--dur) var(--ease-out), color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.tab:active {
+  transform: scale(0.96);
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: max(11px, calc(12.5px * var(--fs-scale)));
+  font-weight: 700;
+}
+
+.kcal {
+  font-size: max(10.5px, calc(11.5px * var(--fs-scale)));
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--on-deep);
+}
+
+.tab[aria-selected="true"] .kcal {
+  color: var(--on-deep-2);
+}

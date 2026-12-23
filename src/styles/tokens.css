@@ -6,18 +6,18 @@
 
   --font: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Surfaces: a warm paper background with white cards on it */
-  --bg: #f6f5f0;
+  /* Surfaces: a cool mist background with soft white cards on it */
+  --bg: #eef2f0;
   --surface: #ffffff;
-  --surface-2: #efeee8;
-  --surface-3: #e5e3da;
-  --line: #e7e5dd;
-  --line-strong: #d2cfc4;
+  --surface-2: #e6ebe8;
+  --surface-3: #dae1dd;
+  --line: #dfe6e2;
+  --line-strong: #c6d0ca;
 
   /* Text */
   --ink: #15201a;
-  --ink-2: #4a5a50;
-  --ink-3: #78877d;
+  --ink-2: #47574d;
+  --ink-3: #5b6a61;
 
   /* Brand */
   --brand: #1f6f54;
@@ -54,26 +54,37 @@
   --track: color-mix(in srgb, var(--ink) 9%, transparent);
   --overlay: rgba(12, 18, 14, 0.48);
 
-  /* The accent as a fill with some life in it: the main button, the selected day. */
+  /* The accent as a fill with some life in it: the main button, the selected day and tab. */
   --grad-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-strong) 100%);
-  --glow-primary: 0 10px 24px -10px color-mix(in srgb, var(--primary) 70%, transparent);
+  --deep: var(--primary);
+  --grad-deep: var(--grad-primary);
+  --on-deep: var(--on-primary);
+  --on-deep-2: color-mix(in srgb, var(--on-deep) 82%, transparent);
+  /* The bright tint of the accent, for what fills up on a deep card. The same in light and dark. */
+  --mint: #4fd39c;
+  --glow-primary: 0 10px 22px -12px color-mix(in srgb, var(--deep) 80%, transparent);
+
   /* A soft light of the accent behind the top of every page. */
   --page-glow: radial-gradient(90% 100% at 50% -30%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 70%);
-  /* Bars that float over the page: see-through, with the page blurred behind. */
-  --glass: color-mix(in srgb, var(--surface) 82%, transparent);
-  --glass-line: color-mix(in srgb, var(--ink) 8%, transparent);
+  /* The bottom bar: the accent itself, so it stands clear of the page. It dips in the middle around Add, and the
+   * current place sits on a soft uneven shape of white. */
+  --nav-top: var(--primary);
+  --nav-bottom: var(--primary-strong);
+  --nav-ink: rgba(255, 255, 255, 0.88);
+  --nav-ink-on: var(--primary-strong);
+  --nav-halo: color-mix(in srgb, var(--surface) 82%, transparent);
+  --nav-shadow: rgba(17, 70, 58, 0.2);
+  --nav-blob: #ffffff;
 
-  /* The card that leads Today. In light it is the accent itself with white on it; in dark a deep card lit by the accent. */
+  /* The card that leads a screen. In light it is the accent itself with white on it; in dark a deep card lit by the accent. */
   --hero-bg: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.24), transparent 56%), radial-gradient(90% 80% at 0% 100%, rgba(0, 0, 0, 0.16), transparent 60%), linear-gradient(150deg, var(--primary) 0%, var(--primary-strong) 100%);
   --hero-edge: transparent;
   --hero-shadow: 0 20px 36px -18px color-mix(in srgb, var(--primary) 75%, transparent);
   --hero-ink: #ffffff;
   --hero-ink-2: rgba(255, 255, 255, 0.82);
   --hero-panel: rgba(255, 255, 255, 0.15);
-  --hero-line: rgba(255, 255, 255, 0.2);
-  --hero-ring-from: #ffffff;
+  --hero-line: rgba(255, 255, 255, 0.24);
   --hero-ring-to: #ffffff;
-  --hero-ring-track: rgba(255, 255, 255, 0.24);
   --hero-over: #ffd8bd;
 
   /* Chart marks. The nutrient colours as they are drawn in a chart: checked as a set for colour-blind separation
@@ -102,7 +113,7 @@
   --r-lg: 24px;
   --r-xl: 30px;
   --r-pill: 999px;
-  --shadow-card: 0 1px 1px rgba(21, 32, 26, 0.03), 0 10px 26px -10px rgba(21, 32, 26, 0.1);
+  --shadow-card: 0 14px 28px -18px rgba(24, 60, 46, 0.34), 0 2px 6px -3px rgba(24, 60, 46, 0.1);
   --shadow-float: 0 12px 32px rgba(21, 32, 26, 0.16);
   --shadow-sheet: 0 -10px 40px rgba(21, 32, 26, 0.16);
 
@@ -119,9 +130,8 @@
   /* Layout */
   --content-max: 640px;
   --sidenav-width: 248px;
-  --dock-h: 62px;
-  /* The bar floats this far off the bottom and the sides on a phone. */
-  --dock-gap: 10px;
+  /* How much of the bottom of a phone screen the bar takes, Add button included. */
+  --dock-h: 70px;
   --touch: 44px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -137,16 +147,16 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #090d0b;
-  --surface: #141b17;
-  --surface-2: #1b2520;
-  --surface-3: #25312b;
-  --line: #242f29;
-  --line-strong: #324138;
+  --bg: #0b100e;
+  --surface: #161f1b;
+  --surface-2: #1e2924;
+  --surface-3: #28352f;
+  --line: #27332d;
+  --line-strong: #36473d;
 
   --ink: #edf3ef;
-  --ink-2: #b4c1b9;
-  --ink-3: #84948a;
+  --ink-2: #bcc9c1;
+  --ink-3: #97a89d;
 
   --primary: #4fd39e;
   --primary-strong: #7be0b7;
@@ -181,8 +191,14 @@
   --grad-primary: linear-gradient(135deg, var(--primary-strong) 0%, var(--primary) 100%);
   --glow-primary: 0 10px 26px -10px color-mix(in srgb, var(--primary) 55%, transparent);
   --page-glow: radial-gradient(90% 100% at 50% -30%, color-mix(in srgb, var(--primary) 17%, transparent), transparent 70%);
-  --glass: color-mix(in srgb, var(--surface-2) 78%, transparent);
-  --glass-line: rgba(255, 255, 255, 0.09);
+
+  --nav-top: color-mix(in srgb, var(--primary) 24%, var(--surface));
+  --nav-bottom: color-mix(in srgb, var(--primary) 6%, var(--bg));
+  --nav-ink: var(--ink-3);
+  --nav-ink-on: var(--on-primary);
+  --nav-halo: color-mix(in srgb, var(--bg) 78%, transparent);
+  --nav-shadow: rgba(0, 0, 0, 0.55);
+  --nav-blob: var(--primary);
 
   --hero-bg: radial-gradient(110% 90% at 100% 0%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 60%), radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 62%), var(--surface);
   --hero-edge: var(--primary-line);
@@ -191,9 +207,7 @@
   --hero-ink-2: var(--ink-2);
   --hero-panel: color-mix(in srgb, var(--primary) 11%, transparent);
   --hero-line: var(--primary-line);
-  --hero-ring-from: color-mix(in srgb, var(--primary) 55%, #ffffff);
   --hero-ring-to: var(--primary);
-  --hero-ring-track: color-mix(in srgb, var(--primary) 16%, transparent);
   --hero-over: var(--over);
 
   /* Deeper than the text versions of the same colours: a large fill in the pale ones glares on a dark card. */
@@ -221,7 +235,6 @@
 @media (min-width: 900px) {
   :root {
     --dock-h: 0px;
-    --dock-gap: 0px;
   }
 }
 
@@ -229,6 +242,7 @@
  * its colour: the light set, then the dark one, with the brighter tints a dark surface asks for. The `color` of each accent in
  * accent.ts is its light --primary, and accent.test.ts keeps the two in step. */
 :root[data-accent="blue"] {
+  --mint: #6eb0f5;
   --brand: #1c5fb0;
   --primary: #1a66c0;
   --primary-strong: #134f9a;
@@ -247,6 +261,7 @@
 }
 
 :root[data-accent="purple"] {
+  --mint: #a592f5;
   --brand: #5f3dbd;
   --primary: #6a46cc;
   --primary-strong: #5232ab;
@@ -265,6 +280,7 @@
 }
 
 :root[data-accent="orange"] {
+  --mint: #f5a05a;
   --brand: #a14707;
   --primary: #b04f08;
   --primary-strong: #8f3f05;
@@ -283,6 +299,7 @@
 }
 
 :root[data-accent="pink"] {
+  --mint: #f27aa3;
   --brand: #a82958;
   --primary: #b82e62;
   --primary-strong: #962250;
@@ -301,6 +318,7 @@
 }
 
 :root[data-accent="teal"] {
+  --mint: #4fd0dc;
   --brand: #0d6b75;
   --primary: #0f7681;
   --primary-strong: #0a5a63;

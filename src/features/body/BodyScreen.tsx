@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ProfileButton } from "../../app/ProfileButton.tsx";
 import type { Profile } from "../../data/types.ts";
 import { ScreenHeader } from "../../ui/ScreenHeader";
 import { BmiCard } from "./BmiCard.tsx";
@@ -25,7 +26,7 @@ export function BodyScreen({ profile, today }: Props) {
   const logWeight = () => setWeighing(true);
   return (
     <>
-      <ScreenHeader eyebrow="Your body" title="Body" />
+      <ScreenHeader eyebrow="Your body" title="Body" actions={<ProfileButton />} />
       <div className={styles.grid}>
         <div className={styles.wide}><WeighInsCard profile={profile} goal={view.goal} points={points} onLog={logWeight} /></div>
         <div className={styles.wide}><ProgressCard profile={profile} view={view} onUpdateWeight={logWeight} /></div>

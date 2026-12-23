@@ -126,8 +126,8 @@ button.main:active {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--grad-primary);
-  color: var(--on-primary);
+  background: var(--grad-deep);
+  color: var(--on-deep);
   font-size: calc(20px * var(--fs-scale));
   transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
 }

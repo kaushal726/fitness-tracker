@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { ProfileButton } from "../../app/ProfileButton.tsx";
 import { entriesOn, makeFoodLookup, sumEntries } from "../../data/selectors.ts";
 import { useAppState } from "../../data/store.ts";
 import type { Profile } from "../../data/types.ts";
@@ -57,7 +58,7 @@ export function InsightsScreen({ profile, today, onAdd }: Props) {
   if (entries.length === 0) {
     return (
       <>
-        <ScreenHeader eyebrow="Your progress" title="Insights" />
+        <ScreenHeader eyebrow="Your progress" title="Insights" actions={<ProfileButton />} />
         <EmptyState icon={<IconInsights />} title="Nothing to show yet" message="Log a few days and this page fills with charts: how the month is going against your goal, and where it can be made up." />
       </>
     );
@@ -65,7 +66,7 @@ export function InsightsScreen({ profile, today, onAdd }: Props) {
 
   return (
     <>
-      <ScreenHeader eyebrow="Your progress" title="Insights" actions={<IconButton label="Share your progress" icon={<IconShare />} variant="soft" onClick={() => setSharing(true)} />} />
+      <ScreenHeader eyebrow="Your progress" title="Insights" actions={<><IconButton label="Share your progress" icon={<IconShare />} variant="raised" onClick={() => setSharing(true)} /><ProfileButton /></>} />
       {sharing && <ShareSheet profile={profile} today={today} onClose={() => setSharing(false)} />}
       <MonthSwitcher month={month} current={current} earliest={earliest} onChange={setMonth} />
       <div className={styles.grid}>
