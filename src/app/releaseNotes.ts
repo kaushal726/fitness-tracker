@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.2.12",
+    date: "23 Dec 2026",
+    title: "Oats and milk in one tap",
+    changes: [
+      {
+        kind: "new",
+        title: "Pintola chocolate oats with toned milk",
+        text: "One bowl holds 50 g of oats and 200 ml of toned milk, so both are logged together. Search for Pintola oats with milk.",
+      },
+    ],
+  },
+  {
     version: "1.2.11",
     date: "17 Dec 2026",
     title: "Chicken Patpora",

@@ -50,21 +50,21 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 <!-- stats:start -->
 
-**Total foods: 18948** (748 composite, 18200 simple)
+**Total foods: 18950** (749 composite, 18201 simple)
 
 **By category**
 
 | Category | Foods |
 |---|---|
-| Main Course | 3520 |
+| Main Course | 3521 |
 | Snacks | 2126 |
 | Fast Food | 2012 |
 | Drinks | 1975 |
 | Packaged Food | 1303 |
 | Chinese | 1259 |
 | Condiments & Cooking | 878 |
+| Breakfast | 835 |
 | Sweets | 835 |
-| Breakfast | 834 |
 | Desserts | 775 |
 | Bakery | 603 |
 | Protein Foods | 598 |
@@ -80,7 +80,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | Cuisine | Foods |
 |---|---|
 | pan_indian | 5579 |
-| global | 4026 |
+| global | 4027 |
 | american | 969 |
 | north_indian | 960 |
 | indo_chinese | 940 |
@@ -101,7 +101,7 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 | japanese_korean | 174 |
 | rajasthani | 157 |
 | bihari_jharkhand | 154 |
-| jharkhandi | 153 |
+| jharkhandi | 154 |
 | goan | 140 |
 | middle_eastern | 123 |
 | hyderabadi | 113 |
@@ -142,33 +142,33 @@ is storage (IndexedDB), `src/quotes/` picks the daily thought, and `src/features
 
 | Food type | Foods |
 |---|---|
-| vegetarian | 8555 |
+| vegetarian | 8556 |
 | vegan | 5272 |
-| non_vegetarian | 3921 |
+| non_vegetarian | 3922 |
 | eggetarian | 1200 |
 
 **By confidence**
 
 | Confidence | Foods |
 |---|---|
-| medium | 8901 |
-| low | 8576 |
+| medium | 8902 |
+| low | 8577 |
 | high | 1471 |
 
 **By variability**
 
 | Variability | Foods |
 |---|---|
-| medium | 13755 |
-| high | 2651 |
+| medium | 13756 |
+| high | 2652 |
 | low | 2542 |
 
 **By data source**
 
 | Data source | Foods |
 |---|---|
-| estimated | 10098 |
-| recipe_based | 6928 |
+| estimated | 10099 |
+| recipe_based | 6929 |
 | standard_reference | 1922 |
 
 **Serving units:** `g` (mass), `kg` (mass), `ml` (volume), `litre` (volume), `tsp` (volume), `tbsp` (volume), `cup` (volume), `glass` (volume), `katori` (volume), `bowl` (volume), `bottle` (volume), `can` (volume), `peg` (volume), `piece` (count), `slice` (count), `plate` (count), `serving` (count), `handful` (count), `scoop` (count), `pinch` (count), `packet` (count), `roti` (count, = piece), `paratha` (count, = piece), `dosa` (count, = piece), `idli` (count, = piece), `vada` (count, = piece), `samosa` (count, = piece), `egg` (count, = piece), `banana` (count, = piece), `apple` (count, = piece), `orange` (count, = piece), `mango` (count, = piece), `breast` (count, = piece)
