@@ -1,3 +1,4 @@
+import namkeenBrandsLabels from "../../data/foods/namkeen-brands-labels.json" with { type: "json" };
 import packagedDairyRuskAdditions from "../../data/foods/packaged-dairy-rusk-additions.json" with { type: "json" };
 /* Every data file, imported statically here so they form ONE lazy chunk: registry.ts loads this module on demand
  * (loadFoods), and Node scripts and tests can import it directly.
@@ -577,5 +578,6 @@ export const DATA_FILES: DataFile[] = [
   { name: "chain-menu-estimates", data: chainMenuEstimates as DataFile["data"] },
   { name: "w1-dhaba-thali-tapri", data: w1DhabaThaliTapri as DataFile["data"] },
   { name: "w1-mandi-produce", data: w1MandiProduce as DataFile["data"] },
+  { name: "namkeen-brands-labels", data: namkeenBrandsLabels as DataFile["data"] },
   { name: "packaged-dairy-rusk-additions", data: packagedDairyRuskAdditions as DataFile["data"] },
 ];

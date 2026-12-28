@@ -21,6 +21,13 @@ describe("search puts the plain food before a brand's product", () => {
     expect(names("amul", 3).every((n) => n.startsWith("Amul"))).toBe(true);
   });
 
+  it("finds diet chivda under each way of writing it, and a brand's own when the brand is typed", () => {
+    for (const query of ["diet chuda", "diet chivda", "diet chiwda", "diet namkeen"]) expect(names(query)).toContain("Haldiram's Diet Chiwda");
+    expect(names("haldiram diet chuda", 1)[0]).toBe("Haldiram's Diet Chiwda");
+    expect(names("bikaji chivda")).toContain("Bikaji Lite Chiwda");
+    expect(names("chiwda")).toEqual(names("chivda"));
+  });
+
   it("shows the plain dish before a shop's version of it", () => {
     expect(names("samosa", 4).every((n) => !n.includes("Haldiram"))).toBe(true);
   });

@@ -25,6 +25,28 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.3",
+    date: "28 Dec 2026",
+    title: "More namkeen and snacks",
+    changes: [
+      {
+        kind: "new",
+        title: "Diet and lite chivda",
+        text: "Diet chuda and lite chivda from Haldiram's, Bikaji, Bikano, Chheda's, Laxminarayan and more, plus a roasted homemade one.",
+      },
+      {
+        kind: "new",
+        title: "140 more foods",
+        text: "Namkeen, sweets, frozen snacks, naan and ready meals from Haldiram's, Bikaji and Bikano, with snacks from Balaji, Prabhuji, Jabsons, Too Yumm, Crax and others.",
+      },
+      {
+        kind: "better",
+        title: "Search",
+        text: "Chivda, chiwda and chevdo now find the same foods.",
+      },
+    ],
+  },
+  {
     version: "1.4.2",
     date: "23 Dec 2026",
     title: "A clearer week by week",

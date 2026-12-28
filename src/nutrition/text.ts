@@ -75,6 +75,7 @@ export const SPELLING_VARIANTS: Record<string, string> = {
   thapla: "thepla", paav: "pav", pao: "pav", bhajji: "bhaji", bhajee: "bhaji", bhajiya: "bhaji", bhurjee: "bhurji", burji: "bhurji", tarka: "tadka", tadaka: "tadka",
   zeera: "jeera", jira: "jeera", cumin: "jeera", burfi: "barfi", burfee: "barfi", barfee: "barfi", pedha: "peda", modaka: "modak", namkin: "namkeen", chikky: "chikki",
   kadhai: "kadai", karahi: "kadai", kadahi: "kadai", kadhahi: "kadai", tava: "tawa", achaari: "achari", aachari: "achari",
+  chiwda: "chivda", chivada: "chivda", chiwada: "chivda", chewda: "chivda", chevda: "chivda", chevdo: "chivda", chiwra: "chivda", chudwa: "chivda",
   // words that mean the same in English and Hindi
   anda: "egg", ande: "egg", andey: "egg", eggs: "egg", dahi: "curd", yogurt: "curd", yoghurt: "curd", yogourt: "curd", curds: "curd",
   chawal: "rice", chaawal: "rice", aloo: "potato", alu: "potato", aaloo: "potato", batata: "potato", potatoes: "potato",
