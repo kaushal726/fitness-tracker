@@ -94,6 +94,22 @@
   animation: from-right var(--dur-slow) var(--ease-out) both;
 }
 
+/* An area whose pages turn with a finger (useSwipe): up and down still scrolls the screen, sideways is the swipe's. */
+.swipe-area {
+  touch-action: pan-y pinch-zoom;
+}
+
+.swipe-page {
+  transform: translateX(var(--swipe-x, 0px));
+  opacity: var(--swipe-opacity, 1);
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+
+[data-swiping] .swipe-page {
+  transition: none;
+  will-change: transform, opacity;
+}
+
 /* An item arriving in a list. Give it `--i`, its place in the list, and the items come one after another. */
 .motion-rise {
   animation: rise-in var(--dur) var(--ease-out) both;

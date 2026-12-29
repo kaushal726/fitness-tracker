@@ -3,6 +3,7 @@ import type { Entry } from "../../data/types.ts";
 import { MEAL_LABELS, MEAL_ORDER } from "../../domain/meals.ts";
 import { useAnimatesIn } from "../../lib/arrival.ts";
 import { sideOf, type Side } from "../../lib/side.ts";
+import { useSwipe } from "../../lib/useSwipe.ts";
 import { cx } from "../../lib/cx.ts";
 import type { MealType } from "../../nutrition/types.ts";
 import { Card } from "../../ui/Card";
@@ -43,6 +44,15 @@ export function MealList({ byMeal, currentMeal, onOpenEntry, onAdd }: Props) {
     setFrom(sideOf(MEAL_ORDER.indexOf(selected), MEAL_ORDER.indexOf(meal)));
     setSelected(meal);
   };
+  /** The meal beside the one on show, if there is one. */
+  const beside = (side: Side): MealType | undefined => MEAL_ORDER[MEAL_ORDER.indexOf(selected) + (side === "left" ? -1 : 1)];
+  const swipe = useSwipe({
+    canTurn: (side) => beside(side) !== undefined,
+    onTurn: (side) => {
+      setFrom(null); // the swipe slides it in
+      setSelected(beside(side) ?? selected);
+    },
+  });
   // What was here when the screen appeared is not new: only food that comes after it rises into place and glows.
   const [known] = useState(() => new Set(MEAL_ORDER.flatMap((m) => byMeal[m].map((e) => e.id))));
 
@@ -53,11 +63,13 @@ export function MealList({ byMeal, currentMeal, onOpenEntry, onAdd }: Props) {
   }
 
   return (
-    <Card padded={false} className={cx(styles.card, animates && "motion-rise")} style={{ "--i": MEALS_INDEX } as CSSProperties} role="region" aria-label="Meals">
+    <Card padded={false} className={cx(styles.card, animates && "motion-rise", "swipe-area")} style={{ "--i": MEALS_INDEX } as CSSProperties} role="region" aria-label="Meals" {...swipe}>
       <MealTabs selected={selected} calories={perMeal((m) => byMeal[m].reduce((sum, e) => sum + e.nutrition.calories, 0))} panelId={panelId} onSelect={select} />
       <div id={panelId} className={styles.panel} role="tabpanel" aria-label={MEAL_LABELS[selected]}>
-        <div key={selected} className={cx(styles.page, from && `motion-from-${from}`)}>
-          <MealPanel meal={selected} entries={byMeal[selected]} known={known} onSeen={(id) => known.add(id)} onOpen={onOpenEntry} onAdd={onAdd} />
+        <div className="swipe-page">
+          <div key={selected} className={cx(styles.page, from && `motion-from-${from}`)}>
+            <MealPanel meal={selected} entries={byMeal[selected]} known={known} onSeen={(id) => known.add(id)} onOpen={onOpenEntry} onAdd={onAdd} />
+          </div>
         </div>
       </div>
     </Card>

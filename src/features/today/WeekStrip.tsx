@@ -35,7 +35,13 @@ export function WeekStrip({ selected, today, caloriesByDate, goal, onSelect }: P
   const page = (direction: 1 | -1) => stripRef.current?.scrollBy({ left: direction * stripRef.current.clientWidth * PAGE_SHARE, behavior: "smooth" });
 
   useEffect(() => {
-    selectedRef.current?.scrollIntoView({ inline: "center", block: "nearest", behavior: firstRun.current ? "auto" : "smooth" });
+    const strip = stripRef.current;
+    const day = selectedRef.current;
+    if (strip && day) {
+      // Only the strip moves: the day can also change from the card below, when the strip may be scrolled out of sight.
+      const fromCentre = day.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - day.offsetWidth) / 2;
+      strip.scrollBy({ left: fromCentre, behavior: firstRun.current ? "auto" : "smooth" });
+    }
     firstRun.current = false;
   }, [selected]);
 

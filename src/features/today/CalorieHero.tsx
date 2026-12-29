@@ -4,6 +4,8 @@ import type { CalorieStatus } from "../../domain/insights.ts";
 import { useAnimatesIn } from "../../lib/arrival.ts";
 import { cx } from "../../lib/cx.ts";
 import { formatNumber } from "../../lib/format.ts";
+import type { Side } from "../../lib/side.ts";
+import { useSwipe } from "../../lib/useSwipe.ts";
 import type { NutritionTotals } from "../../nutrition/types.ts";
 import { Card } from "../../ui/Card";
 import { CountUp } from "../../ui/CountUp";
@@ -20,6 +22,9 @@ interface Props {
   onSeeIdeas?: () => void;
   /** Shows the share button in the corner; left out when there is nothing to share. */
   onShare?: () => void;
+  /** Whether there is a day on that side, and going to it: the card is swiped from day to day. */
+  canTurn: (side: Side) => boolean;
+  onTurn: (side: Side) => void;
 }
 
 const STATUS = {
@@ -32,12 +37,13 @@ const PERCENT = 100;
 const SHORT_AMOUNT = 3;
 
 /** The day's calories: how much is left, a body filling with what has been eaten, and the figures under it. */
-export function CalorieHero({ totals, targets, status, onSeeIdeas, onShare }: Props) {
+export function CalorieHero({ totals, targets, status, onSeeIdeas, onShare, canTurn, onTurn }: Props) {
   const animates = useAnimatesIn();
+  const swipe = useSwipe({ canTurn, onTurn });
   const { over, amount } = calorieBalance(totals.calories, targets.calories);
   const share = targets.calories > 0 ? totals.calories / targets.calories : 0;
   return (
-    <Card tone="lead" padded={false} className={cx(styles.hero, over && styles.over, animates && "motion-rise")} role="region" aria-label="Calories">
+    <Card tone="lead" padded={false} className={cx(styles.hero, over && styles.over, animates && "motion-rise", "swipe-area")} role="region" aria-label="Calories" {...swipe}>
       <div className={styles.top}>
         <header className={styles.head}>
           <span className={styles.title}>Calories</span>
@@ -49,7 +55,7 @@ export function CalorieHero({ totals, targets, status, onSeeIdeas, onShare }: Pr
           )}
         </header>
 
-        <div className={styles.stage}>
+        <div className={cx(styles.stage, "swipe-page")}>
           <p className={styles.left}>
             <span className={cx(styles.leftValue, formatNumber(amount).length > SHORT_AMOUNT && styles.long, "num")}><CountUp value={amount} /></span>
             <span className={styles.leftLabel}>{over ? "kcal over" : "kcal left"}</span>
@@ -64,15 +70,15 @@ export function CalorieHero({ totals, targets, status, onSeeIdeas, onShare }: Pr
       </div>
 
       <dl className={styles.figures}>
-        <div className={styles.fact}>
+        <div className={cx(styles.fact, "swipe-page")}>
           <dt>Eaten</dt>
           <dd className="num"><CountUp value={totals.calories} /></dd>
         </div>
-        <div className={styles.fact}>
+        <div className={cx(styles.fact, "swipe-page")}>
           <dt>Goal</dt>
           <dd className="num">{formatNumber(targets.calories)}</dd>
         </div>
-        <div className={styles.fact}>
+        <div className={cx(styles.fact, "swipe-page")}>
           <dt>Used</dt>
           <dd className="num"><CountUp value={Math.round(share * PERCENT)} />%</dd>
         </div>

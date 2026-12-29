@@ -8,6 +8,7 @@ import { weighInDue } from "../../domain/weighIns.ts";
 import { calorieStatus, END_OF_DAY_HOUR, proteinShortfall } from "../../domain/insights.ts";
 import { mealForTime } from "../../domain/meals.ts";
 import { useHeldWhileCovered } from "../../lib/covered.ts";
+import { addDays } from "../../lib/dates.ts";
 import type { Food, MealType } from "../../nutrition/types.ts";
 import { CalorieHero } from "./CalorieHero.tsx";
 import { DayHeader } from "./DayHeader.tsx";
@@ -72,7 +73,15 @@ export function TodayScreen({ profile, date, today, onSelectDate, onAdd }: Props
       <WeekStrip selected={date} today={today} caloriesByDate={eatenByDay} goal={plan.targets.calories} onSelect={onSelectDate} />
       <div className={styles.layout}>
         <div className={styles.aside}>
-          <CalorieHero totals={totals} targets={plan.targets} status={status} onSeeIdeas={seeIdeas} onShare={dayEntries.length > 0 ? () => setSharing(true) : undefined} />
+          <CalorieHero
+            totals={totals}
+            targets={plan.targets}
+            status={status}
+            onSeeIdeas={seeIdeas}
+            onShare={dayEntries.length > 0 ? () => setSharing(true) : undefined}
+            canTurn={(side) => side === "left" || date < today}
+            onTurn={(side) => onSelectDate(addDays(date, side === "left" ? -1 : 1))}
+          />
           <div className={styles.tiles}>
             {askWeight && <WeighInCard profile={profile} index={1} onLog={() => setWeighing(true)} />}
             <MacroGrid totals={totals} targets={plan.targets} index={1} alerts={alerts} />

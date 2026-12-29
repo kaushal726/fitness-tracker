@@ -25,6 +25,23 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.4",
+    date: "29 Dec 2026",
+    title: "Swipe on Today",
+    changes: [
+      {
+        kind: "new",
+        title: "Swipe between days",
+        text: "Slide the calories card to the right for the day before, and to the left to come back.",
+      },
+      {
+        kind: "new",
+        title: "Swipe between meals",
+        text: "Slide the meals card to move between breakfast, lunch, snack and dinner.",
+      },
+    ],
+  },
+  {
     version: "1.4.3",
     date: "28 Dec 2026",
     title: "More namkeen and snacks",
