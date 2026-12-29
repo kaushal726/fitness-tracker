@@ -1,0 +1,13 @@
+.empty,
+.line {
+  font-size: calc(13.5px * var(--fs-scale));
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+.chartTitle {
+  margin-top: 4px;
+  font-size: calc(13.5px * var(--fs-scale));
+  font-weight: 700;
+  color: var(--ink-2);
+}

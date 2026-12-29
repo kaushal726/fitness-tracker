@@ -4,8 +4,8 @@ import type { Profile } from "../../data/types.ts";
 import { ScreenHeader } from "../../ui/ScreenHeader";
 import { BmiCard } from "./BmiCard.tsx";
 import { EnergyCard } from "./EnergyCard.tsx";
+import { MacrosCard } from "./MacrosCard.tsx";
 import { ProgressCard } from "./ProgressCard.tsx";
-import { ProteinCard } from "./ProteinCard.tsx";
 import { useBodyProgress } from "./useBodyProgress.ts";
 import { WeeksCard } from "./WeeksCard.tsx";
 import { useWeightPoints } from "../weight/useWeightPoints.ts";
@@ -33,7 +33,7 @@ export function BodyScreen({ profile, today }: Props) {
         <BmiCard profile={profile} view={view} />
         <EnergyCard view={view} />
         <WeeksCard view={view} />
-        <ProteinCard view={view} />
+        <MacrosCard view={view} />
       </div>
       {weighing && <WeighInSheet profile={profile} onClose={() => setWeighing(false)} />}
     </>

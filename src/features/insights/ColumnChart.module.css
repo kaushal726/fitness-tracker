@@ -66,6 +66,10 @@
 .water { --bar-ring: var(--water); background: var(--water); }
 .waterSoft { --bar-ring: var(--water); background: color-mix(in srgb, var(--water) 50%, transparent); }
 
+/* A colour the card around the chart picks, by setting --series. */
+.series { --bar-ring: var(--series); background: var(--series); }
+.seriesSoft { --bar-ring: var(--series); background: color-mix(in srgb, var(--series) 50%, transparent); }
+
 .current {
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--bar-ring, var(--primary));
 }

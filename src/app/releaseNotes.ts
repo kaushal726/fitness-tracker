@@ -25,6 +25,18 @@ export const CHANGE_LABELS: Record<ChangeKind, string> = { new: "New", better: "
 
 export const RELEASES: Release[] = [
   {
+    version: "1.4.5",
+    date: "29 Dec 2026",
+    title: "Carbs and fat, day by day",
+    changes: [
+      {
+        kind: "new",
+        title: "Daily chart for protein, carbs and fat",
+        text: "On Body, switch between the three to see your average against your goal and each of the last 14 days. Tap a day to read it.",
+      },
+    ],
+  },
+  {
     version: "1.4.4",
     date: "29 Dec 2026",
     title: "Swipe on Today",

@@ -11,6 +11,7 @@ import type { Entry, Profile } from "../data/types.ts";
 import { addDays, daysBetween } from "../lib/dates.ts";
 import { KCAL_PER_KG } from "./goals.ts";
 import { weekdayIndex } from "./month.ts";
+import type { MacroGrams } from "./macroDays.ts";
 import { PARTIAL_DAY_SHARE } from "./monthInsights.ts";
 
 const DAYS_PER_WEEK = 7;
@@ -74,8 +75,8 @@ export interface BodyProgress {
   /** Counted days behind the pace, at most `PACE_WINDOW_DAYS`. */
   paceDays: number;
   avgEaten: number | null;
-  /** Grams of protein a day over the same days. */
-  avgProtein: number | null;
+  /** Grams of protein, carbs and fat a day over the same days. */
+  avgMacros: MacroGrams | null;
   avgNetKcal: number | null;
   kgPerWeek: number | null;
   target: TargetProgress | null;
@@ -95,10 +96,9 @@ interface Input {
   today: string;
 }
 
-interface CountedDay {
+interface CountedDay extends MacroGrams {
   date: string;
   eaten: number;
-  protein: number;
   net: number;
 }
 
@@ -106,18 +106,20 @@ const mean = (values: number[]): number => values.reduce((sum, v) => sum + v, 0)
 const weekStart = (iso: string): string => addDays(iso, -weekdayIndex(iso));
 
 function countedDays({ entries, tdee, goalCalories, today }: Input, from: string): CountedDay[] {
-  const totals = new Map<string, { eaten: number; protein: number }>();
+  const totals = new Map<string, MacroGrams & { eaten: number }>();
   for (const e of entries) {
     if (e.date < from || e.date >= today) continue;
-    const day = totals.get(e.date) ?? { eaten: 0, protein: 0 };
+    const day = totals.get(e.date) ?? { eaten: 0, protein: 0, carbs: 0, fat: 0 };
     day.eaten += e.nutrition.calories;
     day.protein += e.nutrition.protein;
+    day.carbs += e.nutrition.carbs;
+    day.fat += e.nutrition.fat;
     totals.set(e.date, day);
   }
   return [...totals]
     .filter(([, day]) => day.eaten >= goalCalories * PARTIAL_DAY_SHARE)
     .sort(([a], [b]) => (a < b ? -1 : 1))
-    .map(([date, day]) => ({ date, eaten: day.eaten, protein: day.protein, net: day.eaten - tdee }));
+    .map(([date, day]) => ({ date, ...day, net: day.eaten - tdee }));
 }
 
 function weeksOf(days: CountedDay[], today: string): WeekChange[] {
@@ -191,7 +193,7 @@ export function bodyProgress(input: Input): BodyProgress {
     currentKg,
     paceDays: recent.length,
     avgEaten: enough ? mean(recent.map((d) => d.eaten)) : null,
-    avgProtein: enough ? mean(recent.map((d) => d.protein)) : null,
+    avgMacros: enough ? { protein: mean(recent.map((d) => d.protein)), carbs: mean(recent.map((d) => d.carbs)), fat: mean(recent.map((d) => d.fat)) } : null,
     avgNetKcal,
     kgPerWeek,
     target: targetProgress(profile, startKg, currentKg, kgPerWeek, today),

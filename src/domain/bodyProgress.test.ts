@@ -50,6 +50,9 @@ describe("what the food says about the body", () => {
     expect(p.currentKg).toBeCloseTo(85 - 5000 / KCAL_PER_KG, 9);
     expect(p.kgPerWeek).toBeCloseTo((-500 * 7) / KCAL_PER_KG, 9);
     expect(p.avgEaten).toBe(2000);
+    expect(p.avgMacros?.protein).toBeCloseTo(80, 9);
+    expect(p.avgMacros?.carbs).toBeCloseTo(200, 9);
+    expect(p.avgMacros?.fat).toBeCloseTo(60, 9);
   });
 
   it("gives no pace before a few counted days", () => {
